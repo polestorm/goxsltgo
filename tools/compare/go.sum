@@ -6,8 +6,8 @@ github.com/knroy/go-xml/v2 v2.3.1 h1:ogU5WL+S0mhsY+uXAwYAtxiLgKxIJIoNlRKfnCP/JQY
 github.com/knroy/go-xml/v2 v2.3.1/go.mod h1:q3hL666HVFOGRuv+qwUQCyql/QteEB1qCk6EUdNk7pw=
 github.com/polestorm/goxmlgo v0.5.0 h1:zKKCj/e63DsC2IKH0IJ3DsNYOL4hvQ2ZF+avWzp4SU4=
 github.com/polestorm/goxmlgo v0.5.0/go.mod h1:m/AfF7+uAjOmu50gn9NkXY/GL/i13zCP4nmMt5ks/T4=
-github.com/polestorm/goxpathgo v0.0.0-20261207212845-ad8c2ac22f90 h1:aB7dNN+nTNOVANfna/NsYOq4qMIbLgqH2282/KJVZZI=
-github.com/polestorm/goxpathgo v0.0.0-20261207212845-ad8c2ac22f90/go.mod h1:U9vbEz7UdLUg4rPxtr9IwuZzn/Lt0NIQxTRHaLcnCtY=
+github.com/polestorm/goxpathgo v0.0.0-20261207215637-842f29c900e1 h1:RofGrcVFbAvZLichhWMXVrmiAsjfWjXoelH1IUoQ+nM=
+github.com/polestorm/goxpathgo v0.0.0-20261207215637-842f29c900e1/go.mod h1:U9vbEz7UdLUg4rPxtr9IwuZzn/Lt0NIQxTRHaLcnCtY=
 github.com/speedata/goxml v1.0.12 h1:rrGUDZmdHlcNQEOtErROAzMgYqt+lvCXUW5RyqJg/10=
 github.com/speedata/goxml v1.0.12/go.mod h1:I3A29aeLW3hReaAvvGy79edsdS+ajgNNgDNDBmu7mxg=
 github.com/speedata/goxpath v1.0.22 h1:HhrLPH1ljhsNddt50oI4wN7o8Ia5eRvlWzeFCgRub2o=

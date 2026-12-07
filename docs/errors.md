@@ -24,7 +24,7 @@ the underlying error (an XPath error, a Resolver error, a parse error).
 | `xpath-pattern` | `CodeXPathPattern` | a `match` attribute is a valid expression but not a pattern (XSLT 1.0, 5.2) |
 | `xpath-function` | `CodeXPathFunction` | a function failed on its arguments |
 | `xpath-limit-expr-depth` | `CodeXPathLimitExprDepth` | an expression is nested deeper than goxpathgo allows (default 256) |
-| `xpath-limit-steps` | `CodeXPathLimitSteps` | the evaluation of one expression took more steps than goxpathgo allows (default 10 000 000) |
+| `xpath-limit-steps` | `CodeXPathLimitSteps` | the evaluation of one expression took more steps than goxpathgo allows (default 20 000 000; every 8 bytes of text count as a step) |
 | `xpath-limit-node-set` | `CodeXPathLimitNodeSet` | an expression made a node-set larger than goxpathgo allows (default 1 000 000 nodes) |
 | `xpath-limit-string` | `CodeXPathLimitString` | `concat()` built a string longer than goxpathgo allows (default 16 MiB) |
 | `xpath-limit-nodes` | `CodeXPathLimitNodes` | the stylesheet, the source or a `document()` resource has more nodes than goxpathgo allows (default 2 000 000) |
