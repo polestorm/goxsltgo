@@ -9,7 +9,8 @@ i tam zapisz prace: oba etapy, oraz pomiar na początek”). **Stan (2026-12-07)
 `d25f936`** (FA(3), FA(2), VAT-UE(5) równe `xsltproc` w trzech warstwach), repozytorium prywatne na GitHubie
 (`polestorm/goxsltgo`). ADR 0001–0003 przyjęte (0003: rekomendacja W3C zamiast `xsltproc`, decyzja z 2026-12-07).
 Porównanie z konkurencją zrobione (`tools/compare`, `docs/methodology.md`, `docs/results/compare.md`).
-Następny krok: wynik kampanii fuzzingu `goxsltgo-d25f936` na M6, potem tag v0.1.0.
+Następny krok: XPath przechodzi do osobnego modułu `goxpathgo` (ADR 0004, `../goxpathgo`); v0.1.0 czeka na niego.
+Kampania `goxsltgo-d25f936` na M6 nie jest już kampanią wydania.
 Korpus: `testdata/crd/` (manifest + `tools/crdfetch`), wyrocznia: `testdata/oracle/` (`tools/oracle`, `xsltproc`).
 
 ## Po co
