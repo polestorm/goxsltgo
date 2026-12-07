@@ -21,6 +21,7 @@ Release, fuzzing and corpus runs, newest last. Entries are appended, never edite
 | Date | Commit | Corpus | Result | Raw output |
 |---|---|---|---|---|
 | 2026-12-07 | `d25f936` (library code) | CRD samples (15) with go-xslt/xslt 0.1.0, knroy/go-xml 2.3.1, speedata/goxslt 0.0.6 | same visible text as xsltproc: goxsltgo 15, knroy/go-xml 15, others 0; same bytes (layers 2 and 3): goxsltgo 15, others 0 | `docs/results/compare.md`, method `docs/methodology.md` |
+| 2026-12-07 | `d582e15` (goxpathgo `842f29c`) | CRD samples (20, five families) with the same candidates | same visible text and HTML tree as xsltproc: goxsltgo 20, knroy/go-xml 20, others 0; same bytes (layers 2 and 3): goxsltgo 19 (the twentieth is the ADR 0003 difference listed in `differences.tsv`), others 0; speedata/goxslt errors on 6 | `docs/results/compare.md`, method `docs/methodology.md` |
 
 ### Fuzzing
 

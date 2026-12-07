@@ -64,7 +64,7 @@ Not measured:
 
 ## Input
 
-There are 15 samples in three stylesheet families. `testdata/samples/forms.tsv` maps each sample directory to its
+There are 20 samples in five stylesheet families. `testdata/samples/forms.tsv` maps each sample directory to its
 stylesheet.
 
 | Directory | Stylesheet | Samples |
@@ -72,6 +72,8 @@ stylesheet.
 | `fa3` | KSeF invoice FA(3), `http://crd.gov.pl/wzor/2025/06/25/13775/styl.xsl` | 10 |
 | `fa2` | KSeF invoice FA(2), `http://crd.gov.pl/wzor/2023/06/29/12648/styl.xsl` | 4 |
 | `vat-ue5` | VAT-UE(5), `http://crd.gov.pl/wzor/2021/01/12/10293/styl.xsl` | 1 |
+| `pit-11-29` | PIT-11(29), `http://crd.gov.pl/wzor/2022/11/09/11890/styl.xsl` | 2 |
+| `jpk-v7m-3` | JPK_V7M(3), `http://crd.gov.pl/wzor/2025/12/19/14090/styl.xsl` | 3 |
 
 The ten FA(3) samples together use 280 of the 285 FA(3) element names that the stylesheet refers to
 ([test-log.md](test-log.md)).
@@ -104,6 +106,13 @@ The tool's tests check the comparison itself:
 - `TestCanonical` checks that the canonical form removes only differences in how a page is written;
 - `TestNormalizeLayer3` checks that the normalization is the one `tools/oracle` uses;
 - `TestOursAgrees` checks that goxsltgo passes all four comparisons, so the adapter does not lower anyone's score.
+  The exception is a sample listed in `testdata/samples/differences.tsv`, where goxsltgo follows the W3C
+  recommendation and xsltproc does not ([ADR 0003](adr/0003-spec-over-xsltproc.md)). For such a sample the test
+  requires text and dom to pass and the bytes of layers 3 and 2 to differ only by the listed insertion, exactly
+  the listed number of times.
+
+The measurement itself stays strict: a listed sample counts as a failure in layers 3 and 2, and the README
+explains it in a footnote.
 
 ## Time
 
@@ -143,4 +152,5 @@ packages.
 
 | Date | goxsltgo commit | Machine | Raw result |
 |---|---|---|---|
-| 2026-12-07 | `d25f936` (library code as committed) | Apple M4, macOS 27.0.1, Go 1.26.6, darwin/arm64, mains power | [results/compare.md](results/compare.md), [compare.tsv](results/compare.tsv), [compare-size.tsv](results/compare-size.tsv) |
+| 2026-12-07 | `d25f936` (library code as committed) | Apple M4, macOS 27.0.1, Go 1.26.6, darwin/arm64, mains power | replaced by the next run; in the history of `docs/results/` at commit `e91b752` |
+| 2026-12-07 | `d582e15` (clean tree; 20 samples, goxsltgo on goxpathgo `842f29c`) | Apple M4, macOS 27.0.1, Go 1.26.6, darwin/arm64, mains power; other sessions running (load average about 7 at the start) | [results/compare.md](results/compare.md), [compare.tsv](results/compare.tsv), [compare-size.tsv](results/compare-size.tsv) |
