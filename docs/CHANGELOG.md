@@ -22,5 +22,6 @@ the API (with an ADR).
   straight from the token stream of goxmlgo. The output on the corpus is unchanged; FA(3) compiles about 16%
   and transforms about 14% faster (docs/testing.md). New error codes `xpath-limit-*` report the limits of
   goxpathgo (docs/errors.md).
+- goxpathgo `ad8c2ac`: `//T[predicate]` is evaluated in one step; FA(3) transforms about 31% faster again.
 - `tools/compare`: comparison with the other pure-Go XSLT processors on the CRD corpus; method in
   docs/methodology.md, results in docs/results/compare.md.
