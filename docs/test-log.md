@@ -9,6 +9,8 @@ Release, fuzzing and corpus runs, newest last. Entries are appended, never edite
 | Date | Commit | Corpus | Result | Raw output |
 |---|---|---|---|---|
 | 2026-12-07 | working tree on `fd3f3d5` | CRD samples, 3 forms × 3 layers (ADR 0002), 27 comparisons | 27 / 27 equal to xsltproc (layers 1–2 byte for byte, layer 3 after normalization; layer 3 differs byte for byte only in indentation) | `go test -run TestCorpusOracle -v ./xslt`; expected files `testdata/oracle/` |
+| 2026-12-07 | `72f5c08` + new samples | CRD samples after adding 6 fictitious FA(3) invoices covering the rarer sections (`pelna`, `korekta`, `zaliczka`, `rozliczeniowa`, `uproszczona-marza`, `korekta-zaliczkowej`; all valid against `schemat.xsd`); FA(3) now covers 280 of the 285 FA(3) element names the stylesheet refers to | 45 / 45 equal to xsltproc (FA(3) 30, FA(2) 12, VAT-UE(5) 3) | `go test -run TestCorpusOracle -v ./xslt` |
+| 2026-12-07 | `72f5c08` | 4 FA(3) files made by programs (2 by the ksefbridge converter, 2 from ksefbridge and xml.pro test data); run locally, not in the repository; one is derived from a customer's document, so this run **cannot be repeated from outside** — its public counterpart is the CRD sample set above | 12 / 12 equal to xsltproc | ad hoc comparison program in a scratch directory, same three layers as ADR 0002 |
 | 2026-12-07 | working tree on `fd3f3d5` | synthetic cases, 14 stylesheets | 14 / 14 equal to xsltproc (13 byte for byte, 1 after normalization) | `go test -run TestCases -v ./xslt`; expected files `testdata/oracle/cases/` |
 | 2026-12-07 | working tree on `fd3f3d5` | error cases, 18 stylesheets | 18 / 18 rejected with the expected code; xsltproc rejects 17 (ADR 0003) | `go test -run TestErrorCases -v ./xslt`; `testdata/oracle/README.md` |
 

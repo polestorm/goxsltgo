@@ -17,15 +17,33 @@ libexslt 820 was compiled against libxml 20913
 
 | sample | layer | exit | bytes | sha256 | stderr |
 |---|---|--:|--:|---|---|
+| `fa3/korekta-zaliczkowej.xml` | `.tree.xml` | 0 | 19399 | `0a6fe27d62541afb` |  |
+| `fa3/korekta-zaliczkowej.xml` | `.noindent.html` | 0 | 19345 | `1dc7d736a36af327` |  |
+| `fa3/korekta-zaliczkowej.xml` | `.html` | 0 | 19678 | `f7109fca15f3372f` |  |
+| `fa3/korekta.xml` | `.tree.xml` | 0 | 18072 | `4489b93f15163f68` |  |
+| `fa3/korekta.xml` | `.noindent.html` | 0 | 18107 | `352b25dfc1359b5b` |  |
+| `fa3/korekta.xml` | `.html` | 0 | 18427 | `9fd4396d6e5f133b` |  |
 | `fa3/np-ii.xml` | `.tree.xml` | 0 | 14148 | `19a38cbf4e4fadb9` |  |
 | `fa3/np-ii.xml` | `.noindent.html` | 0 | 14150 | `85cc283cb96ba261` |  |
 | `fa3/np-ii.xml` | `.html` | 0 | 14377 | `e522077186ca98be` |  |
+| `fa3/pelna.xml` | `.tree.xml` | 0 | 47527 | `0e1c157c836a7ed4` |  |
+| `fa3/pelna.xml` | `.noindent.html` | 0 | 47989 | `193bd0a384e01272` |  |
+| `fa3/pelna.xml` | `.html` | 0 | 49203 | `bf74c22b90cf5205` |  |
+| `fa3/rozliczeniowa.xml` | `.tree.xml` | 0 | 15740 | `885f062785cb1459` |  |
+| `fa3/rozliczeniowa.xml` | `.noindent.html` | 0 | 15733 | `52761f4cdb09d682` |  |
+| `fa3/rozliczeniowa.xml` | `.html` | 0 | 15997 | `61e13d060236b07e` |  |
 | `fa3/sprzedaz.xml` | `.tree.xml` | 0 | 16113 | `1f469c61d572f063` |  |
 | `fa3/sprzedaz.xml` | `.noindent.html` | 0 | 16109 | `a3de11a992d2fadf` |  |
 | `fa3/sprzedaz.xml` | `.html` | 0 | 16383 | `1b1c11bf41fe5cfa` |  |
+| `fa3/uproszczona-marza.xml` | `.tree.xml` | 0 | 13569 | `ebb97e92967453e4` |  |
+| `fa3/uproszczona-marza.xml` | `.noindent.html` | 0 | 13478 | `51e9abc0ecead57f` |  |
+| `fa3/uproszczona-marza.xml` | `.html` | 0 | 13695 | `2ed4a74cc08e8940` |  |
 | `fa3/waluta-netto.xml` | `.tree.xml` | 0 | 14875 | `71809541114254c4` |  |
 | `fa3/waluta-netto.xml` | `.noindent.html` | 0 | 14931 | `25a6321bdeb0cbd9` |  |
 | `fa3/waluta-netto.xml` | `.html` | 0 | 15188 | `e1a71a39ba92936e` |  |
+| `fa3/zaliczka.xml` | `.tree.xml` | 0 | 17111 | `0c895291903be33d` |  |
+| `fa3/zaliczka.xml` | `.noindent.html` | 0 | 17073 | `be0e596cd7da61df` |  |
+| `fa3/zaliczka.xml` | `.html` | 0 | 17352 | `b90d498dbc6d53fd` |  |
 | `fa3/zw.xml` | `.tree.xml` | 0 | 16278 | `e7cad01df112d1fe` |  |
 | `fa3/zw.xml` | `.noindent.html` | 0 | 16279 | `745e497ba5a5fc28` |  |
 | `fa3/zw.xml` | `.html` | 0 | 16565 | `6daf43858fd9a97b` |  |

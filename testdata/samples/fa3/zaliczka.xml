@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Fikcyjna faktura zaliczkowa (ZAL) w EUR z kilkoma zaliczkami i zamówieniem (dane zmyślone). -->
+<Faktura xmlns="http://crd.gov.pl/wzor/2025/06/25/13775/">
+  <Naglowek>
+    <KodFormularza kodSystemowy="FA (3)" wersjaSchemy="1-0E">FA</KodFormularza>
+    <WariantFormularza>3</WariantFormularza>
+    <DataWytworzeniaFa>2026-11-25T10:00:00Z</DataWytworzeniaFa>
+    <SystemInfo>System testowy</SystemInfo>
+  </Naglowek>
+  <Podmiot1>
+    <DaneIdentyfikacyjne>
+      <NIP>1234567890</NIP>
+      <Nazwa>Sprzedawca Przykładowy sp. z o.o.</Nazwa>
+    </DaneIdentyfikacyjne>
+    <Adres>
+      <KodKraju>PL</KodKraju>
+      <AdresL1>ul. Wzorcowa 3</AdresL1>
+      <AdresL2>00-003 Warszawa</AdresL2>
+    </Adres>
+  </Podmiot1>
+  <Podmiot2>
+    <DaneIdentyfikacyjne>
+      <NIP>1234567891</NIP>
+      <Nazwa>Przykładowa Firma sp. z o.o.</Nazwa>
+    </DaneIdentyfikacyjne>
+    <Adres>
+      <KodKraju>PL</KodKraju>
+      <AdresL1>ul. Testowa 5</AdresL1>
+      <AdresL2>00-005 Warszawa</AdresL2>
+    </Adres>
+    <JST>2</JST>
+    <GV>2</GV>
+  </Podmiot2>
+  <Fa>
+    <KodWaluty>EUR</KodWaluty>
+    <P_1>2026-11-26</P_1>
+    <P_2>ZAL/2026/11/0004</P_2>
+    <P_13_1>1000.00</P_13_1>
+    <P_14_1>230.00</P_14_1>
+    <P_14_1W>988.62</P_14_1W>
+    <P_15>1230.00</P_15>
+    <KursWalutyZ>4.2983</KursWalutyZ>
+    <Adnotacje>
+      <P_16>2</P_16>
+      <P_17>2</P_17>
+      <P_18>2</P_18>
+      <P_18A>2</P_18A>
+      <Zwolnienie>
+        <P_19N>1</P_19N>
+      </Zwolnienie>
+      <NoweSrodkiTransportu>
+        <P_22N>1</P_22N>
+      </NoweSrodkiTransportu>
+      <P_23>2</P_23>
+      <PMarzy>
+        <P_PMarzyN>1</P_PMarzyN>
+      </PMarzy>
+    </Adnotacje>
+    <RodzajFaktury>ZAL</RodzajFaktury>
+    <ZaliczkaCzesciowa>
+      <P_6Z>2026-11-20</P_6Z>
+      <P_15Z>615.00</P_15Z>
+      <KursWalutyZW>4.2950</KursWalutyZW>
+    </ZaliczkaCzesciowa>
+    <ZaliczkaCzesciowa>
+      <P_6Z>2026-11-24</P_6Z>
+      <P_15Z>615.00</P_15Z>
+      <KursWalutyZW>4.3010</KursWalutyZW>
+    </ZaliczkaCzesciowa>
+    <Platnosc>
+      <Zaplacono>1</Zaplacono>
+      <DataZaplaty>2026-11-24</DataZaplaty>
+      <FormaPlatnosci>6</FormaPlatnosci>
+    </Platnosc>
+    <Zamowienie>
+      <WartoscZamowienia>4920.00</WartoscZamowienia>
+      <ZamowienieWiersz>
+        <NrWierszaZam>1</NrWierszaZam>
+        <UU_IDZ>bbbbbbbb-0000-0000-0000-000000000001</UU_IDZ>
+        <P_7Z>Maszyna przykładowa</P_7Z>
+        <IndeksZ>MAS-01</IndeksZ>
+        <GTINZ>05900000000027</GTINZ>
+        <PKWiUZ>28.29.22.0</PKWiUZ>
+        <CNZ>8424 10 00</CNZ>
+        <P_8AZ>szt.</P_8AZ>
+        <P_8BZ>2</P_8BZ>
+        <P_9AZ>1500.00</P_9AZ>
+        <P_11NettoZ>3000.00</P_11NettoZ>
+        <P_11VatZ>690.00</P_11VatZ>
+        <P_12Z>23</P_12Z>
+        <GTUZ>GTU_07</GTUZ>
+        <KwotaAkcyzyZ>0.00</KwotaAkcyzyZ>
+      </ZamowienieWiersz>
+      <ZamowienieWiersz>
+        <NrWierszaZam>2</NrWierszaZam>
+        <P_7Z>Montaż budynku</P_7Z>
+        <PKOBZ>1251</PKOBZ>
+        <P_8AZ>usł.</P_8AZ>
+        <P_8BZ>1</P_8BZ>
+        <P_9AZ>1000.00</P_9AZ>
+        <P_11NettoZ>1000.00</P_11NettoZ>
+        <P_11VatZ>230.00</P_11VatZ>
+        <P_12Z>23</P_12Z>
+        <ProceduraZ>TT_D</ProceduraZ>
+      </ZamowienieWiersz>
+      <ZamowienieWiersz>
+        <NrWierszaZam>3</NrWierszaZam>
+        <P_7Z>Sprzedaż OSS</P_7Z>
+        <P_11NettoZ>0.00</P_11NettoZ>
+        <P_12Z_XII>21</P_12Z_XII>
+        <P_12Z_Zal_15>1</P_12Z_Zal_15>
+        <StanPrzedZ>1</StanPrzedZ>
+      </ZamowienieWiersz>
+    </Zamowienie>
+  </Fa>
+</Faktura>
