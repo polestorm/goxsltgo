@@ -1,6 +1,6 @@
 # 0003 Rekomendacja W3C przed `xsltproc` tam, gdzie się różnią; zakres instrukcji etapu A
 
-Status: **proponowana** · 2026-12-07 (do decyzji właściciela; do tego czasu kod działa według punktów niżej).
+Status: **przyjęta** · 2026-12-07 (decyzja właściciela z 2026-12-07: „zostajemy przy W3C”).
 
 ## Kontekst
 
@@ -21,7 +21,7 @@ Dodatkowo goxsltgo jest surowszy w jednym miejscu: nieznany element w przestrzen
 (XSLT 1.0 §2.1 pozwala na to tylko w trybie zgodności w przód, `version` różne od `1.0`; ten tryb v0.1 nie
 obsługuje).
 
-## Decyzja (proponowana)
+## Decyzja
 
 1. W tych miejscach goxsltgo trzyma się rekomendacji; przypadki syntetyczne porównywane z wyrocznią ich nie
    używają, a zachowanie według rekomendacji sprawdza `TestSpecWhereXsltprocDiffers` (wymaganie XSL-009).

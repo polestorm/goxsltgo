@@ -31,4 +31,5 @@
    *(2026-12-07: rozstrzygnięte — porównanie w trzech warstwach, ADR 0002. Zamknięte.)*
 10. **Rekomendacja czy `xsltproc` tam, gdzie się różnią** (fragment drzewa wyniku porównywany z napisem,
     `xsl:copy` a dziedziczone przestrzenie nazw, zapis dużych liczb i liczba cyfr): propozycja — rekomendacja,
-    ADR 0003. Żadna z różnic nie występuje w korpusie CRD. *(2026-12-07: do decyzji właściciela.)*
+    ADR 0003. Żadna z różnic nie występuje w korpusie CRD. *(2026-12-07: rozstrzygnięte — rekomendacja W3C, ADR 0003
+    przyjęta. Zamknięte.)*

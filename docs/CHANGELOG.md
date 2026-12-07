@@ -16,3 +16,6 @@ the API (with an ADR).
 - The official KSeF invoice stylesheets FA(3) and FA(2) and the VAT-UE(5) stylesheet give the same output as
   xsltproc (docs/adr/0002-oracle-comparison-layers.md).
 - Limits: template nesting depth, result size, context cancellation. Stable error codes: docs/errors.md.
+- Where xsltproc departs from the W3C recommendations, goxsltgo follows the recommendations (ADR 0003, accepted).
+- `tools/compare`: comparison with the other pure-Go XSLT processors on the CRD corpus; method in
+  docs/methodology.md, results in docs/results/compare.md.

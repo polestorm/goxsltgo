@@ -5,13 +5,11 @@ zastosowanie: oficjalne wizualizacje MF z Centralnego Repozytorium Wzorów (CRD)
 KSeF FA(3), obok `schemat.xsd` leży `styl.xsl`, który z pliku XML robi stronę HTML. Skrót roboczy: *xslt.
 
 Katalog przygotowany 2026-12-07 w sesji ksefbridge (decyzja Michała z 2026-12-07: „załóż osobny folder goxsltgo
-i tam zapisz prace: oba etapy, oraz pomiar na początek”). **Stan (2026-12-07): etap A zrobiony w kodzie, niezatwierdzony commitem**
-(FA(3), FA(2), VAT-UE(5) równe `xsltproc` w trzech warstwach). Repozytorium git lokalne; na GitHubie jeszcze nie ma
-(za zgodą właściciela). ADR 0003 (rekomendacja zamiast `xsltproc` w czterech miejscach) czeka na decyzję.
-
-Wynik pomiaru: `docs/results/crd-usage.md` (zakres etapu A, szacunek ok. 2 tygodnie). ADR 0001 i 0002 (porównanie
-z `xsltproc` w trzech warstwach) przyjęte 2026-12-07. Następny krok: commit etapu A, kampania fuzzingu na stacjach
-(`FuzzCompile`, `FuzzTransformFA3`, `internal/xpath` `FuzzCompileEval`), decyzja w ADR 0003.
+i tam zapisz prace: oba etapy, oraz pomiar na początek”). **Stan (2026-12-07): etap A w commitach `72f5c08` i
+`d25f936`** (FA(3), FA(2), VAT-UE(5) równe `xsltproc` w trzech warstwach), repozytorium prywatne na GitHubie
+(`polestorm/goxsltgo`). ADR 0001–0003 przyjęte (0003: rekomendacja W3C zamiast `xsltproc`, decyzja z 2026-12-07).
+Porównanie z konkurencją zrobione (`tools/compare`, `docs/methodology.md`, `docs/results/compare.md`).
+Następny krok: wynik kampanii fuzzingu `goxsltgo-d25f936` na M6, potem tag v0.1.0.
 Korpus: `testdata/crd/` (manifest + `tools/crdfetch`), wyrocznia: `testdata/oracle/` (`tools/oracle`, `xsltproc`).
 
 ## Po co
@@ -23,8 +21,11 @@ Korpus: `testdata/crd/` (manifest + `tools/crdfetch`), wyrocznia: `testdata/orac
   z 2026-12-07 (ADR 0001, pkt 7–8). Biblioteka jest samodzielna: **na razie nie dołączamy jej do xml.pro**,
   ewentualnie trafi do ksefbridge (bez przesądzenia). Inne wzory CRD w korpusie (JPK, e-Deklaracje) to testy
   dodatkowe, nieblokujące.
-- W Go nie ma procesora XSLT w czystym Go (do potwierdzenia przy porównaniu z konkurencją w etapie A); są
-  nakładki cgo na libxslt. Przeglądarki mają XSLT 1.0 wbudowane, ale według informacji z pamięci (niesprawdzonej
+- Procesory XSLT w czystym Go **istnieją** (sprawdzone 2026-12-07): `go-xslt/xslt` i jego odpowiednik
+  `go-ruby-xslt/xslt` (XSLT 1.0), `knroy/go-xml` (XSLT 2.0/3.0; bieżąca wersja główna to moduł `/v2`),
+  `speedata/goxslt` (XSLT 3.0, według README beta); `jbowtie/ratago` i `wamuir/go-xslt` używają cgo (libxml2).
+  Tabela porównania w README pochodzi z `tools/compare` (go-ruby-xslt pominięty: wymaga Go 1.27.1, a narzędzia
+  budujemy na Go 1.26); kodu kandydatów nie czytamy (`docs/provenance.md`). Przeglądarki mają XSLT 1.0 wbudowane, ale według informacji z pamięci (niesprawdzonej
   2026-12-07) Chrome zapowiedział jego usunięcie — nie warto na tym polegać.
 
 ## Jak pracujemy

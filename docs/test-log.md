@@ -14,6 +14,12 @@ Release, fuzzing and corpus runs, newest last. Entries are appended, never edite
 | 2026-12-07 | working tree on `fd3f3d5` | synthetic cases, 14 stylesheets | 14 / 14 equal to xsltproc (13 byte for byte, 1 after normalization) | `go test -run TestCases -v ./xslt`; expected files `testdata/oracle/cases/` |
 | 2026-12-07 | working tree on `fd3f3d5` | error cases, 18 stylesheets | 18 / 18 rejected with the expected code; xsltproc rejects 17 (ADR 0003) | `go test -run TestErrorCases -v ./xslt`; `testdata/oracle/README.md` |
 
+### Comparison runs
+
+| Date | Commit | Corpus | Result | Raw output |
+|---|---|---|---|---|
+| 2026-12-07 | `d25f936` (library code) | CRD samples (15) with go-xslt/xslt 0.1.0, knroy/go-xml 2.3.1, speedata/goxslt 0.0.6 | same visible text as xsltproc: goxsltgo 15, knroy/go-xml 15, others 0; same bytes (layers 2 and 3): goxsltgo 15, others 0 | `docs/results/compare.md`, method `docs/methodology.md` |
+
 ### Fuzzing
 
 Short local checks only (owner's Mac, Apple M-series, `-parallel 2`); the release campaigns will run on the

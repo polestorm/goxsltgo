@@ -1,0 +1,146 @@
+# Methodology of the comparison
+
+Every number and every row in the README that compares goxsltgo with another XSLT processor leads here. This file
+says what was measured, on what input, with which versions, on which machine and with which commands, so that
+anyone can repeat the measurement. The raw results are in [`results/`](results/): `compare.tsv`,
+`compare-size.tsv`, and `compare.md`, which is generated from them.
+
+## Rules
+
+- **Input** is in the repository: the CRD stylesheets and the MF files they read (`testdata/crd/`, with a manifest
+  of addresses and SHA-256 checksums; `tools/crdfetch` downloads them again and checks them) and the samples
+  (`testdata/samples/`, fictitious invoices and declarations, each valid against its schema). No private files.
+- **The reference** is xsltproc (libxml 2.9.13, libxslt 1.1.35, as shipped with macOS), run by `tools/oracle`. Its
+  outputs are committed in `testdata/oracle/`. goxsltgo follows the W3C recommendation in four places where
+  xsltproc does not ([adr/0003](adr/0003-spec-over-xsltproc.md)). None of these four constructs occurs in the CRD
+  stylesheets, so this choice does not affect any number here.
+- **The tool** is `tools/compare`, a separate Go module in this repository.
+- **Candidates are only run**, through their public API, as documented in their README and `go doc`. Their
+  source code is not read ([provenance.md](provenance.md)).
+- When the input, a candidate's version, the method or a result changes, the whole measurement is run again with
+  the same tool. Numbers are not edited by hand.
+
+## Command
+
+```sh
+cd tools/compare
+go run . -repo ../.. -runs 20
+```
+
+The run takes about 20 seconds on an Apple M4. The tool works offline: every stylesheet, `xsl:import` and
+`document()` is served from `testdata/crd/`, and any other address is refused.
+
+## Candidates
+
+The candidates are processors written in pure Go. knroy/go-xml (XSLT 2.0 and 3.0) and speedata/goxslt (XSLT 3.0,
+described in its README as beta) are newer-version processors; they get the XSLT 1.0 stylesheets as they are
+(`version="1.0"`). Each builds with `CGO_ENABLED=0`; the size measurement builds
+with that setting. Versions are pinned in `tools/compare/go.mod`. That file says `go 1.26.4` rather than `go 1.26`, because
+go-xslt/xslt and go-nokogiri/nokogiri require 1.26.4. The library itself requires only `go 1.26`. Every result file records the versions actually
+linked, read from the build information.
+
+| Candidate | Version | How it is called |
+|---|---|---|
+| goxsltgo | the working tree at the recorded commit (`replace ../..`) | `xslt.Compile` with `Options{BaseURI, Resolver}`, then `Stylesheet.Transform` |
+| [go-xslt/xslt](https://github.com/go-xslt/xslt) | v0.1.0, with go-nokogiri/nokogiri v0.1.0 | `ParseStringWithResolver` with a `ResolverFunc`, then `nokogiri.XML` and `Stylesheet.Apply` |
+| [knroy/go-xml](https://github.com/knroy/go-xml) | v2.3.1 (module `github.com/knroy/go-xml/v2`, the current major version) | `xdm.Parse` of the stylesheet, `xslt.Compile` with a `ModuleResolver`, then `Transform` with `TransformOptions.Documents` (a `DocumentResolver`) and `Serialize` |
+| [speedata/goxslt](https://github.com/speedata/goxslt) | v0.0.6, with speedata/goxml v1.0.12 | `CompileFile`, then `goxml.Parse`, `Transform` and `SerializeWithOutput` |
+
+Each candidate gets the same files. go-xslt/xslt documents its resolver for `xsl:include` and `xsl:import` only. In
+this run it does not ask that resolver for `document()`, so the country name that the FA(3) stylesheet reads from
+`KodyKrajow_v10-0E.xsd` stays empty ("()" instead of "(POLSKA)").
+
+speedata/goxslt has no resolver. Before the run the tool copies `testdata/crd/` to a temporary directory and
+replaces every `http://crd.gov.pl/` in it with a relative path. The candidate then reads the stylesheets from disk.
+This copy is made outside the timed part.
+
+Not measured:
+
+- [go-ruby-xslt/xslt](https://github.com/go-ruby-xslt/xslt): its documentation describes it as the counterpart of
+  go-xslt/xslt for the go-ruby stack. Its only published version (pseudo-version of 2026-11-20) requires Go 1.27.1,
+  and the tools of this repository build with Go 1.26.
+- [jbowtie/ratago](https://github.com/jbowtie/ratago) and [wamuir/go-xslt](https://github.com/wamuir/go-xslt):
+  they use cgo with libxml2/libxslt, so they are not pure Go.
+
+## Input
+
+There are 15 samples in three stylesheet families. `testdata/samples/forms.tsv` maps each sample directory to its
+stylesheet.
+
+| Directory | Stylesheet | Samples |
+|---|---|---:|
+| `fa3` | KSeF invoice FA(3), `http://crd.gov.pl/wzor/2025/06/25/13775/styl.xsl` | 10 |
+| `fa2` | KSeF invoice FA(2), `http://crd.gov.pl/wzor/2023/06/29/12648/styl.xsl` | 4 |
+| `vat-ue5` | VAT-UE(5), `http://crd.gov.pl/wzor/2021/01/12/10293/styl.xsl` | 1 |
+
+The ten FA(3) samples together use 280 of the 285 FA(3) element names that the stylesheet refers to
+([test-log.md](test-log.md)).
+
+## What is compared
+
+For each candidate and each sample, the output of the stylesheet as published is compared with
+`testdata/oracle/<dir>/<name>.html`. There are four comparisons, from the most lenient to the strictest. A
+candidate that returns an error, or panics, fails all four for that sample.
+
+1. **text**: the visible text of the page is the same. Both pages are parsed with the HTML5 parser of
+   `golang.org/x/net/html` and the text nodes are taken outside `<style>` and `<script>`. Whitespace is collapsed,
+   and U+00A0 counts as a space. A reader of the invoice sees the same words in the same order.
+2. **dom**: the parsed tree is the same: the same elements, attributes and text. Differences in how the same page
+   is written are removed first:
+   - `<meta http-equiv>` is dropped; XSLT 1.0 §16.2 says the processor should add it, and not every candidate
+     does;
+   - `xmlns` and `xmlns:*` attributes are dropped;
+   - attributes are sorted;
+   - whitespace in values and text is collapsed;
+   - a boolean attribute whose value is its own name (`checked="checked"`) counts as `checked`.
+3. **layer 3**: the bytes are the same after the normalization of [ADR 0002](adr/0002-oracle-comparison-layers.md).
+   Every run of whitespace becomes one space, and a space that is the only thing between `>` and `<` is removed.
+   This hides only the indentation that `indent="yes"` adds.
+4. **layer 2**: the bytes are the same with `method="html" indent="no"`. A wrapper stylesheet imports the original
+   and overrides `xsl:output`, and its output is compared with `<name>.noindent.html`.
+
+The tool's tests check the comparison itself:
+
+- `TestCanonical` checks that the canonical form removes only differences in how a page is written;
+- `TestNormalizeLayer3` checks that the normalization is the one `tools/oracle` uses;
+- `TestOursAgrees` checks that goxsltgo passes all four comparisons, so the adapter does not lower anyone's score.
+
+## Time
+
+Two times are measured. **Compile** is one stylesheet with all its imports, from the bytes of the main stylesheet
+to a reusable compiled stylesheet. **Transform** is one sample with a stylesheet compiled beforehand; it covers
+parsing the input and serializing the output.
+
+Each time is measured with one warm-up run followed by 20 timed runs, with `runtime.GC()` before each; the median
+is recorded. Everything runs in one process, one candidate after another, single-threaded.
+
+The tables give the median, over a family's samples, of these per-sample medians. In the README, FA(3) times are
+compared only between candidates whose output has as many visible text pieces as the oracle's, that is, candidates
+that render the whole page. A candidate that leaves most of the page out is faster for that reason alone.
+
+Known sources of noise:
+
+- the measurement runs on the owner's working Mac, with other programs running and on mains power;
+- one run is a few milliseconds, so the scheduler and the garbage collector matter.
+
+Differences under about 10 % should not be read as a ranking.
+
+## Size and dependencies
+
+The programs in `tools/compare/size/` read a stylesheet and a document, transform, and write the result. Each uses
+only the public API, once per candidate. `size/baseline` reads the same two files and writes them without any XSLT.
+Each program is built with:
+
+```sh
+CGO_ENABLED=0 go build -trimpath -ldflags="-s -w"
+```
+
+"Added to a program" is the size minus the size of `baseline`. "Modules outside the standard library" is the
+output of `go list -deps` for the program, without the candidate's own module. The table counts modules, not
+packages.
+
+## Runs
+
+| Date | goxsltgo commit | Machine | Raw result |
+|---|---|---|---|
+| 2026-12-07 | `d25f936` (library code as committed) | Apple M4, macOS 27.0.1, Go 1.26.6, darwin/arm64, mains power | [results/compare.md](results/compare.md), [compare.tsv](results/compare.tsv), [compare-size.tsv](results/compare-size.tsv) |

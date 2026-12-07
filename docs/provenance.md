@@ -24,6 +24,10 @@ wewnętrznych ani dokumentacji projektowej nie czytamy i nie kopiujemy:
 
 - libxslt / libxml2 (`xsltproc`) i nakładki Go na nie (cgo);
 - Saxon, Xalan (Java i C++), MSXML / System.Xml.Xsl (.NET);
-- biblioteki XPath / XSLT w Go (np. pakiety XPath dla `encoding/xml` i podobne) — lista do uzupełnienia przy
-  porównaniu z konkurencją w etapie A;
+- biblioteki XPath / XSLT w Go (np. pakiety XPath dla `encoding/xml` i podobne), w tym znalezione 2026-12-07
+  procesory XSLT w Go: `github.com/go-xslt/xslt` z `github.com/go-nokogiri/nokogiri`,
+  `github.com/go-ruby-xslt/xslt` z `github.com/go-ruby-nokogiri/nokogiri`, `github.com/knroy/go-xml` (także `/v2`),
+  `github.com/speedata/goxslt` z `github.com/speedata/goxpath` i `goxml`, `github.com/jbowtie/ratago`
+  (i odgałęzienie `freemed/ratago`), `github.com/wamuir/go-xslt` (cgo). Wolno czytać tylko ich README i
+  dokumentację eksportowanego API (`go doc`), żeby je uruchomić;
 - implementacje XSLT w przeglądarkach (Blink, Gecko, WebKit).

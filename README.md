@@ -1,16 +1,88 @@
 # goxsltgo
 
-XSLT 1.0 and XPath 1.0 in pure Go: transform XML with an XSL stylesheet into HTML, XML or text. No cgo; built on
-[goxmlgo](https://github.com/polestorm/goxmlgo) of the same family. Written from the W3C recommendations.
+XSLT 1.0 and XPath 1.0 in pure Go: transform XML with an XSL stylesheet into HTML, XML or text. No cgo; one
+dependency, [goxmlgo](https://github.com/polestorm/goxmlgo) of the same family. Written from the W3C
+recommendations and checked against xsltproc on the official stylesheets of the Polish Central Repository of
+Templates (CRD), first of all the KSeF e-invoice FA(3).
 
-**Status: v0.1 in progress, not released.** The official stylesheets of the Polish Central Repository of
-Templates (CRD) for the KSeF invoices FA(3) and FA(2) and for VAT-UE(5) give the same output as xsltproc
-(result tree and HTML byte for byte, indentation after normalization; `docs/adr/0002-oracle-comparison-layers.md`).
-The scope of v0.1 comes from a measurement of what those stylesheets use (`docs/results/crd-usage.md`): full
-XPath 1.0 and most of XSLT 1.0. Not yet supported, refused at compile time with `xslt-unsupported`: `xsl:key`,
-`xsl:sort`, `format-number()`, `generate-id()`, `xsl:strip-space`, `xsl:attribute-set`, `xsl:apply-imports`
-and a few more (`requirements/xslt.md`, XSL-007). Where xsltproc departs from the W3C text, goxsltgo follows the
-text (`docs/adr/0003-spec-over-xsltproc.md`).
+Compared with the other XSLT processors written in pure Go[^ref], on 15 CRD documents with their official
+stylesheets (corpus and method are linked under the table):
+
+| | goxsltgo | go-xslt/xslt 0.1.0 | knroy/go-xml 2.3.1 | speedata/goxslt 0.0.6 |
+|---|:---:|:---:|:---:|:---:|
+| Pages with the same visible text as xsltproc, of 15[^text] | 15 🥇 | 0 | 15 🥇 | 0 |
+| Pages with the same HTML tree, of 15[^dom] | 15 🥇 | 0 | 15 🥇 | 0 |
+| Pages with the same bytes, indentation aside, of 15[^bytes] | 15 🥇 | 0 | 0 | 0 |
+| Pages with the same bytes with `indent="no"`, of 15 | 15 🥇 | 0 | 0 | 0 |
+| Compiling the FA(3) stylesheet[^time] | 3.54 ms | 2.04 ms 🥇 | 7.42 ms | not ranked |
+| Transforming one FA(3) invoice | 0.86 ms 🥇 | 14.29 ms | 1.05 ms | not ranked |
+| Added to a program[^size] | 917 kB | 644 kB 🥇 | 11,571 kB | 4,814 kB |
+| Modules outside the standard library | 1 🥇 | 2 | 1 🥇 | 4 |
+| XSLT version | 1.0, without `xsl:key`, `xsl:sort`, `format-number()` and a few more[^scope] | 1.0 | 2.0 and 3.0 | 3.0, beta |
+| Stylesheet modules and `document()` | one resolver for both; nothing else is opened | resolver for `xsl:import` and `xsl:include` | a resolver for each | read from the file system |
+| Cancellation with `context.Context` | yes | no | yes | no |
+| License | Apache 2.0 | BSD 3-Clause | MIT | BSD 3-Clause |
+| Released | not yet (v0.1 in progress) | v0.1.0 | v2.3.1 | v0.0.6 |
+
+The documents: [The test corpus](#the-test-corpus). How each number was measured and how to repeat it:
+[How the comparison was measured](#how-the-comparison-was-measured), in full in
+[docs/methodology.md](docs/methodology.md). Raw results: [docs/results/compare.md](docs/results/compare.md),
+measured on 2026-12-07 at commit `d25f936`.
+
+[^ref]: The candidates are only run, through their public API. goxsltgo is written from the W3C recommendations,
+    not from the source code of other implementations ([docs/provenance.md](docs/provenance.md)). Not measured:
+    go-ruby-xslt/xslt, described as the counterpart of go-xslt/xslt, because its only version requires Go 1.27;
+    jbowtie/ratago and wamuir/go-xslt, because they use cgo with libxslt.
+[^text]: The words a reader sees, in the same order. Both pages are parsed as HTML and compared without markup.
+    go-xslt/xslt does not pass the files that `document()` reads to its resolver, so offline the names that the
+    stylesheets take from the MF code lists stay empty: "PL ()" instead of "PL (POLSKA)" on every invoice, and
+    no tax office name on VAT-UE(5). On three FA(3) samples it also writes a space before ";" and "%"
+    ("40 %" instead of "40%"). The rest of its text is the same. speedata/goxslt leaves out most of the page:
+    26 pieces of text out of 163 on the first FA(3) sample, and on VAT-UE(5) it fails to open the file named in
+    `document()`.
+[^dom]: The same elements, attributes and text after parsing. The `<meta>` that XSLT adds to an HTML page,
+    namespace declarations, the order of attributes, whitespace and `checked` versus `checked="checked"` are
+    ignored.
+[^bytes]: The bytes xsltproc writes, after whitespace between tags is removed. knroy/go-xml writes U+00A0 as
+    `&nbsp;` and leaves out the final newline. A browser shows the same page, but the bytes differ.
+[^time]: Median of 20 runs on an Apple M4. Compiling includes every imported stylesheet. Transforming includes
+    parsing the invoice and writing the HTML. Times are ranked only for candidates that render the whole page.
+    speedata/goxslt (3.32 ms and 0.11 ms) leaves out most of it, so its times are not comparable. The measurement
+    ran on a working machine; differences under about 10 % are not a ranking.
+[^size]: Size of a program that compiles a stylesheet and transforms one document, minus the same program without
+    XSLT; `CGO_ENABLED=0 go build -trimpath -ldflags="-s -w"`, macOS arm64.
+[^scope]: The scope of v0.1 is what the CRD stylesheets use, measured in [docs/results/crd-usage.md](docs/results/crd-usage.md).
+    The rest is refused at compile time with `xslt-unsupported` ([requirements/xslt.md](requirements/xslt.md), XSL-007).
+
+## Why goxsltgo
+
+- **The same page as xsltproc.** The official MF stylesheets give the bytes that xsltproc gives. Where xsltproc
+  departs from the W3C text (four places, none in the CRD stylesheets), goxsltgo follows the text and says so
+  ([ADR 0003](docs/adr/0003-spec-over-xsltproc.md)).
+- **Nothing is opened behind your back.** `xsl:import`, `xsl:include` and `document()` all go through one resolver
+  that you provide. Without it, the stylesheet cannot read a file or the network.
+- **Limits for stylesheets you did not write.** Template nesting and output size are capped, a `context.Context`
+  stops a transformation, and every error has a fixed code and the place in the stylesheet
+  ([docs/errors.md](docs/errors.md)).
+- **Small and fast where it counts.** A stylesheet is compiled once and reused from many goroutines. One FA(3)
+  invoice is rendered in under a millisecond.
+
+Where goxsltgo is weaker:
+
+- It covers less of XSLT 1.0 than go-xslt/xslt: `xsl:key`, `xsl:sort`, `format-number()`, `generate-id()`,
+  `xsl:strip-space`, `xsl:attribute-set`, `xsl:apply-imports` and `xsl:number` without `value` come in stage B
+  ([roadmap](docs/roadmap.md)). A stylesheet that uses them is refused at compile time, never run halfway.
+- It has no XSLT 2.0 or 3.0, which knroy/go-xml and speedata/goxslt offer.
+- go-xslt/xslt compiles faster and adds less to a program.
+- It has not been released, and its release fuzzing campaign is still running.
+
+## Contents
+
+- `xslt`: the processor (`Compile`, `Stylesheet.Transform`, `Options`, `Error`)
+- `internal/xpath`: XPath 1.0 (parser, 27 functions, 13 axes, patterns)
+- `internal/tree`, `internal/serialize`: the data model and the xml, html and text output methods
+- `tools/`: `crdfetch` (downloads and checks the CRD corpus), `oracle` (runs xsltproc to make the expected
+  results), `compare` (the comparison above), `crdusage` (what the CRD stylesheets use)
 
 ## Usage
 
@@ -30,8 +102,47 @@ html, err := s.Transform(ctx, invoiceXML, nil)
 A compiled `*Stylesheet` can be reused. Limits: `Options.MaxDepth` (template nesting) and
 `Options.MaxOutputNodes`; `ctx` cancels a transformation.
 
+## Status
+
+v0.1 is in progress and not released. The stylesheets for KSeF FA(3) and FA(2) and for VAT-UE(5) give the same
+output as xsltproc in all three layers of [ADR 0002](docs/adr/0002-oracle-comparison-layers.md): the result tree
+and the HTML byte for byte, and the indented HTML after whitespace normalization. Fuzzing so far: short local runs
+only; the release campaign runs on the fuzzing stations ([docs/test-log.md](docs/test-log.md)).
+
+## The test corpus
+
+- `testdata/crd/`: the CRD stylesheets and the MF schemas and code lists they read. They are copied unchanged,
+  with a manifest of addresses and SHA-256 checksums; `go -C tools/crdfetch run . verify -root ../../testdata/crd`
+  checks them.
+- `testdata/samples/`: 15 fictitious documents, each valid against its schema: 10 FA(3) invoices covering 280 of
+  the 285 FA(3) elements the stylesheet refers to, 4 FA(2) invoices and 1 VAT-UE(5) declaration.
+- `testdata/oracle/`: what xsltproc (libxslt 1.1.35) makes of them. `tools/oracle` makes these files again.
+- `testdata/cases/`: synthetic stylesheets for single instructions and for errors.
+
+## How the comparison was measured
+
+```sh
+cd tools/compare
+go run . -repo ../.. -runs 20
+```
+
+The tool runs every candidate offline on the 15 samples, compares each page with xsltproc's in four ways, times
+compiling and transforming (median of 20 runs), and builds a small program per candidate to measure size. It writes
+`docs/results/compare.tsv`, `compare-size.tsv` and `compare.md`. Candidate versions, settings, the machine and the
+known sources of noise are in [docs/methodology.md](docs/methodology.md).
+
 ## Documentation
 
-Plan: `docs/roadmap.md`; decisions: `docs/adr/`; error codes: `docs/errors.md`; requirements:
-`requirements/`; tests and measurements: `docs/testing.md`, `docs/test-log.md`; provenance: `docs/provenance.md`;
-changes: `docs/CHANGELOG.md`.
+- [docs/roadmap.md](docs/roadmap.md): the plan
+- [docs/adr/](docs/adr/): decisions
+- [docs/errors.md](docs/errors.md): error codes
+- [requirements/](requirements/): requirements
+- [docs/testing.md](docs/testing.md), [docs/test-log.md](docs/test-log.md): tests and measurements
+- [docs/methodology.md](docs/methodology.md): the method of the comparison
+- [docs/provenance.md](docs/provenance.md): provenance
+- [docs/CHANGELOG.md](docs/CHANGELOG.md): changes
+
+## License
+
+Apache 2.0, see [LICENSE](LICENSE). The CRD stylesheets and schemas in `testdata/crd/` are official documents of the
+Polish Ministry of Finance, and `testdata/oracle/` holds xsltproc's output; see [NOTICE](NOTICE).
