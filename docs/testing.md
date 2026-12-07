@@ -2,13 +2,12 @@
 
 | Warstwa | Gdzie | Co sprawdza |
 |---|---|---|
-| jednostkowe XPath | `internal/xpath/*_test.go` | składnia, funkcje, osie, wzorce, liczby |
-| model drzewa | `internal/tree/tree_test.go` | scalanie tekstu, porządek dokumentu, przestrzenie nazw |
+| XPath i model danych | moduł `goxpathgo` (własne testy i wymagania); tu `xslt/xpath_test.go` | model danych widziany z arkusza, błędy wyrażeń i limit XPath jako `*Error` |
 | korpus CRD | `xslt/corpus_test.go` | trzy warstwy ADR 0002 wobec `testdata/oracle` |
 | przypadki syntetyczne | `xslt/cases_test.go`, `testdata/cases` | instrukcje i zapis wobec `testdata/oracle/cases`; błędy wobec `errors.tsv` |
 | rekomendacja zamiast `xsltproc` | `xslt/spec_test.go` | ADR 0003 |
 | wymagania | `xslt/requirements_test.go` | pokrycie `requirements/`, katalog błędów, dokumentacja API |
-| fuzzing | `xslt/fuzz_test.go`, `internal/xpath` | bez paniki, tylko `*Error` |
+| fuzzing | `xslt/fuzz_test.go` (wyrażenia: fuzzery `goxpathgo`) | bez paniki, tylko `*Error` |
 
 Wyrocznię odtwarza `go -C tools/oracle run . -repo ../..` (wymaga `xsltproc`). Porównanie z konkurencją:
 `cd tools/compare && go run . -repo ../.. -runs 20` (metoda: `docs/methodology.md`, wynik: `docs/results/compare.md`).
@@ -23,3 +22,8 @@ Datowane, z commitem i sposobem pomiaru. Pomiary własne; porównanie z innymi p
 | 2026-12-07 | working tree na `fd3f3d5` | transformacja FA(3), próbka `sprzedaz` | 1,25 ms/op, 2,5 MB/op, 21 486 alokacji/op | `go test -run XXX -bench BenchmarkTransformFA3 -benchtime 2s .`, Mac właściciela (Apple M, darwin/arm64), Go 1.26 |
 | 2026-12-07 | working tree na `fd3f3d5` | kompilacja `styl.xsl` FA(3) z importami | 3,8 ms/op, 6,5 MB/op, 61 359 alokacji/op | `BenchmarkCompileFA3`, jak wyżej |
 | 2026-12-07 | `d25f936` (kod biblioteki) | porównanie z go-xslt/xslt 0.1.0, knroy/go-xml 2.3.1, speedata/goxslt 0.0.6 na 15 próbkach CRD | goxsltgo 15/15 w czterech porównaniach; kompilacja FA(3) 3,54 ms, transformacja 0,86 ms (mediany z 20) | `tools/compare`, Mac właściciela (Apple M4, macOS 27.0.1, zasilacz), Go 1.26.6; `docs/results/compare.md` |
+| 2026-12-07 | working tree na `c11aa99`, przed przejściem na `goxpathgo` (własne `internal/xpath`, `internal/tree`) | transformacja FA(3), próbka `sprzedaz` | 1,26 ms/op (1,23–1,28), 2,51 MB/op, 21 490 alokacji/op | `BenchmarkTransformFA3`, mediana z 7 przebiegów binarki testu na przemian z binarką „po”, domyślne `GOMAXPROCS`; Mac właściciela (Apple M4, zasilacz), Go 1.26.6 |
+| 2026-12-07 | working tree na `c11aa99`, po przejściu na `goxpathgo` `70e46ec` | transformacja FA(3), próbka `sprzedaz` | 1,09 ms/op (1,08–1,10), 2,08 MB/op, 20 653 alokacji/op: o 14% szybciej | jak wyżej |
+| 2026-12-07 | przed przejściem, jak wyżej | kompilacja `styl.xsl` FA(3) z importami | 3,89 ms/op (3,86–3,91), 6,63 MB/op, 63 817 alokacji/op | `BenchmarkCompileFA3`, jak wyżej |
+| 2026-12-07 | po przejściu, jak wyżej | kompilacja `styl.xsl` FA(3) z importami | 3,29 ms/op (3,21–3,33), 5,13 MB/op, 53 290 alokacji/op: o 16% szybciej | jak wyżej |
+| 2026-12-07 | przed i po, jak wyżej | to samo na jednym rdzeniu (`-test.cpu 1`), mediana z 6 | transformacja 1,65 → 1,46 ms/op, kompilacja 4,94 → 4,05 ms/op | jak wyżej; w tle działała inna sesja, więc liczby bezwzględne są wyższe |

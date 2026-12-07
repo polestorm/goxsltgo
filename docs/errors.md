@@ -23,9 +23,17 @@ the underlying error (an XPath error, a Resolver error, a parse error).
 | `xpath-not-node-set` | `CodeXPathNotNodeSet` | a node-set was required (path step, predicate, union, `apply-templates`, `for-each`) and the value is not one; a result tree fragment is not a node-set in XSLT 1.0 |
 | `xpath-pattern` | `CodeXPathPattern` | a `match` attribute is a valid expression but not a pattern (XSLT 1.0, 5.2) |
 | `xpath-function` | `CodeXPathFunction` | a function failed on its arguments |
+| `xpath-limit-expr-depth` | `CodeXPathLimitExprDepth` | an expression is nested deeper than goxpathgo allows (default 256) |
+| `xpath-limit-steps` | `CodeXPathLimitSteps` | the evaluation of one expression took more steps than goxpathgo allows (default 10 000 000) |
+| `xpath-limit-node-set` | `CodeXPathLimitNodeSet` | an expression made a node-set larger than goxpathgo allows (default 1 000 000 nodes) |
+| `xpath-limit-string` | `CodeXPathLimitString` | `concat()` built a string longer than goxpathgo allows (default 16 MiB) |
+| `xpath-limit-nodes` | `CodeXPathLimitNodes` | the stylesheet, the source or a `document()` resource has more nodes than goxpathgo allows (default 2 000 000) |
+| `xpath-limit-tree-depth` | `CodeXPathLimitTreeDepth` | elements of the stylesheet, the source or a `document()` resource are nested deeper than goxpathgo allows (default 512) |
 | `limit-depth` | `CodeLimitDepth` | template calls are nested deeper than `Options.MaxDepth` (default 3000) |
 | `limit-output` | `CodeLimitOutput` | the result has more nodes than `Options.MaxOutputNodes` (default 10 000 000) |
 | `canceled` | `CodeCanceled` | the context passed to `Transform` was canceled or its deadline passed |
+
+The `xpath-limit-*` defaults are those of goxpathgo and are provisional (goxpathgo ADR 0002).
 
 An error raised by `document()` inside an expression keeps its own code (`xslt-resolve`, `xml-parse`), not
 `xpath-function`.

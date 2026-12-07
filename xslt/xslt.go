@@ -17,9 +17,7 @@ import (
 	"bytes"
 	"context"
 	"errors"
-
-	"github.com/polestorm/goxmlgo/xmltree"
-	"github.com/polestorm/goxsltgo/internal/tree"
+	"github.com/polestorm/goxpathgo/xpath"
 )
 
 // Resolver returns the bytes of the resource at an absolute URI. It is called for xsl:import, xsl:include and
@@ -58,7 +56,8 @@ func Compile(stylesheet []byte, opts Options) (*Stylesheet, error) {
 
 // Transform applies the stylesheet to a source document and returns the serialized result.
 func (s *Stylesheet) Transform(ctx context.Context, source []byte, params Params) ([]byte, error) {
-	doc, err := parseXML(source, "", 0)
+	// dokument źródłowy dostaje numer po modułach arkusza, żeby kolejność drzew była stała
+	doc, err := parseXML(source, "", s.nextSeq+1)
 	if err != nil {
 		return nil, err
 	}
@@ -70,14 +69,18 @@ func (s *Stylesheet) Transform(ctx context.Context, source []byte, params Params
 }
 
 // parseXML czyta dokument XML do modelu XPath.
-func parseXML(src []byte, uri string, seq int) (*tree.Doc, error) {
-	x, err := xmltree.Parse(bytes.NewReader(src), xmltree.Options{})
+func parseXML(src []byte, uri string, seq int) (*xpath.Document, error) {
+	d, err := xpath.Parse(bytes.NewReader(src), xpath.ParseOptions{URI: uri, Sequence: seq})
 	if err != nil {
-		var e *Error
-		if errors.As(err, &e) {
-			return nil, e
+		var xe *xpath.Error
+		if errors.As(err, &xe) {
+			if xe.Code != xpath.CodeDocument {
+				// limit węzłów albo głębokości drzewa: kod XPath zostaje
+				return nil, &Error{Code: xe.Code, URI: uri, Message: xe.Message}
+			}
+			err = xe.Err
 		}
 		return nil, &Error{Code: CodeParse, URI: uri, Message: "the document is not well-formed", Err: err}
 	}
-	return tree.FromXMLTree(x, uri, seq), nil
+	return d, nil
 }

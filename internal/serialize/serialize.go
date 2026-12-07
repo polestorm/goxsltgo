@@ -5,10 +5,9 @@ package serialize
 
 import (
 	"bufio"
+	"github.com/polestorm/goxpathgo/xpath"
 	"io"
 	"strings"
-
-	"github.com/polestorm/goxsltgo/internal/tree"
 )
 
 // Settings to ustawienia xsl:output po scaleniu.
@@ -25,13 +24,13 @@ type Settings struct {
 }
 
 // Write zapisuje dzieci korzenia drzewa wyniku.
-func Write(w io.Writer, root *tree.Node, s Settings) error {
+func Write(w io.Writer, root *xpath.Node, s Settings) error {
 	bw := bufio.NewWriter(w)
 	switch s.Method {
 	case "html":
 		writeHTML(bw, root, s)
 	case "text":
-		for _, n := range root.Children {
+		for n := root.FirstChild(); n != nil; n = n.NextSibling() {
 			bw.WriteString(n.StringValue())
 		}
 	default:
@@ -45,7 +44,7 @@ type scope map[string]string
 
 // declarations zwraca deklaracje, które trzeba zapisać na elemencie, i zasięg dla jego dzieci: przestrzenie
 // z węzłów przestrzeni nazw elementu (Decls), przestrzeń jego nazwy i nazw atrybutów, jeśli w zasięgu jej nie ma.
-func declarations(n *tree.Node, parent scope) ([][2]string, scope) {
+func declarations(n *xpath.Node, parent scope) ([][2]string, scope) {
 	var out [][2]string
 	sc := parent
 	need := func(prefix, uri string) {
@@ -73,13 +72,14 @@ func declarations(n *tree.Node, parent scope) ([][2]string, scope) {
 		sc[prefix] = uri
 		out = append(out, [2]string{prefix, uri})
 	}
-	for _, d := range n.Decls {
+	for _, d := range n.DeclaredNamespaces() {
 		need(d.Prefix, d.URI)
 	}
-	need(n.Prefix, n.Space)
-	for _, a := range n.Attrs {
-		if a.Space != "" {
-			need(a.Prefix, a.Space)
+	need(n.Prefix(), n.Space())
+	for i := range n.NumAttrs() {
+		a := n.AttrAt(i)
+		if a.Space() != "" {
+			need(a.Prefix(), a.Space())
 		}
 	}
 	return out, sc
@@ -95,24 +95,24 @@ func writeDecl(w *bufio.Writer, d [2]string) {
 	w.WriteByte('"')
 }
 
-func qname(n *tree.Node) string {
-	if n.Prefix == "" {
-		return n.Local
+func qname(n *xpath.Node) string {
+	if n.Prefix() == "" {
+		return n.Local()
 	}
-	return n.Prefix + ":" + n.Local
+	return n.Prefix() + ":" + n.Local()
 }
 
 // documentElementName zwraca nazwę pierwszego elementu wyniku (dla DOCTYPE).
-func documentElementName(root *tree.Node) string {
-	for _, c := range root.Children {
-		if c.Kind == tree.Element {
+func documentElementName(root *xpath.Node) string {
+	for c := root.FirstChild(); c != nil; c = c.NextSibling() {
+		if c.Kind() == xpath.KindElement {
 			return qname(c)
 		}
 	}
 	return ""
 }
 
-func writeDoctype(w *bufio.Writer, root *tree.Node, s Settings, html bool) {
+func writeDoctype(w *bufio.Writer, root *xpath.Node, s Settings, html bool) {
 	name := documentElementName(root)
 	if html && name == "" {
 		name = "html"
@@ -193,7 +193,7 @@ func escapeAttr(w *bufio.Writer, s string) {
 
 // --- xml ---
 
-func writeXML(w *bufio.Writer, root *tree.Node, s Settings) {
+func writeXML(w *bufio.Writer, root *xpath.Node, s Settings) {
 	if !s.OmitXMLDecl {
 		v := s.Version
 		if v == "" || v == "4.01" || v == "4.0" {
@@ -210,7 +210,7 @@ func writeXML(w *bufio.Writer, root *tree.Node, s Settings) {
 	}
 	writeDoctype(w, root, s, false)
 	x := &xmlWriter{w: w, indent: s.Indent}
-	for _, c := range root.Children {
+	for c := root.FirstChild(); c != nil; c = c.NextSibling() {
 		x.node(c, scope{}, 0)
 	}
 }
@@ -220,36 +220,37 @@ type xmlWriter struct {
 	indent bool
 }
 
-func (x *xmlWriter) node(n *tree.Node, sc scope, depth int) {
+func (x *xmlWriter) node(n *xpath.Node, sc scope, depth int) {
 	w := x.w
-	switch n.Kind {
-	case tree.Text:
-		escapeText(w, n.Value)
-	case tree.Comment:
-		w.WriteString("<!--" + n.Value + "-->")
-	case tree.ProcInst:
-		w.WriteString("<?" + n.Local)
-		if n.Value != "" {
-			w.WriteString(" " + n.Value)
+	switch n.Kind() {
+	case xpath.KindText:
+		escapeText(w, n.Value())
+	case xpath.KindComment:
+		w.WriteString("<!--" + n.Value() + "-->")
+	case xpath.KindProcInst:
+		w.WriteString("<?" + n.Local())
+		if n.Value() != "" {
+			w.WriteString(" " + n.Value())
 		}
 		w.WriteString("?>")
-	case tree.Element:
+	case xpath.KindElement:
 		decls, inner := declarations(n, sc)
 		w.WriteString("<" + qname(n))
 		for _, d := range decls {
 			writeDecl(w, d)
 		}
-		for _, a := range n.Attrs {
+		for i := range n.NumAttrs() {
+			a := n.AttrAt(i)
 			w.WriteString(" " + qname(a) + `="`)
-			escapeAttr(w, a.Value)
+			escapeAttr(w, a.Value())
 			w.WriteByte('"')
 		}
-		if len(n.Children) == 0 {
+		if n.NumChildren() == 0 {
 			w.WriteString("/>")
 			return
 		}
 		w.WriteByte('>')
-		for _, c := range n.Children {
+		for c := n.FirstChild(); c != nil; c = c.NextSibling() {
 			x.node(c, inner, depth+1)
 		}
 		w.WriteString("</" + qname(n) + ">")
@@ -274,10 +275,10 @@ var htmlBoolean = map[string]bool{
 // htmlRaw to elementy, których tekstu nie escapujemy (16.2).
 var htmlRaw = map[string]bool{"script": true, "style": true}
 
-func writeHTML(w *bufio.Writer, root *tree.Node, s Settings) {
+func writeHTML(w *bufio.Writer, root *xpath.Node, s Settings) {
 	writeDoctype(w, root, s, true)
 	h := &htmlWriter{w: w, s: s}
-	for _, c := range root.Children {
+	for c := root.FirstChild(); c != nil; c = c.NextSibling() {
 		h.node(c, scope{}, false)
 	}
 	w.WriteByte('\n')
@@ -288,41 +289,42 @@ type htmlWriter struct {
 	s Settings
 }
 
-func isHTML(n *tree.Node) bool { return n.Kind == tree.Element && n.Space == "" }
+func isHTML(n *xpath.Node) bool { return n.Kind() == xpath.KindElement && n.Space() == "" }
 
-func (h *htmlWriter) node(n *tree.Node, sc scope, raw bool) {
+func (h *htmlWriter) node(n *xpath.Node, sc scope, raw bool) {
 	w := h.w
-	switch n.Kind {
-	case tree.Text:
+	switch n.Kind() {
+	case xpath.KindText:
 		if raw {
-			w.WriteString(n.Value)
+			w.WriteString(n.Value())
 		} else {
-			escapeHTMLText(w, n.Value)
+			escapeHTMLText(w, n.Value())
 		}
-	case tree.Comment:
-		w.WriteString("<!--" + n.Value + "-->")
-	case tree.ProcInst:
-		w.WriteString("<?" + n.Local)
-		if n.Value != "" {
-			w.WriteString(" " + n.Value)
+	case xpath.KindComment:
+		w.WriteString("<!--" + n.Value() + "-->")
+	case xpath.KindProcInst:
+		w.WriteString("<?" + n.Local())
+		if n.Value() != "" {
+			w.WriteString(" " + n.Value())
 		}
 		w.WriteString(">")
-	case tree.Element:
-		lname := strings.ToLower(n.Local)
+	case xpath.KindElement:
+		lname := strings.ToLower(n.Local())
 		decls, inner := declarations(n, sc)
 		w.WriteString("<" + qname(n))
 		for _, d := range decls {
 			writeDecl(w, d)
 		}
-		for _, a := range n.Attrs {
+		for i := range n.NumAttrs() {
+			a := n.AttrAt(i)
 			an := qname(a)
-			if isHTML(n) && a.Space == "" && htmlBoolean[strings.ToLower(a.Local)] {
+			if isHTML(n) && a.Space() == "" && htmlBoolean[strings.ToLower(a.Local())] {
 				w.WriteString(" " + an)
 				continue
 			}
 			w.WriteString(" " + an + "=")
-			v := a.Value
-			if isHTML(n) && a.Space == "" && isURIAttr(lname, strings.ToLower(a.Local)) {
+			v := a.Value()
+			if isHTML(n) && a.Space() == "" && isURIAttr(lname, strings.ToLower(a.Local())) {
 				v = escapeURI(strings.TrimLeft(v, " \t\r\n"))
 			}
 			writeHTMLAttrValue(w, v)
@@ -331,11 +333,11 @@ func (h *htmlWriter) node(n *tree.Node, sc scope, raw bool) {
 		if isHTML(n) && lname == "head" {
 			w.WriteString(`<meta http-equiv="Content-Type" content="` + h.contentType() + `">`)
 		}
-		if isHTML(n) && htmlEmpty[lname] && len(n.Children) == 0 {
+		if isHTML(n) && htmlEmpty[lname] && n.NumChildren() == 0 {
 			return
 		}
 		childRaw := isHTML(n) && htmlRaw[lname]
-		for _, c := range n.Children {
+		for c := n.FirstChild(); c != nil; c = c.NextSibling() {
 			if isHTML(n) && lname == "head" && isMeta(c) {
 				continue // xsltproc zastępuje własny meta Content-Type
 			}
@@ -353,8 +355,8 @@ func (h *htmlWriter) contentType() string {
 	return mt + "; charset=" + h.s.Encoding
 }
 
-func isMeta(n *tree.Node) bool {
-	if !isHTML(n) || !strings.EqualFold(n.Local, "meta") {
+func isMeta(n *xpath.Node) bool {
+	if !isHTML(n) || !strings.EqualFold(n.Local(), "meta") {
 		return false
 	}
 	v, _ := n.Attr("", "http-equiv")

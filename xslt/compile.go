@@ -7,8 +7,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/polestorm/goxsltgo/internal/tree"
-	"github.com/polestorm/goxsltgo/internal/xpath"
+	"github.com/polestorm/goxpathgo/xpath"
 )
 
 const xslNS = "http://www.w3.org/1999/XSL/Transform"
@@ -37,8 +36,8 @@ type Stylesheet struct {
 
 type module struct {
 	uri     string
-	doc     *tree.Doc
-	root    *tree.Node
+	doc     *xpath.Document
+	root    *xpath.Node
 	imports []*module
 	// top: elementy najwyższego poziomu (bez xsl:import), z wklejonymi elementami modułów z xsl:include
 	top  []topElem
@@ -46,7 +45,7 @@ type module struct {
 }
 
 type topElem struct {
-	el  *tree.Node
+	el  *xpath.Node
 	uri string // moduł, z którego element pochodzi (dla document() i komunikatów)
 }
 
@@ -57,7 +56,7 @@ type template struct {
 	params []*varDecl
 	body   []instr
 	prec   int
-	el     *tree.Node
+	el     *xpath.Node
 	uri    string
 }
 
@@ -74,7 +73,7 @@ type varDecl struct {
 	sel     *xpath.Expr
 	body    []instr
 	isParam bool
-	el      *tree.Node
+	el      *xpath.Node
 	uri     string
 }
 
@@ -168,13 +167,13 @@ func resolveURI(base, ref string) string {
 	return b.ResolveReference(r).String()
 }
 
-func (c *compiler) fetch(uri string, el *tree.Node, from string) ([]byte, error) {
+func (c *compiler) fetch(uri string, el *xpath.Node, from string) ([]byte, error) {
 	if c.opts.Resolver == nil {
-		return nil, &Error{Code: CodeResolve, URI: from, Line: el.Line, Column: el.Column, Message: "no Resolver to load " + uri}
+		return nil, &Error{Code: CodeResolve, URI: from, Line: el.Line(), Column: el.Column(), Message: "no Resolver to load " + uri}
 	}
 	b, err := c.opts.Resolver(uri)
 	if err != nil {
-		return nil, &Error{Code: CodeResolve, URI: from, Line: el.Line, Column: el.Column, Message: "cannot load " + uri, Err: err}
+		return nil, &Error{Code: CodeResolve, URI: from, Line: el.Line(), Column: el.Column(), Message: "cannot load " + uri, Err: err}
 	}
 	return b, nil
 }
@@ -199,7 +198,7 @@ func (c *compiler) load(uri string, src []byte) (*module, error) {
 		return nil, err
 	}
 	root := documentElement(doc)
-	if root == nil || root.Space != xslNS || (root.Local != "stylesheet" && root.Local != "transform") {
+	if root == nil || root.Space() != xslNS || (root.Local() != "stylesheet" && root.Local() != "transform") {
 		if _, simplified := root.Attr(xslNS, "version"); root != nil && simplified {
 			return nil, c.errAt(CodeUnsupported, uri, root, "a literal result element as the stylesheet is not supported")
 		}
@@ -211,7 +210,7 @@ func (c *compiler) load(uri string, src []byte) (*module, error) {
 	m := &module{uri: uri, doc: doc, root: root}
 	importsAllowed := true
 	for _, el := range elementChildren(root) {
-		if el.Space == xslNS && el.Local == "import" {
+		if el.Space() == xslNS && el.Local() == "import" {
 			if !importsAllowed {
 				return nil, c.errAt(CodeStylesheet, uri, el, "xsl:import must come before other top-level elements")
 			}
@@ -223,7 +222,7 @@ func (c *compiler) load(uri string, src []byte) (*module, error) {
 			continue
 		}
 		importsAllowed = false
-		if el.Space == xslNS && el.Local == "include" {
+		if el.Space() == xslNS && el.Local() == "include" {
 			inc, err := c.loadRef(m.uri, el)
 			if err != nil {
 				return nil, err
@@ -242,10 +241,10 @@ func (c *compiler) load(uri string, src []byte) (*module, error) {
 	return m, nil
 }
 
-func (c *compiler) loadRef(base string, el *tree.Node) (*module, error) {
+func (c *compiler) loadRef(base string, el *xpath.Node) (*module, error) {
 	href, ok := el.Attr("", "href")
 	if !ok {
-		return nil, c.errAt(CodeStylesheet, base, el, "xsl:"+el.Local+" has no href attribute")
+		return nil, c.errAt(CodeStylesheet, base, el, "xsl:"+el.Local()+" has no href attribute")
 	}
 	abs := resolveURI(base, href)
 	if m, ok := c.modules[abs]; ok {
@@ -261,29 +260,29 @@ func (c *compiler) loadRef(base string, el *tree.Node) (*module, error) {
 	return c.load(abs, src)
 }
 
-func documentElement(d *tree.Doc) *tree.Node {
-	for _, ch := range d.Root.Children {
-		if ch.Kind == tree.Element {
+func documentElement(d *xpath.Document) *xpath.Node {
+	for ch := d.Root().FirstChild(); ch != nil; ch = ch.NextSibling() {
+		if ch.Kind() == xpath.KindElement {
 			return ch
 		}
 	}
 	return nil
 }
 
-func elementChildren(n *tree.Node) []*tree.Node {
-	var out []*tree.Node
-	for _, ch := range n.Children {
-		if ch.Kind == tree.Element {
+func elementChildren(n *xpath.Node) []*xpath.Node {
+	var out []*xpath.Node
+	for ch := n.FirstChild(); ch != nil; ch = ch.NextSibling() {
+		if ch.Kind() == xpath.KindElement {
 			out = append(out, ch)
 		}
 	}
 	return out
 }
 
-func (c *compiler) errAt(code, uri string, el *tree.Node, msg string) *Error {
+func (c *compiler) errAt(code, uri string, el *xpath.Node, msg string) *Error {
 	e := &Error{Code: code, URI: uri, Message: msg}
 	if el != nil {
-		e.Line, e.Column = el.Line, el.Column
+		e.Line, e.Column = el.Line(), el.Column()
 	}
 	return e
 }
@@ -292,10 +291,10 @@ func (c *compiler) errAt(code, uri string, el *tree.Node, msg string) *Error {
 func (c *compiler) declarations(m *module) error {
 	for _, te := range m.top {
 		el, uri := te.el, te.uri
-		if el.Space != xslNS {
+		if el.Space() != xslNS {
 			continue // elementy najwyższego poziomu spoza XSLT są dozwolone i pomijane (2.2)
 		}
-		switch el.Local {
+		switch el.Local() {
 		case "template":
 			if err := c.templateDecl(m, el, uri); err != nil {
 				return err
@@ -322,28 +321,28 @@ func (c *compiler) declarations(m *module) error {
 			}
 		case "strip-space", "preserve-space":
 			// preserve-space bez strip-space nic nie zmienia (domyślnie zachowujemy wszystko)
-			if el.Local == "strip-space" {
+			if el.Local() == "strip-space" {
 				return c.errAt(CodeUnsupported, uri, el, "xsl:strip-space is not supported yet")
 			}
 		case "key", "decimal-format", "attribute-set", "namespace-alias":
-			return c.errAt(CodeUnsupported, uri, el, "xsl:"+el.Local+" is not supported yet")
+			return c.errAt(CodeUnsupported, uri, el, "xsl:"+el.Local()+" is not supported yet")
 		case "import":
 			return c.errAt(CodeStylesheet, uri, el, "xsl:import must come before other top-level elements")
 		default:
-			return c.errAt(CodeStylesheet, uri, el, "xsl:"+el.Local+" is not allowed at the top level")
+			return c.errAt(CodeStylesheet, uri, el, "xsl:"+el.Local()+" is not allowed at the top level")
 		}
 	}
 	return nil
 }
 
-func withPlace(err error, uri string, el *tree.Node) error {
+func withPlace(err error, uri string, el *xpath.Node) error {
 	var e *Error
 	if errors.As(err, &e) {
 		if e.URI == "" {
 			e.URI = uri
 		}
 		if e.Line == 0 && el != nil {
-			e.Line, e.Column = el.Line, el.Column
+			e.Line, e.Column = el.Line(), el.Column()
 		}
 	}
 	return err
@@ -351,7 +350,7 @@ func withPlace(err error, uri string, el *tree.Node) error {
 
 // expandQName rozwija QName z atrybutu (nazwa szablonu, trybu, zmiennej) w zasięgu przestrzeni nazw elementu;
 // nazwa bez prefiksu nie ma przestrzeni.
-func (c *compiler) expandQName(el *tree.Node, uri, s string) (qname, error) {
+func (c *compiler) expandQName(el *xpath.Node, uri, s string) (qname, error) {
 	s = strings.TrimSpace(s)
 	prefix, local, ok := strings.Cut(s, ":")
 	if !ok {
@@ -364,7 +363,7 @@ func (c *compiler) expandQName(el *tree.Node, uri, s string) (qname, error) {
 	return qname{ns, local}, nil
 }
 
-func (c *compiler) templateDecl(m *module, el *tree.Node, uri string) error {
+func (c *compiler) templateDecl(m *module, el *xpath.Node, uri string) error {
 	t := &template{prec: m.prec, el: el, uri: uri}
 	if n, ok := el.Attr("", "name"); ok {
 		q, err := c.expandQName(el, uri, n)
@@ -410,7 +409,7 @@ func (c *compiler) templateDecl(m *module, el *tree.Node, uri string) error {
 			explicit, hasPriority = f, true
 		}
 		for _, a := range alts {
-			pr := a.Priority
+			pr := a.DefaultPriority()
 			if hasPriority {
 				pr = explicit
 			}
@@ -422,7 +421,7 @@ func (c *compiler) templateDecl(m *module, el *tree.Node, uri string) error {
 }
 
 // templateBody dzieli treść szablonu na xsl:param (na początku) i resztę.
-func (c *compiler) templateBody(el *tree.Node, uri string) ([]*varDecl, []instr, error) {
+func (c *compiler) templateBody(el *xpath.Node, uri string) ([]*varDecl, []instr, error) {
 	var params []*varDecl
 	c.locals = c.locals[:0]
 	defer func() { c.locals = c.locals[:0] }()
@@ -430,7 +429,7 @@ func (c *compiler) templateBody(el *tree.Node, uri string) ([]*varDecl, []instr,
 	i := 0
 	for ; i < len(kids); i++ {
 		k := kids[i]
-		if k.Kind != tree.Element || k.Space != xslNS || k.Local != "param" {
+		if k.Kind() != xpath.KindElement || k.Space() != xslNS || k.Local() != "param" {
 			break
 		}
 		d, err := c.varDecl(k, uri)
@@ -449,19 +448,19 @@ func (c *compiler) templateBody(el *tree.Node, uri string) ([]*varDecl, []instr,
 	return params, body, nil
 }
 
-func (c *compiler) varDecl(el *tree.Node, uri string) (*varDecl, error) {
+func (c *compiler) varDecl(el *xpath.Node, uri string) (*varDecl, error) {
 	n, ok := el.Attr("", "name")
 	if !ok {
-		return nil, c.errAt(CodeStylesheet, uri, el, "xsl:"+el.Local+" has no name attribute")
+		return nil, c.errAt(CodeStylesheet, uri, el, "xsl:"+el.Local()+" has no name attribute")
 	}
 	q, err := c.expandQName(el, uri, n)
 	if err != nil {
 		return nil, err
 	}
-	d := &varDecl{name: q, isParam: el.Local == "param" || el.Local == "with-param", el: el, uri: uri}
+	d := &varDecl{name: q, isParam: el.Local() == "param" || el.Local() == "with-param", el: el, uri: uri}
 	if sel, ok := el.Attr("", "select"); ok {
 		if len(c.significantChildren(el)) > 0 {
-			return nil, c.errAt(CodeStylesheet, uri, el, "xsl:"+el.Local+" has both a select attribute and content")
+			return nil, c.errAt(CodeStylesheet, uri, el, "xsl:"+el.Local()+" has both a select attribute and content")
 		}
 		d.sel, err = c.expr(sel, el, uri)
 		if err != nil {
@@ -481,14 +480,14 @@ func (c *compiler) varDecl(el *tree.Node, uri string) (*varDecl, error) {
 
 // significantChildren pomija w arkuszu węzły tekstowe z samych białych znaków, z wyjątkiem wnętrza xsl:text
 // i miejsc z xml:space="preserve" (XSLT 3), oraz komentarze i instrukcje przetwarzania.
-func (c *compiler) significantChildren(el *tree.Node) []*tree.Node {
-	var out []*tree.Node
-	for _, ch := range el.Children {
-		switch ch.Kind {
-		case tree.Element:
+func (c *compiler) significantChildren(el *xpath.Node) []*xpath.Node {
+	var out []*xpath.Node
+	for ch := el.FirstChild(); ch != nil; ch = ch.NextSibling() {
+		switch ch.Kind() {
+		case xpath.KindElement:
 			out = append(out, ch)
-		case tree.Text:
-			if strings.Trim(ch.Value, " \t\r\n") != "" || preserveSpace(el) {
+		case xpath.KindText:
+			if strings.Trim(ch.Value(), " \t\r\n") != "" || preserveSpace(el) {
 				out = append(out, ch)
 			}
 		}
@@ -496,12 +495,12 @@ func (c *compiler) significantChildren(el *tree.Node) []*tree.Node {
 	return out
 }
 
-func preserveSpace(el *tree.Node) bool {
-	if el.Space == xslNS && el.Local == "text" {
+func preserveSpace(el *xpath.Node) bool {
+	if el.Space() == xslNS && el.Local() == "text" {
 		return true
 	}
-	for e := el; e != nil; e = e.Parent {
-		if v, ok := e.Attr(tree.NSXML, "space"); ok {
+	for e := el; e != nil; e = e.Parent() {
+		if v, ok := e.Attr(xpath.NamespaceXML, "space"); ok {
 			return v == "preserve"
 		}
 	}

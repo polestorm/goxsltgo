@@ -47,6 +47,6 @@ obsługuje).
 
 - Wynik goxsltgo może się różnić od `xsltproc` dla arkuszy spoza korpusu, które używają powyższych konstrukcji;
   różnice są udokumentowane i mają test.
-- Gdy właściciel zdecyduje inaczej (np. „zawsze jak `xsltproc`”), zmiana dotyczy `internal/xpath`
-  (porównanie fragmentu, zapis liczby) i `xslt/exec.go` (`xsl:copy`), a przypadki z `TestSpecWhereXsltprocDiffers`
+- Gdy właściciel zdecyduje inaczej (np. „zawsze jak `xsltproc`”), zmiana dotyczy modułu `goxpathgo`
+  (porównanie fragmentu, zapis liczby; do 2026-12-07 `internal/xpath`) i `xslt/exec.go` (`xsl:copy`), a przypadki z `TestSpecWhereXsltprocDiffers`
   przejdą do `testdata/cases`.

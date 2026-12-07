@@ -9,6 +9,7 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"sort"
 	"strings"
 	"testing"
@@ -129,6 +130,9 @@ func TestErrorCatalog(t *testing.T) {
 		"CodeXPathSyntax": CodeXPathSyntax, "CodeXPathUnknownFunction": CodeXPathUnknownFunction, "CodeXPathArity": CodeXPathArity,
 		"CodeXPathUnknownPrefix": CodeXPathUnknownPrefix, "CodeXPathUnknownVariable": CodeXPathUnknownVariable,
 		"CodeXPathNotNodeSet": CodeXPathNotNodeSet, "CodeXPathPattern": CodeXPathPattern, "CodeXPathFunction": CodeXPathFunction,
+		"CodeXPathLimitExprDepth": CodeXPathLimitExprDepth, "CodeXPathLimitSteps": CodeXPathLimitSteps,
+		"CodeXPathLimitNodeSet": CodeXPathLimitNodeSet, "CodeXPathLimitString": CodeXPathLimitString,
+		"CodeXPathLimitNodes": CodeXPathLimitNodes, "CodeXPathLimitTreeDepth": CodeXPathLimitTreeDepth,
 		"CodeParse": CodeParse, "CodeStylesheet": CodeStylesheet, "CodeUnsupported": CodeUnsupported, "CodeResolve": CodeResolve,
 		"CodeUnknownTemplate": CodeUnknownTemplate, "CodeCircular": CodeCircular, "CodeResultTree": CodeResultTree,
 		"CodeTerminated": CodeTerminated, "CodeLimitDepth": CodeLimitDepth, "CodeLimitOutput": CodeLimitOutput, "CodeCanceled": CodeCanceled,
@@ -153,7 +157,8 @@ func TestErrorCatalog(t *testing.T) {
 	}
 }
 
-// TestModule: jedyna zależność modułu to goxmlgo (bez cgo sprawdza CI: CGO_ENABLED=0 go build).
+// TestModule: moduł zależy tylko od goxpathgo i, przez niego, od goxmlgo (ADR 0004; bez cgo sprawdza CI:
+// CGO_ENABLED=0 go build).
 // REQ: API-003
 func TestModule(t *testing.T) {
 	var deps []string
@@ -172,8 +177,10 @@ func TestModule(t *testing.T) {
 			deps = append(deps, f[0])
 		}
 	}
-	if len(deps) != 1 || deps[0] != "github.com/polestorm/goxmlgo" {
-		t.Errorf("dependencies %v, want only github.com/polestorm/goxmlgo", deps)
+	sort.Strings(deps)
+	want := []string{"github.com/polestorm/goxmlgo", "github.com/polestorm/goxpathgo"}
+	if !slices.Equal(deps, want) {
+		t.Errorf("dependencies %v, want %v", deps, want)
 	}
 }
 

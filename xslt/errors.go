@@ -3,7 +3,7 @@ package xslt
 import (
 	"strconv"
 
-	"github.com/polestorm/goxsltgo/internal/xpath"
+	"github.com/polestorm/goxpathgo/xpath"
 )
 
 // Error codes. A code never changes its meaning; the message may change between versions.
@@ -24,6 +24,20 @@ const (
 	CodeXPathPattern = xpath.CodePattern
 	// CodeXPathFunction: a function failed on its arguments.
 	CodeXPathFunction = xpath.CodeFunction
+	// CodeXPathLimitExprDepth: an expression is nested deeper than the XPath compiler allows.
+	CodeXPathLimitExprDepth = xpath.CodeLimitExprDepth
+	// CodeXPathLimitSteps: the evaluation of one expression took more steps than the XPath evaluator allows.
+	CodeXPathLimitSteps = xpath.CodeLimitSteps
+	// CodeXPathLimitNodeSet: an expression made a node-set larger than the XPath evaluator allows.
+	CodeXPathLimitNodeSet = xpath.CodeLimitNodeSet
+	// CodeXPathLimitString: an expression built a string longer than the XPath evaluator allows.
+	CodeXPathLimitString = xpath.CodeLimitString
+	// CodeXPathLimitNodes: the stylesheet, the source or a document() resource has more nodes than the XPath
+	// data model allows.
+	CodeXPathLimitNodes = xpath.CodeLimitNodes
+	// CodeXPathLimitTreeDepth: the elements of the stylesheet, the source or a document() resource are nested
+	// deeper than the XPath data model allows.
+	CodeXPathLimitTreeDepth = xpath.CodeLimitTreeDepth
 
 	// CodeParse: the stylesheet or the source document is not well-formed XML.
 	CodeParse = "xml-parse"

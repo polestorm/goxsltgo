@@ -1,10 +1,10 @@
 package xslt
 
 import (
+	"github.com/polestorm/goxpathgo/xpath"
 	"strings"
 
 	"github.com/polestorm/goxsltgo/internal/serialize"
-	"github.com/polestorm/goxsltgo/internal/tree"
 )
 
 // outputSpec to scalone xsl:output (16): każdy atrybut z elementu o najwyższym pierwszeństwie importu.
@@ -19,34 +19,35 @@ var outputAttrs = map[string]bool{
 	"media-type": true,
 }
 
-func (o *outputSpec) merge(el *tree.Node, prec int) error {
+func (o *outputSpec) merge(el *xpath.Node, prec int) error {
 	if o.vals == nil {
 		o.vals, o.prec = map[string]string{}, map[string]int{}
 	}
-	for _, a := range el.Attrs {
-		if a.Space != "" {
+	for i := range el.NumAttrs() {
+		a := el.AttrAt(i)
+		if a.Space() != "" {
 			continue
 		}
-		if !outputAttrs[a.Local] {
-			return &Error{Code: CodeStylesheet, Message: "unknown attribute " + a.Local + " on xsl:output"}
+		if !outputAttrs[a.Local()] {
+			return &Error{Code: CodeStylesheet, Message: "unknown attribute " + a.Local() + " on xsl:output"}
 		}
-		switch a.Local {
+		switch a.Local() {
 		case "cdata-section-elements":
 			return &Error{Code: CodeUnsupported, Message: "cdata-section-elements is not supported yet"}
 		case "method":
-			switch a.Value {
+			switch a.Value() {
 			case "xml", "html", "text":
 			default:
-				return &Error{Code: CodeUnsupported, Message: "output method " + a.Value + " is not supported"}
+				return &Error{Code: CodeUnsupported, Message: "output method " + a.Value() + " is not supported"}
 			}
 		case "encoding":
-			if !strings.EqualFold(a.Value, "UTF-8") {
-				return &Error{Code: CodeUnsupported, Message: "output encoding " + a.Value + " is not supported (only UTF-8)"}
+			if !strings.EqualFold(a.Value(), "UTF-8") {
+				return &Error{Code: CodeUnsupported, Message: "output encoding " + a.Value() + " is not supported (only UTF-8)"}
 			}
 		}
 		// moduły idą od najniższego pierwszeństwa, więc późniejszy (wyższy albo równy) wygrywa
-		if p, ok := o.prec[a.Local]; !ok || prec >= p {
-			o.vals[a.Local], o.prec[a.Local] = a.Value, prec
+		if p, ok := o.prec[a.Local()]; !ok || prec >= p {
+			o.vals[a.Local()], o.prec[a.Local()] = a.Value(), prec
 		}
 	}
 	return nil
@@ -54,7 +55,7 @@ func (o *outputSpec) merge(el *tree.Node, prec int) error {
 
 // settings ustala ustawienia zapisu; metoda domyślna według 16: html, gdy pierwszym elementem wyniku jest html
 // bez przestrzeni nazw i przed nim nie ma tekstu innego niż białe znaki.
-func (o *outputSpec) settings(root *tree.Node) serialize.Settings {
+func (o *outputSpec) settings(root *xpath.Node) serialize.Settings {
 	v := o.vals
 	s := serialize.Settings{
 		Method:        v["method"],
@@ -68,11 +69,11 @@ func (o *outputSpec) settings(root *tree.Node) serialize.Settings {
 	}
 	if s.Method == "" {
 		s.Method = "xml"
-		for _, c := range root.Children {
-			if c.Kind == tree.Text && strings.Trim(c.Value, " \t\r\n") == "" {
+		for c := root.FirstChild(); c != nil; c = c.NextSibling() {
+			if c.Kind() == xpath.KindText && strings.Trim(c.Value(), " \t\r\n") == "" {
 				continue
 			}
-			if c.Kind == tree.Element && c.Space == "" && strings.EqualFold(c.Local, "html") {
+			if c.Kind() == xpath.KindElement && c.Space() == "" && strings.EqualFold(c.Local(), "html") {
 				s.Method = "html"
 			}
 			break

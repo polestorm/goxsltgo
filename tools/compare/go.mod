@@ -16,6 +16,7 @@ require (
 
 require (
 	github.com/polestorm/goxmlgo v0.5.0 // indirect
+	github.com/polestorm/goxpathgo v0.0.0-20261207181829-70e46ec29fc7 // indirect
 	github.com/speedata/goxpath v1.0.22 // indirect
 	golang.org/x/text v0.43.0 // indirect
 )

@@ -79,8 +79,9 @@ Where goxsltgo is weaker:
 ## Contents
 
 - `xslt`: the processor (`Compile`, `Stylesheet.Transform`, `Options`, `Error`)
-- `internal/xpath`: XPath 1.0 (parser, 27 functions, 13 axes, patterns)
-- `internal/tree`, `internal/serialize`: the data model and the xml, html and text output methods
+- XPath 1.0 and its data model (parser, 27 functions, 13 axes, patterns) come from the module
+  `github.com/polestorm/goxpathgo`
+- `internal/serialize`: the xml, html and text output methods
 - `tools/`: `crdfetch` (downloads and checks the CRD corpus), `oracle` (runs xsltproc to make the expected
   results), `compare` (the comparison above), `crdusage` (what the CRD stylesheets use)
 

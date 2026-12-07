@@ -4,6 +4,9 @@ Status: przyjęte
 
 Źródło: XPath 1.0 (W3C REC 1999-11-16). Przyjęte w etapie A (2026-12-07, ADR 0001).
 
+Od przejścia na moduł `goxpathgo` (ADR 0004) XPath jest zaimplementowany i szczegółowo testowany tam (wymagania
+`XP`, `MOD`, `SAFE`, `API` w `goxpathgo/requirements/`); testy tutaj sprawdzają te wymagania przez procesor.
+
 | Id | Wymaganie |
 |---|---|
 | XP-001 | Pełna gramatyka XPath 1.0 (rozdz. 3) z rozstrzyganiem niejednoznaczności leksykalnych (3.7): `*` i nazwy operatorów zależnie od poprzedniego tokenu, `div`/`mod`/`and`/`or`, nazwy węzłów a nazwy funkcji i typów węzłów. Błędna składnia daje `xpath-syntax` z przesunięciem. |

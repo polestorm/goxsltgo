@@ -4,22 +4,22 @@ import (
 	"context"
 	"errors"
 	"io"
+	"math"
 	"strconv"
 	"strings"
 	"unicode"
 
+	"github.com/polestorm/goxpathgo/xpath"
 	"github.com/polestorm/goxsltgo/internal/serialize"
-	"github.com/polestorm/goxsltgo/internal/tree"
-	"github.com/polestorm/goxsltgo/internal/xpath"
 )
 
 // transform to stan jednego przekształcenia.
 type transform struct {
 	s       *Stylesheet
 	ctx     context.Context
-	src     *tree.Doc
+	src     *xpath.Document
 	params  Params
-	docs    map[string]*tree.Doc // document(): ten sam URI daje ten sam dokument (12.1)
+	docs    map[string]*xpath.Document // document(): ten sam URI daje ten sam dokument (12.1)
 	seq     int
 	depth   int
 	nodes   int
@@ -38,7 +38,7 @@ type binding struct {
 // frame to kontekst wykonania instrukcji: węzeł bieżący, pozycja i rozmiar listy węzłów bieżących, zmienne.
 type frame struct {
 	t         *transform
-	node      *tree.Node
+	node      *xpath.Node
 	pos, size int
 	vars      *binding
 }
@@ -47,11 +47,11 @@ type frame struct {
 type xenv struct {
 	t    *transform
 	vars *binding
-	cur  *tree.Node
+	cur  *xpath.Node
 }
 
-func (e *xenv) Variable(space, local string) (xpath.Value, bool, error) {
-	q := qname{space, local}
+func (e *xenv) Variable(name xpath.Name) (xpath.Value, bool, error) {
+	q := qname{name.Space, name.Local}
 	for b := e.vars; b != nil; b = b.next {
 		if b.name == q {
 			return b.val, true, nil
@@ -66,17 +66,15 @@ func (e *xenv) Variable(space, local string) (xpath.Value, bool, error) {
 func (f *frame) env() *xenv { return &xenv{t: f.t, vars: f.vars, cur: f.node} }
 
 func (f *frame) eval(e *xpath.Expr) (xpath.Value, error) {
-	return e.Eval(&xpath.Context{Node: f.node, Pos: f.pos, Size: f.size, Env: f.env()})
+	return e.Evaluate(f.t.ctx, f.node, xpath.EvalOptions{Variables: f.env(), Position: f.pos, Size: f.size})
 }
 
-func (s *Stylesheet) transform(ctx context.Context, src *tree.Doc, params Params, w io.Writer) error {
+func (s *Stylesheet) transform(ctx context.Context, src *xpath.Document, params Params, w io.Writer) error {
 	if ctx == nil {
 		ctx = context.Background()
 	}
-	t := &transform{s: s, ctx: ctx, params: params, docs: map[string]*tree.Doc{}, seq: s.nextSeq,
+	t := &transform{s: s, ctx: ctx, params: params, docs: map[string]*xpath.Document{}, seq: src.Sequence(),
 		globals: map[qname]xpath.Value{}, busy: map[qname]bool{}}
-	// dokument źródłowy dostaje numer po modułach arkusza, żeby kolejność drzew była stała
-	src.Seq = t.newSeq()
 	t.src = src
 	// zmienne globalne liczymy wszystkie, w kolejności deklaracji (błędy wychodzą zawsze, także nieużywanych)
 	for _, g := range s.globalList {
@@ -84,13 +82,16 @@ func (s *Stylesheet) transform(ctx context.Context, src *tree.Doc, params Params
 			return err
 		}
 	}
-	out := t.newBuilder()
-	root := &frame{t: t, node: src.Root, pos: 1, size: 1}
-	if err := t.apply(root, xpath.NodeSet{src.Root}, qname{}, nil, out); err != nil {
+	out := t.newBuilder(false)
+	root := &frame{t: t, node: src.Root(), pos: 1, size: 1}
+	if err := t.apply(root, xpath.NodeSet{src.Root()}, qname{}, nil, out); err != nil {
 		return err
 	}
-	out.doc.Renumber()
-	return serialize.Write(w, out.doc.Root, s.output.settings(out.doc.Root))
+	doc, err := out.finish()
+	if err != nil {
+		return err
+	}
+	return serialize.Write(w, doc.Root(), s.output.settings(doc.Root()))
 }
 
 func (t *transform) newSeq() int {
@@ -108,7 +109,7 @@ func (t *transform) global(q qname) (xpath.Value, bool, error) {
 		return nil, false, nil
 	}
 	if t.busy[q] {
-		return nil, false, &Error{Code: CodeCircular, URI: g.decl.uri, Line: g.decl.el.Line, Column: g.decl.el.Column,
+		return nil, false, &Error{Code: CodeCircular, URI: g.decl.uri, Line: g.decl.el.Line(), Column: g.decl.el.Column(),
 			Message: "global variable $" + q.local + " depends on itself"}
 	}
 	t.busy[q] = true
@@ -117,7 +118,7 @@ func (t *transform) global(q qname) (xpath.Value, bool, error) {
 	if p, given := t.params[q.local]; given && g.decl.isParam && q.space == "" {
 		v = p
 	} else {
-		f := &frame{t: t, node: t.src.Root, pos: 1, size: 1}
+		f := &frame{t: t, node: t.src.Root(), pos: 1, size: 1}
 		var err error
 		v, err = f.value(g.decl)
 		if err != nil {
@@ -140,16 +141,20 @@ func (f *frame) value(d *varDecl) (xpath.Value, error) {
 	if len(d.body) == 0 {
 		return "", nil
 	}
-	b := f.t.newBuilder()
+	// fragment drzewa wyniku (11.1): dokument nieprzezroczysty, przekazywany jako zbiór z jego korzeniem
+	b := f.t.newBuilder(true)
 	if err := execSeq(d.body, f, b); err != nil {
 		return nil, err
 	}
-	b.doc.Renumber()
-	return &xpath.Fragment{Root: b.doc.Root}, nil
+	doc, err := b.finish()
+	if err != nil {
+		return nil, err
+	}
+	return xpath.NodeSet{doc.Root()}, nil
 }
 
 // placeErr dopisuje do błędu XPath miejsce w arkuszu.
-func placeErr(err error, uri string, el *tree.Node) error {
+func placeErr(err error, uri string, el *xpath.Node) error {
 	switch e := err.(type) {
 	case *Error:
 		return e
@@ -159,9 +164,12 @@ func placeErr(err error, uri string, el *tree.Node) error {
 		if errors.As(e.Err, &inner) {
 			return inner
 		}
+		if e.Code == xpath.CodeCanceled {
+			return &Error{Code: CodeCanceled, Message: "the transformation was canceled", Err: e.Err}
+		}
 		out := &Error{Code: e.Code, URI: uri, Message: "evaluation failed", Err: e}
 		if el != nil {
-			out.Line, out.Column = el.Line, el.Column
+			out.Line, out.Column = el.Line(), el.Column()
 		}
 		return out
 	}
@@ -220,10 +228,10 @@ func (t *transform) apply(f *frame, nodes xpath.NodeSet, mode qname, params []*b
 	return nil
 }
 
-func (t *transform) findRule(n *tree.Node, mode qname) (*rule, error) {
+func (t *transform) findRule(n *xpath.Node, mode qname) (*rule, error) {
 	env := &xenv{t: t, cur: n}
 	for _, r := range t.s.rules[mode] {
-		ok, err := r.pat.Matches(n, env)
+		ok, err := r.pat.Matches(t.ctx, n, xpath.EvalOptions{Variables: env})
 		if err != nil {
 			return nil, placeErr(err, r.t.uri, r.t.el)
 		}
@@ -236,11 +244,11 @@ func (t *transform) findRule(n *tree.Node, mode qname) (*rule, error) {
 
 // builtin to wbudowane reguły szablonów (5.8).
 func (t *transform) builtin(f *frame, mode qname, out *builder) error {
-	switch f.node.Kind {
-	case tree.Root, tree.Element:
-		return t.apply(f, xpath.NodeSet(f.node.Children), mode, nil, out)
-	case tree.Text, tree.Attribute:
-		return out.text(f.node.Value)
+	switch f.node.Kind() {
+	case xpath.KindRoot, xpath.KindElement:
+		return t.apply(f, f.node.Children(), mode, nil, out)
+	case xpath.KindText, xpath.KindAttribute:
+		return out.text(f.node.Value())
 	}
 	return nil
 }
@@ -253,7 +261,7 @@ func (t *transform) invoke(tp *template, f *frame, params []*binding, out *build
 	t.depth++
 	defer func() { t.depth-- }()
 	if t.depth > t.s.maxDepth() {
-		return &Error{Code: CodeLimitDepth, URI: tp.uri, Line: tp.el.Line, Column: tp.el.Column,
+		return &Error{Code: CodeLimitDepth, URI: tp.uri, Line: tp.el.Line(), Column: tp.el.Column(),
 			Message: "template calls nested deeper than " + strconv.Itoa(t.s.maxDepth())}
 	}
 	fr := &frame{t: t, node: f.node, pos: f.pos, size: f.size}
@@ -318,7 +326,7 @@ type literalAttr struct {
 
 type literalInstr struct {
 	space, local, prefix string
-	decls                []tree.Binding
+	decls                []xpath.Binding
 	attrs                []literalAttr
 	body                 []instr
 }
@@ -339,8 +347,7 @@ func (in *literalInstr) exec(f *frame, out *builder) error {
 	if err := execSeq(in.body, f, out); err != nil {
 		return err
 	}
-	out.endElement()
-	return nil
+	return out.endElement()
 }
 
 type applyInstr struct {
@@ -352,13 +359,13 @@ type applyInstr struct {
 func (in *applyInstr) exec(f *frame, out *builder) error {
 	var nodes xpath.NodeSet
 	if in.sel == nil {
-		nodes = xpath.NodeSet(f.node.Children)
+		nodes = f.node.Children()
 	} else {
 		v, err := f.eval(in.sel)
 		if err != nil {
 			return err
 		}
-		ns, ok := v.(xpath.NodeSet)
+		ns, ok := nodeSet(v)
 		if !ok {
 			return &Error{Code: CodeXPathNotNodeSet, Message: "xsl:apply-templates select does not give a node-set: " + in.sel.String()}
 		}
@@ -374,14 +381,14 @@ func (in *applyInstr) exec(f *frame, out *builder) error {
 type callInstr struct {
 	name   qname
 	params []*varDecl
-	el     *tree.Node
+	el     *xpath.Node
 	uri    string
 }
 
 func (in *callInstr) exec(f *frame, out *builder) error {
 	tp := f.t.s.named[in.name]
 	if tp == nil {
-		return &Error{Code: CodeUnknownTemplate, URI: in.uri, Line: in.el.Line, Column: in.el.Column, Message: "no template named " + in.name.String()}
+		return &Error{Code: CodeUnknownTemplate, URI: in.uri, Line: in.el.Line(), Column: in.el.Column(), Message: "no template named " + in.name.String()}
 	}
 	params, err := f.evalParams(in.params)
 	if err != nil {
@@ -400,7 +407,7 @@ func (in *forEachInstr) exec(f *frame, out *builder) error {
 	if err != nil {
 		return err
 	}
-	ns, ok := v.(xpath.NodeSet)
+	ns, ok := nodeSet(v)
 	if !ok {
 		return &Error{Code: CodeXPathNotNodeSet, Message: "xsl:for-each select does not give a node-set: " + in.sel.String()}
 	}
@@ -472,16 +479,14 @@ func (in *copyOfInstr) exec(f *frame, out *builder) error {
 	if err != nil {
 		return err
 	}
-	switch x := v.(type) {
-	case xpath.NodeSet:
-		for _, n := range x {
-			if err := out.copyNode(n, true); err != nil {
+	// fragment drzewa wyniku to zbiór z korzeniem swojego dokumentu: kopiują się jego dzieci (11.3)
+	if ns, ok := v.(xpath.NodeSet); ok {
+		for _, n := range ns {
+			if err := out.copyNode(n); err != nil {
 				return err
 			}
 		}
 		return nil
-	case *xpath.Fragment:
-		return out.copyNode(x.Root, true)
 	}
 	return out.text(xpath.ToString(v))
 }
@@ -493,7 +498,7 @@ func (in *varInstr) exec(*frame, *builder) error { return nil } // obsługuje ex
 type attributeInstr struct {
 	name, ns avt
 	body     []instr
-	el       *tree.Node
+	el       *xpath.Node
 }
 
 func (in *attributeInstr) exec(f *frame, out *builder) error {
@@ -513,7 +518,7 @@ func (in *attributeInstr) exec(f *frame, out *builder) error {
 
 // resolveName liczy nazwę xsl:element albo xsl:attribute: QName z prefiksem z zasięgu elementu arkusza albo
 // przestrzeń z atrybutu namespace (7.1.2, 7.1.3).
-func (in *attributeInstr) resolveName(f *frame, name, ns avt, el *tree.Node, isElement bool) (space, local, prefix string, err error) {
+func (in *attributeInstr) resolveName(f *frame, name, ns avt, el *xpath.Node, isElement bool) (space, local, prefix string, err error) {
 	qn, err := name.eval(f)
 	if err != nil {
 		return "", "", "", err
@@ -524,7 +529,7 @@ func (in *attributeInstr) resolveName(f *frame, name, ns avt, el *tree.Node, isE
 		local, prefix = prefix, ""
 	}
 	if local == "" || strings.ContainsAny(local, " :") {
-		return "", "", "", &Error{Code: CodeStylesheet, Line: el.Line, Column: el.Column, Message: "invalid name " + strconv.Quote(qn)}
+		return "", "", "", &Error{Code: CodeStylesheet, Line: el.Line(), Column: el.Column(), Message: "invalid name " + strconv.Quote(qn)}
 	}
 	if ns != nil {
 		space, err = ns.eval(f)
@@ -533,7 +538,7 @@ func (in *attributeInstr) resolveName(f *frame, name, ns avt, el *tree.Node, isE
 	if hasPrefix || isElement {
 		u, ok := el.LookupNamespace(prefix)
 		if !ok && hasPrefix {
-			return "", "", "", &Error{Code: CodeStylesheet, Line: el.Line, Column: el.Column, Message: "undeclared namespace prefix " + strconv.Quote(prefix)}
+			return "", "", "", &Error{Code: CodeStylesheet, Line: el.Line(), Column: el.Column(), Message: "undeclared namespace prefix " + strconv.Quote(prefix)}
 		}
 		space = u
 	}
@@ -545,17 +550,21 @@ func (f *frame) textOf(body []instr) (string, error) {
 	if len(body) == 0 {
 		return "", nil
 	}
-	b := f.t.newBuilder()
+	b := f.t.newBuilder(false)
 	if err := execSeq(body, f, b); err != nil {
 		return "", err
 	}
-	return b.doc.Root.StringValue(), nil
+	doc, err := b.finish()
+	if err != nil {
+		return "", err
+	}
+	return doc.Root().StringValue(), nil
 }
 
 type elementInstr struct {
 	name, ns avt
 	body     []instr
-	el       *tree.Node
+	el       *xpath.Node
 }
 
 func (in *elementInstr) exec(f *frame, out *builder) error {
@@ -563,9 +572,9 @@ func (in *elementInstr) exec(f *frame, out *builder) error {
 	if err != nil {
 		return err
 	}
-	var decls []tree.Binding
+	var decls []xpath.Binding
 	if space != "" || prefix == "" {
-		decls = []tree.Binding{{Prefix: prefix, URI: space}}
+		decls = []xpath.Binding{{Prefix: prefix, URI: space}}
 	}
 	if err := out.startElement(space, local, prefix, decls); err != nil {
 		return err
@@ -573,34 +582,32 @@ func (in *elementInstr) exec(f *frame, out *builder) error {
 	if err := execSeq(in.body, f, out); err != nil {
 		return err
 	}
-	out.endElement()
-	return nil
+	return out.endElement()
 }
 
 type copyInstr struct{ body []instr }
 
 func (in *copyInstr) exec(f *frame, out *builder) error {
 	n := f.node
-	switch n.Kind {
-	case tree.Element:
-		var decls []tree.Binding
-		for _, b := range n.InScope() {
+	switch n.Kind() {
+	case xpath.KindElement:
+		var decls []xpath.Binding
+		for _, b := range n.InScopeNamespaces() {
 			if b.Prefix != "xml" {
 				decls = append(decls, b)
 			}
 		}
-		if err := out.startElement(n.Space, n.Local, n.Prefix, decls); err != nil {
+		if err := out.startElement(n.Space(), n.Local(), n.Prefix(), decls); err != nil {
 			return err
 		}
 		if err := execSeq(in.body, f, out); err != nil {
 			return err
 		}
-		out.endElement()
-		return nil
-	case tree.Root:
+		return out.endElement()
+	case xpath.KindRoot:
 		return execSeq(in.body, f, out)
 	}
-	return out.copyNode(n, false)
+	return out.copyNode(n)
 }
 
 type commentInstr struct{ body []instr }
@@ -613,7 +620,7 @@ func (in *commentInstr) exec(f *frame, out *builder) error {
 	if strings.Contains(s, "--") || strings.HasSuffix(s, "-") {
 		return &Error{Code: CodeResultTree, Message: `"--" or a final "-" is not allowed in a comment`}
 	}
-	return out.add(&tree.Node{Kind: tree.Comment, Value: s})
+	return out.comment(s)
 }
 
 type piInstr struct {
@@ -636,13 +643,13 @@ func (in *piInstr) exec(f *frame, out *builder) error {
 	if name == "" || strings.ContainsAny(name, " :") || strings.EqualFold(name, "xml") {
 		return &Error{Code: CodeResultTree, Message: "invalid processing instruction name " + strconv.Quote(name)}
 	}
-	return out.add(&tree.Node{Kind: tree.ProcInst, Local: name, Value: s})
+	return out.procInst(name, s)
 }
 
 type messageInstr struct {
 	body      []instr
 	terminate bool
-	el        *tree.Node
+	el        *xpath.Node
 	uri       string
 }
 
@@ -654,7 +661,7 @@ func (in *messageInstr) exec(f *frame, _ *builder) error {
 	if err != nil {
 		return err
 	}
-	return &Error{Code: CodeTerminated, URI: in.uri, Line: in.el.Line, Column: in.el.Column, Message: s}
+	return &Error{Code: CodeTerminated, URI: in.uri, Line: in.el.Line(), Column: in.el.Column(), Message: s}
 }
 
 type numberInstr struct {
@@ -748,31 +755,60 @@ func roman(n int64) string {
 
 // --- drzewo wyniku ---
 
+// nodeSet zwraca zbiór węzłów, po którym wolno chodzić; fragment drzewa wyniku (zbiór z korzeniem dokumentu
+// nieprzezroczystego) nim nie jest (11.1).
+func nodeSet(v xpath.Value) (xpath.NodeSet, bool) {
+	ns, ok := v.(xpath.NodeSet)
+	if ok && len(ns) > 0 && ns[0].Document().Opaque() {
+		return nil, false
+	}
+	return ns, ok
+}
+
+// builder buduje jedno drzewo wyniku (wynik przekształcenia, fragment albo treść atrybutu) i dolicza jego
+// węzły do limitu przekształcenia.
 type builder struct {
-	t   *transform
-	doc *tree.Doc
-	cur *tree.Node
+	t *transform
+	b *xpath.Builder
+	// lastText: ostatnim dzieckiem bieżącego węzła jest tekst, więc kolejny tekst nie tworzy nowego węzła
+	lastText bool
 }
 
-func (t *transform) newBuilder() *builder {
-	d := tree.NewDoc("", t.newSeq())
-	return &builder{t: t, doc: d, cur: d.Root}
+func (t *transform) newBuilder(opaque bool) *builder {
+	// limity dokumentu nie mają tu działać przed limitem przekształcenia (MaxOutputNodes liczy wszystkie drzewa
+	// razem, zagnieżdżenie ogranicza MaxDepth wywołań szablonów)
+	return &builder{t: t, b: xpath.NewBuilder(xpath.BuildOptions{Sequence: t.newSeq(), Opaque: opaque,
+		MaxNodes: math.MaxInt32, MaxDepth: math.MaxInt32})}
 }
 
-func (b *builder) count() error {
-	b.t.nodes++
+// buildErr zamienia błąd budowania drzewa na błąd XSLT.
+func buildErr(err error) error {
+	if err == nil {
+		return nil
+	}
+	xe, ok := err.(*xpath.Error)
+	if !ok {
+		return err
+	}
+	switch xe.Code {
+	case xpath.CodeBuild:
+		return &Error{Code: CodeResultTree, Message: xe.Message}
+	case xpath.CodeLimitNodes:
+		return &Error{Code: CodeLimitOutput, Message: xe.Message}
+	}
+	return &Error{Code: xe.Code, Message: xe.Message}
+}
+
+func (b *builder) finish() (*xpath.Document, error) {
+	d, err := b.b.Document()
+	return d, buildErr(err)
+}
+
+func (b *builder) count(n int) error {
+	b.t.nodes += n
 	if b.t.nodes > b.t.s.maxNodes() {
 		return &Error{Code: CodeLimitOutput, Message: "the result has more than " + strconv.Itoa(b.t.s.maxNodes()) + " nodes"}
 	}
-	return nil
-}
-
-func (b *builder) add(n *tree.Node) error {
-	if err := b.count(); err != nil {
-		return err
-	}
-	n.Parent = b.cur
-	b.cur.Children = append(b.cur.Children, n)
 	return nil
 }
 
@@ -780,86 +816,97 @@ func (b *builder) text(s string) error {
 	if s == "" {
 		return nil
 	}
-	if k := len(b.cur.Children); k > 0 && b.cur.Children[k-1].Kind == tree.Text {
-		b.cur.Children[k-1].Value += s
-		return nil
+	if !b.lastText {
+		if err := b.count(1); err != nil {
+			return err
+		}
+		b.lastText = true
 	}
-	return b.add(&tree.Node{Kind: tree.Text, Value: s})
+	return buildErr(b.b.Text(s))
 }
 
-func (b *builder) startElement(space, local, prefix string, decls []tree.Binding) error {
-	el := &tree.Node{Kind: tree.Element, Space: space, Local: local, Prefix: prefix, Decls: decls}
-	if err := b.add(el); err != nil {
+func (b *builder) comment(s string) error {
+	if err := b.count(1); err != nil {
 		return err
 	}
-	b.cur = el
-	return nil
+	b.lastText = false
+	return buildErr(b.b.Comment(s))
 }
 
-func (b *builder) endElement() { b.cur = b.cur.Parent }
+func (b *builder) procInst(target, data string) error {
+	if err := b.count(1); err != nil {
+		return err
+	}
+	b.lastText = false
+	return buildErr(b.b.ProcInst(target, data))
+}
+
+func (b *builder) startElement(space, local, prefix string, decls []xpath.Binding) error {
+	if err := b.count(1); err != nil {
+		return err
+	}
+	b.lastText = false
+	return buildErr(b.b.StartElement(space, local, prefix, decls))
+}
+
+func (b *builder) endElement() error {
+	b.lastText = false
+	return buildErr(b.b.EndElement())
+}
 
 // attribute dodaje atrybut do bieżącego elementu; atrybut o tej samej nazwie zastępuje poprzedni. Atrybut po
 // dzieciach albo poza elementem to błąd (7.1.3; xsltproc też go zgłasza zamiast pomijać).
 func (b *builder) attribute(space, local, prefix, value string) error {
-	el := b.cur
-	if el.Kind != tree.Element {
-		return &Error{Code: CodeResultTree, Message: "attribute " + local + " is not inside an element"}
+	if b.lastText {
+		return &Error{Code: CodeResultTree, Message: "attribute " + local + " is added after children of element " + b.b.Current().Local()}
 	}
-	if len(el.Children) > 0 {
-		return &Error{Code: CodeResultTree, Message: "attribute " + local + " is added after children of element " + el.Local}
+	if err := b.b.Attribute(space, local, prefix, value); err != nil {
+		return buildErr(err)
 	}
-	for _, a := range el.Attrs {
-		if a.Space == space && a.Local == local {
-			a.Value = value
-			return nil
-		}
-	}
-	if err := b.count(); err != nil {
-		return err
-	}
-	el.Attrs = append(el.Attrs, &tree.Node{Kind: tree.Attribute, Space: space, Local: local, Prefix: prefix, Value: value, Parent: el})
-	return nil
+	// zastąpienie nie tworzy węzła, ale liczymy je jak nowy: limit jest przez to najwyżej ostrzejszy
+	return b.count(1)
 }
 
-// copyNode kopiuje węzeł do wyniku; deep: z potomkami (xsl:copy-of), inaczej sam węzeł (xsl:copy).
-func (b *builder) copyNode(n *tree.Node, deep bool) error {
-	switch n.Kind {
-	case tree.Root:
-		for _, c := range n.Children {
-			if err := b.copyNode(c, true); err != nil {
+// subtreeSize liczy węzły poddrzewa (z atrybutami), do limitu wyniku przed kopiowaniem.
+func subtreeSize(n *xpath.Node) int {
+	k := 1 + n.NumAttrs()
+	for c := n.FirstChild(); c != nil; c = c.NextSibling() {
+		if c.Kind() == xpath.KindElement {
+			k += subtreeSize(c)
+		} else {
+			k++
+		}
+	}
+	return k
+}
+
+// copyNode kopiuje węzeł z potomkami do wyniku (xsl:copy-of; xsl:copy dla węzłów bez dzieci).
+func (b *builder) copyNode(n *xpath.Node) error {
+	switch n.Kind() {
+	case xpath.KindRoot:
+		for c := n.FirstChild(); c != nil; c = c.NextSibling() {
+			if err := b.copyNode(c); err != nil {
 				return err
 			}
 		}
-	case tree.Element:
-		var decls []tree.Binding
-		for _, d := range n.InScope() {
-			if d.Prefix != "xml" {
-				decls = append(decls, d)
-			}
-		}
-		if err := b.startElement(n.Space, n.Local, n.Prefix, decls); err != nil {
+	case xpath.KindElement:
+		if err := b.count(subtreeSize(n)); err != nil {
 			return err
 		}
-		for _, a := range n.Attrs {
-			if err := b.attribute(a.Space, a.Local, a.Prefix, a.Value); err != nil {
-				return err
-			}
-		}
-		for _, c := range n.Children {
-			if err := b.copyNode(c, true); err != nil {
-				return err
-			}
-		}
-		b.endElement()
-	case tree.Attribute:
-		return b.attribute(n.Space, n.Local, n.Prefix, n.Value)
-	case tree.Text:
-		return b.text(n.Value)
-	case tree.Comment, tree.ProcInst:
-		return b.add(&tree.Node{Kind: n.Kind, Local: n.Local, Value: n.Value})
-	case tree.Namespace:
-		if b.cur.Kind == tree.Element && len(b.cur.Children) == 0 {
-			b.cur.Decls = append(b.cur.Decls, tree.Binding{Prefix: n.Local, URI: n.Value})
+		b.lastText = false
+		return buildErr(b.b.Copy(n))
+	case xpath.KindAttribute:
+		return b.attribute(n.Space(), n.Local(), n.Prefix(), n.Value())
+	case xpath.KindText:
+		return b.text(n.Value())
+	case xpath.KindComment:
+		return b.comment(n.Value())
+	case xpath.KindProcInst:
+		return b.procInst(n.Local(), n.Value())
+	case xpath.KindNamespace:
+		// węzeł przestrzeni nazw poza elementem albo po jego dzieciach jest pomijany
+		if cur := b.b.Current(); cur.Kind() == xpath.KindElement && cur.NumChildren() == 0 {
+			return buildErr(b.b.Namespace(n.Local(), n.Value()))
 		}
 	}
 	return nil
@@ -867,23 +914,23 @@ func (b *builder) copyNode(n *tree.Node, deep bool) error {
 
 // --- funkcje XSLT (12) ---
 
-func xsltFuncs(base string) map[string]*xpath.Func {
-	return map[string]*xpath.Func{
-		"current": {Min: 0, Max: 0, Fn: func(c *xpath.Context, _ []xpath.Value) (xpath.Value, error) {
-			e, ok := c.Env.(*xenv)
+func xsltFuncs(base string) map[xpath.Name]*xpath.Function {
+	return map[xpath.Name]*xpath.Function{
+		{Local: "current"}: {MinArgs: 0, MaxArgs: 0, Call: func(c *xpath.Context, _ []xpath.Value) (xpath.Value, error) {
+			e, ok := c.Variables().(*xenv)
 			if !ok || e.cur == nil {
 				return xpath.NodeSet{}, nil
 			}
 			return xpath.NodeSet{e.cur}, nil
 		}},
-		"document": {Min: 1, Max: 2, Fn: func(c *xpath.Context, args []xpath.Value) (xpath.Value, error) {
-			e, ok := c.Env.(*xenv)
+		{Local: "document"}: {MinArgs: 1, MaxArgs: 2, Call: func(c *xpath.Context, args []xpath.Value) (xpath.Value, error) {
+			e, ok := c.Variables().(*xenv)
 			if !ok || e.t == nil {
 				return xpath.NodeSet{}, nil
 			}
 			return e.t.document(args, base)
 		}},
-		"system-property": {Min: 1, Max: 1, Fn: func(_ *xpath.Context, args []xpath.Value) (xpath.Value, error) {
+		{Local: "system-property"}: {MinArgs: 1, MaxArgs: 1, Call: func(_ *xpath.Context, args []xpath.Value) (xpath.Value, error) {
 			switch xpath.ToString(args[0]) {
 			case "xsl:version":
 				return 1.0, nil
@@ -901,11 +948,11 @@ func xsltFuncs(base string) map[string]*xpath.Func {
 func (t *transform) document(args []xpath.Value, base string) (xpath.Value, error) {
 	type ref struct{ uri, base string }
 	var refs []ref
-	if ns, ok := args[0].(xpath.NodeSet); ok {
+	if ns, ok := nodeSet(args[0]); ok {
 		for _, n := range ns {
 			b := base
-			if n.Doc != nil && n.Doc.URI != "" {
-				b = n.Doc.URI
+			if u := n.Document().URI(); u != "" {
+				b = u
 			}
 			refs = append(refs, ref{n.StringValue(), b})
 		}
@@ -913,7 +960,7 @@ func (t *transform) document(args []xpath.Value, base string) (xpath.Value, erro
 		refs = append(refs, ref{xpath.ToString(args[0]), base})
 	}
 	if len(args) == 2 {
-		ns, ok := args[1].(xpath.NodeSet)
+		ns, ok := nodeSet(args[1])
 		if !ok {
 			return nil, &Error{Code: CodeXPathNotNodeSet, Message: "the second argument of document() must be a node-set"}
 		}
@@ -921,12 +968,10 @@ func (t *transform) document(args []xpath.Value, base string) (xpath.Value, erro
 			return xpath.NodeSet{}, nil
 		}
 		for i := range refs {
-			if ns[0].Doc != nil {
-				refs[i].base = ns[0].Doc.URI
-			}
+			refs[i].base = ns[0].Document().URI()
 		}
 	}
-	var out []*tree.Node
+	var out []*xpath.Node
 	for _, r := range refs {
 		uri, _, _ := strings.Cut(r.uri, "#")
 		abs := resolveURI(r.base, uri)
@@ -934,12 +979,12 @@ func (t *transform) document(args []xpath.Value, base string) (xpath.Value, erro
 		if err != nil {
 			return nil, err
 		}
-		out = append(out, d.Root)
+		out = append(out, d.Root())
 	}
-	return xpath.NodeSet(tree.SortUnique(out)), nil
+	return xpath.SortUnique(out), nil
 }
 
-func (t *transform) load(uri string) (*tree.Doc, error) {
+func (t *transform) load(uri string) (*xpath.Document, error) {
 	if d, ok := t.docs[uri]; ok {
 		return d, nil
 	}
