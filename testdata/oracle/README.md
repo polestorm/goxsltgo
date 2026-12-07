@@ -2,6 +2,11 @@
 # Expected outputs (xsltproc oracle)
 
 Produced by `tools/oracle` with xsltproc run offline (`--nonet`, `XML_CATALOG_FILES=testdata/crd/catalog.xml`).
+Three layers per sample (docs/adr/0002-oracle-comparison-layers.md):
+
+- `.tree.xml` — layer 1, result tree: wrapper with `<xsl:output method="xml" indent="no"/>`, compared byte for byte;
+- `.noindent.html` — layer 2, HTML serialization: wrapper with `<xsl:output method="html" indent="no"/>`, compared byte for byte;
+- `.html` — layer 3, the stylesheet as published (`indent="yes"`), compared after normalizing whitespace between tags.
 
 ```
 Using libxml 20913, libxslt 10135 and libexslt 820
@@ -10,14 +15,34 @@ libxslt 10135 was compiled against libxml 20913
 libexslt 820 was compiled against libxml 20913
 ```
 
-| sample | stylesheet | exit | bytes | sha256 | stderr |
+| sample | layer | exit | bytes | sha256 | stderr |
 |---|---|--:|--:|---|---|
-| `fa3/np-ii.xml` | `http://crd.gov.pl/wzor/2025/06/25/13775/styl.xsl` | 0 | 14377 | `e522077186ca98be` |  |
-| `fa3/sprzedaz.xml` | `http://crd.gov.pl/wzor/2025/06/25/13775/styl.xsl` | 0 | 16383 | `1b1c11bf41fe5cfa` |  |
-| `fa3/waluta-netto.xml` | `http://crd.gov.pl/wzor/2025/06/25/13775/styl.xsl` | 0 | 15188 | `e1a71a39ba92936e` |  |
-| `fa3/zw.xml` | `http://crd.gov.pl/wzor/2025/06/25/13775/styl.xsl` | 0 | 16565 | `6daf43858fd9a97b` |  |
-| `fa2/np-ii.xml` | `http://crd.gov.pl/wzor/2023/06/29/12648/styl.xsl` | 0 | 13887 | `b865add101ccbee5` |  |
-| `fa2/sprzedaz.xml` | `http://crd.gov.pl/wzor/2023/06/29/12648/styl.xsl` | 0 | 16296 | `bce5673867abad36` |  |
-| `fa2/waluta-netto.xml` | `http://crd.gov.pl/wzor/2023/06/29/12648/styl.xsl` | 0 | 14928 | `e822fdda45be8733` |  |
-| `fa2/zw.xml` | `http://crd.gov.pl/wzor/2023/06/29/12648/styl.xsl` | 0 | 16434 | `2348897cc546ccc1` |  |
-| `vat-ue5/fikcyjna.xml` | `http://crd.gov.pl/wzor/2021/01/12/10293/styl.xsl` | 0 | 12714 | `6be163e22582ffa6` |  |
+| `fa3/np-ii.xml` | `.tree.xml` | 0 | 14148 | `19a38cbf4e4fadb9` |  |
+| `fa3/np-ii.xml` | `.noindent.html` | 0 | 14150 | `85cc283cb96ba261` |  |
+| `fa3/np-ii.xml` | `.html` | 0 | 14377 | `e522077186ca98be` |  |
+| `fa3/sprzedaz.xml` | `.tree.xml` | 0 | 16113 | `1f469c61d572f063` |  |
+| `fa3/sprzedaz.xml` | `.noindent.html` | 0 | 16109 | `a3de11a992d2fadf` |  |
+| `fa3/sprzedaz.xml` | `.html` | 0 | 16383 | `1b1c11bf41fe5cfa` |  |
+| `fa3/waluta-netto.xml` | `.tree.xml` | 0 | 14875 | `71809541114254c4` |  |
+| `fa3/waluta-netto.xml` | `.noindent.html` | 0 | 14931 | `25a6321bdeb0cbd9` |  |
+| `fa3/waluta-netto.xml` | `.html` | 0 | 15188 | `e1a71a39ba92936e` |  |
+| `fa3/zw.xml` | `.tree.xml` | 0 | 16278 | `e7cad01df112d1fe` |  |
+| `fa3/zw.xml` | `.noindent.html` | 0 | 16279 | `745e497ba5a5fc28` |  |
+| `fa3/zw.xml` | `.html` | 0 | 16565 | `6daf43858fd9a97b` |  |
+| `fa2/np-ii.xml` | `.tree.xml` | 0 | 13654 | `2cb25c7a8f885147` |  |
+| `fa2/np-ii.xml` | `.noindent.html` | 0 | 13657 | `e619eb6374550c74` |  |
+| `fa2/np-ii.xml` | `.html` | 0 | 13887 | `b865add101ccbee5` |  |
+| `fa2/sprzedaz.xml` | `.tree.xml` | 0 | 16014 | `fbbc3c3cae4a6cec` |  |
+| `fa2/sprzedaz.xml` | `.noindent.html` | 0 | 16012 | `7c24ce3e90edb9ff` |  |
+| `fa2/sprzedaz.xml` | `.html` | 0 | 16296 | `bce5673867abad36` |  |
+| `fa2/waluta-netto.xml` | `.tree.xml` | 0 | 14611 | `9c1b4721bf4275eb` |  |
+| `fa2/waluta-netto.xml` | `.noindent.html` | 0 | 14668 | `b0d5759a3bab08f8` |  |
+| `fa2/waluta-netto.xml` | `.html` | 0 | 14928 | `e822fdda45be8733` |  |
+| `fa2/zw.xml` | `.tree.xml` | 0 | 16135 | `69f93393e066453a` |  |
+| `fa2/zw.xml` | `.noindent.html` | 0 | 16138 | `afe9665df355ae01` |  |
+| `fa2/zw.xml` | `.html` | 0 | 16434 | `2348897cc546ccc1` |  |
+| `vat-ue5/fikcyjna.xml` | `.tree.xml` | 0 | 12548 | `a1202c11e6349af8` |  |
+| `vat-ue5/fikcyjna.xml` | `.noindent.html` | 0 | 12568 | `0e5127782ac1a253` |  |
+| `vat-ue5/fikcyjna.xml` | `.html` | 0 | 12714 | `6be163e22582ffa6` |  |
+
+For every sample, layers 2 and 3 are equal after normalization (checked by the tool).

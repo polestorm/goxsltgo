@@ -98,8 +98,8 @@ wszystkich 14 modułach.
    minimalizuje atrybuty logiczne (`<input type="checkbox" checked disabled>`), nie zamyka elementów pustych
    (`<br>`), wypisuje `xmlns:xs` z arkusza na `<html>` (arkusze nie mają `exclude-result-prefixes`), NBSP jako
    znak UTF-8, a `indent="yes"` dokłada wcięcia według własnej heurystyki. Ten ostatni punkt to główne ryzyko
-   kryterium „równo z `xsltproc`”: porównanie musi normalizować białe znaki między znacznikami (do opisania
-   w metodologii), a i tak warto odtworzyć heurystykę z obserwacji wyjścia (czarna skrzynka).
+   kryterium „równo z `xsltproc`”: rozwiązanie: porównanie w trzech warstwach (ADR 0002, przyjęte 2026-12-07) — drzewo
+   wyniku i zapis HTML co do bajtu przez nakładkę z `indent="no"`, wcięcia po normalizacji.
 5. **Model drzewa `goxmlgo/xmltree`**: atrybuty i przestrzenie nazw nie są tam węzłami (`Attrs()`, `Namespaces()`),
    a CDATA jest osobnym węzłem tekstowym. XPath potrzebuje uchwytu węzła (element, atrybut, przestrzeń nazw),
    kolejności dokumentu i scalania sąsiednich tekstów/CDATA w jeden węzeł tekstowy — warstwa adaptera w etapie A,
@@ -125,6 +125,11 @@ Niewspierana funkcja czy instrukcja ma dawać błąd kompilacji ze stałym kodem
 9 transformacji (FA(3) ×4, FA(2) ×4, VAT-UE ×1): wszystkie kod 0, bez komunikatów na stderr, dwa przebiegi
 identyczne bajt w bajt. Wyniki: `testdata/oracle/<wzór>/<próbka>.html` (12,7–16,6 KB), sumy w
 `testdata/oracle/README.md`.
+
+Uzupełnienie z 2026-12-07 (ADR 0002): każda próbka ma też wynik warstwy 1 (`<próbka>.tree.xml`, nakładka
+`method="xml" indent="no"`) i warstwy 2 (`<próbka>.noindent.html`, nakładka `method="html" indent="no"`), razem
+27 transformacji, wszystkie kod 0 i powtarzalne. Dla każdej próbki warstwy 2 i 3 są równe po normalizacji, czyli
+`indent="yes"` w libxslt dokłada tylko białe znaki między znacznikami.
 
 ## Wynik HTML / CSS i druk przez `gopdfgo`
 

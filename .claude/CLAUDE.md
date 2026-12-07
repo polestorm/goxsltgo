@@ -8,8 +8,8 @@ Katalog przygotowany 2026-12-07 w sesji ksefbridge (decyzja Michała z 2026-12-0
 i tam zapisz prace: oba etapy, oraz pomiar na początek”). **Stan (2026-12-07): etap 0 zrobiony**, kodu biblioteki brak.
 Repozytorium git jeszcze nie istnieje (ani lokalnie, ani na GitHubie); zakłada się je za zgodą właściciela.
 
-Wynik pomiaru: `docs/results/crd-usage.md` (zakres etapu A, szacunek ok. 2 tygodnie). ADR 0001 przyjęty
-2026-12-07. Następny krok: etap A; otwarte pytanie 9 (sposób porównania z `xsltproc`) w `docs/adr/open-questions.md`.
+Wynik pomiaru: `docs/results/crd-usage.md` (zakres etapu A, szacunek ok. 2 tygodnie). ADR 0001 i 0002 (porównanie
+z `xsltproc` w trzech warstwach) przyjęte 2026-12-07. Następny krok: etap A.
 Korpus: `testdata/crd/` (manifest + `tools/crdfetch`), wyrocznia: `testdata/oracle/` (`tools/oracle`, `xsltproc`).
 
 ## Po co

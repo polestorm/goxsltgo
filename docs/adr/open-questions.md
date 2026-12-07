@@ -28,3 +28,4 @@
    REGON, rachunek, VAT UE, `SystemInfo`. Przed upublicznieniem: ponowny przegląd.)*
 9. **Porównanie z wyrocznią a wcięcia**: `indent="yes"` w libxslt dokłada wcięcia według własnej heurystyki. Czy
    kryterium v0.1 to równość po normalizacji białych znaków między znacznikami (propozycja), czy co do bajtu?
+   *(2026-12-07: rozstrzygnięte — porównanie w trzech warstwach, ADR 0002. Zamknięte.)*

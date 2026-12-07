@@ -1,0 +1,395 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html xmlns:xs="http://www.w3.org/2001/XMLSchema"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><title>
+		  e-FAKTURA KSeF
+   	</title><style type="text/css">
+body {
+	background-color: #FFFFFF;
+	color: #000000;
+	font-family: 'Arial', sans-serif;
+	font-size: 11pt;
+	margin: 0;
+	padding: 1px 5%;
+}
+
+div.body {
+	width: 100%;
+	min-width: 480px;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+div.deklaracja, div.zalacznik {
+	margin: 2em 0;
+}
+
+.tlo-zalacznika {
+	background-color: #FFFFDD;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+.normalna, .tytul-sekcja-blok {
+	width: 100%;
+}
+
+.naglowek {
+	background-color: #CCDDFF;
+}
+
+.kod-formularza {
+	font-size: 2em;
+	font-weight: bold;
+}
+
+.naglowek .wartosc {
+	font-weight: bold;	
+}
+
+.tytul {
+	font-size: 2em;
+	font-weight: bold;
+	text-align: center;
+}
+
+.tytulformularza {
+	font-size: xx-large;
+	font-weight: bold;
+	text-align: center;
+}
+
+.okres {
+	display: block;
+	margin: 1em;
+	font-size: 1.2em;
+	text-align: center;
+	vertical-align: top;
+	clear: both; 
+}
+
+.data {
+	border: 1px solid black; 
+	padding: 2px 1.5em;
+	background-color: white;
+	font-weight: bold;
+	margin: 0 2em; 
+}
+
+.obok-daty {
+	text-align: right;
+	display: inline-block;
+	width: 45%;
+}
+
+.objasnienie {
+	border: 2px solid black;
+	padding: 0.25em 0.5em; 
+	font-size: 0.8em; 
+}
+
+.zalacznik-objasnienie {
+	background-color: #DDDDDD;	
+	border: 2px solid black;
+	font-size: 0.8em;
+	width:99.5%;
+}
+
+.prawne {
+	background-color: #DDDDDD;	
+	border: 2px solid black; 
+	font-size: 0.8em;
+}
+
+.prawne .etykieta {
+	min-width: 9em;
+}
+
+.wypelniane {
+	background-color: white;
+}
+
+.niewypelniane, .ukryte {
+	background-color: #DDDDDD;
+}
+
+.pouczenia td {
+	background-color: white;
+	border: 2px solid black;
+}
+
+.tytul-sekcja-blok {
+	background-color: #DDDDFF;
+	border: 2px solid black;
+	text-transform: uppercase;
+	width: 99.5%;
+}
+
+
+h1 {
+	font-size: 1.4em;
+	font-weight: bold;
+	text-align: center;
+	text-transform: uppercase;
+}
+
+h2 {
+	text-align: left;
+	font-size: 1.2em;
+	font-weight: bold; 
+}
+
+h3 {
+	text-align: left;
+	font-size: 1.2em;
+	font-weight: normal;
+}
+
+h4 {
+	text-align: left;
+	font-size: 1em;
+	font-weight: normal;
+}
+
+h1, h2, h3, h4 {
+	font-family: 'Arial', sans-serif;
+	margin: 0;
+	padding: 1px;
+}
+
+.wypelniane {
+	border: 1px solid black; 
+	font-size: 1.2em;
+	padding: 1px; 
+	vertical-align: top;	
+	text-align: left;
+}
+
+	
+.puste {
+	background-color: #DDDDDD;
+	border: 1px solid black; 
+	font-size: 0.8em;
+	padding: 1px; 
+	height: 2em;
+	vertical-align: top;
+}
+
+.puste2 {
+	background-color: #DDDDDD;
+	border: 1px solid black; 
+	 font-size: 1.2em;
+	padding: 1px; 
+	height: 2em;
+	text-align: center;
+}
+
+.niewypelnianeopisy {
+	background-color: #DDDDDD;
+	border: 1px solid black;
+	font-size: 0.8em;
+	padding: 1px; 
+	height: 2em;
+	vertical-align: top;
+	text-align: left;
+}
+
+.center {
+	background-color: #DDDDDD;
+	border: 1px solid black; 
+	font-size: 0.8em;
+	padding: 1px; 
+	height: 2em;
+	vertical-align: top;
+	text-align: center;
+}
+
+.niewypelniane, .pouczenia td, .taknie {
+	border: 1px solid black;
+	font-size: 0.8em;
+	font-weight: bold;
+	padding: 1px; 
+	height: 2em;
+	vertical-align: top; 
+	text-align: center;
+}
+
+.kwota {
+	text-align: right;
+	padding-right: 0.2em;
+}
+
+.opisrubryki {
+	font-size: 0.5em;
+	margin-bottom: 0.2em;
+	text-align: left;
+	font-weight: bold;
+	text-transform: none; 
+}
+
+.opis-tekstowy{
+	font-size: 0.7em;
+	margin-bottom: 0.2em;
+	font-weight: bold;
+	text-transform: none; 
+}
+
+.czcionka td, .czcionka th {
+	font-size: 0.9em;
+	height: 1em;
+}
+
+.nazwa-dla-kodu {
+	font-size: 0.9em;
+}
+
+table.normalna, table.pouczenia, table.sposob-opodatkowania {
+	width: 100%;
+	margin: 0;
+	border: 1px solid black;
+}
+
+h2.tekst {
+	text-align: center;
+	margin: 0.5em auto;
+}
+
+.pouczenie {
+	padding: 0.5em 2em;
+	text-align: center;
+}
+
+p {
+	padding: 0;
+	margin: 0.2em 0;
+}
+
+.objasnienie ol {
+	list-style-type: decimal;
+}
+
+.objasnienie ol ul {
+	list-style-type: disc;
+}
+
+.taknie {
+	text-transform: uppercase;
+	text-align: center;
+}
+
+.normalna-tekstowa {
+	width: 100%; 
+	border: 0px
+}
+
+ .tekst {
+	text-align: center;
+}
+
+.wartosc {
+	vertical-align: top;
+}
+
+.miesiac {
+	border: 1px solid black; 
+	font-size: 0.8em;
+	font-weight: bold;
+	padding: 1px; 
+	height: 2em;
+	vertical-align: middle; 
+	text-align: center;
+	background-color: #DDDDDD;
+}
+
+.podtytul {
+	font-size: medium;
+}
+
+.tytulzalacznika {
+	font-size: x-large;
+	font-weight: bold;
+	text-align: center;
+}
+
+.opis {
+	font-size: 1em;
+	padding: 4px; 
+}
+
+.opis-tabela {
+	font-size: 1em;
+	padding: 4px; 
+	border: 0;
+}
+
+.dodatkowe {
+	background-color: white; 
+	border: 0;
+}
+
+.wypunktowane {
+	font-size: 1em;
+	padding: 1px; 
+	vertical-align: top;
+}
+
+.tlo-formularza, .tlo-zalacznika {
+	padding-bottom: 1px;
+}
+
+@media print {
+	.lamstrone {
+		page-break-before: always;
+	}
+
+	.sekcja {
+		page-break-inside: avoid;
+	}
+}</style><style xmlns:tns="http://crd.gov.pl/wzor/2023/06/29/12648/" type="text/css">
+      
+    .tlo-formularza { background-color:#D3D3D3; }
+    table.wrapping, .break-word {
+    white-space: normal !important;
+    word-wrap: break-word;
+	}
+   
+	table {
+    width:100%;
+	}
+ 
+	.word-break {
+    width:100%;
+    word-break: break-all;
+	}
+
+    .lewa {	border: 1px solid black; font-size: 1.2em; padding: 1px; vertical-align: top; text-align: left;}
+    .srodek { border: 1px solid black; font-size: 1.2em; padding: 1px; vertical-align: top; text-align: center;}
+    .prawa { border: 1px solid black; font-size: 1.2em; padding: 1px; vertical-align: top; text-align: right;}
+   </style></head><body><div xmlns:tns="http://crd.gov.pl/wzor/2023/06/29/12648/" class="deklaracja"><div class="naglowek"><table><tr><td colspan="2"><span class="kod-formularza">FA</span> <span class="wariant">(2)</span></td></tr><tr><td class="etykieta">Kod systemowy <b>FA (2)</b></td></tr></table></div><div style="text-align:left"><b>Krajowy System <font style="color:red">e</font>-Faktur (KS<font style="color:red">e</font>F)</b></div><div class="tlo-formularza"><h1 class="nazwa">Faktura podstawowa</h1></div><td class="niewypelnianeopisy">Data i czas wytworzenia faktury: </td><td class="wypelniane"><b>2026-11-12T12:30:00Z</b></td><br><table class="break-word"><tr><td>Nazwa systemu teleinformatycznego, z którego korzysta podatnik: 
+					<b>System testowy</b></td></tr></table><br><br><br><br><table class="break-word"><tr><td style="width:50%"><b>SPRZEDAWCA</b></td><td style="width:50%"><b>NABYWCA</b><br><br></td></tr><tr><td style="width:50%"></td><td style="width:50%"></td></tr><tr><td style="width:50%">NIP:  <b>1234567890</b></td><td style="width:50%">NIP: <b>1234567891</b></td></tr><tr><td style="width:50%">Imię i nazwisko lub nazwa: Sprzedawca Przykładowy sp. z o.o.</td><td style="width:50%">Imię i nazwisko lub nazwa: Przykładowa Firma sp. z o.o.</td></tr><tr><td style="width:50%"><b>Adres podatnika</b></td><td style="width:50%"><b>Adres nabywcy</b></td><td></td></tr><tr><td style="width:50%">Kod kraju: PL 
+		<span class="nazwa-dla-kodu">(POLSKA)</span></td><td style="width:50%">Kod kraju: PL 
+		<span class="nazwa-dla-kodu">(POLSKA)</span></td></tr><tr><td style="width:50%">Adres: ul. Wzorcowa 3 00-003 Warszawa</td><td style="width:50%">Adres: ul. Testowa 5 00-005 Warszawa</td></tr><tr><td style="width:50%"></td><td style="width:50%"></td></tr><tr></tr><tr></tr><tr><td style="width:50%"></td><td style="width:50%"></td></tr><tr><td style="width:50%"></td><td style="width:50%"></td></tr><tr><td style="width:50%"><b>Dane kontaktowe podatnika</b></td><td style="width:50%"><b>Dane kontaktowe nabywcy</b></td></tr><tr><td style="width:50%">Adres e-mail: sprzedawca@example.com; </td><td style="width:50%">Adres e-mail: faktury@example.com; </td></tr><tr><td style="width:50%"></td><td style="width:50%"></td></tr><tr></tr><tr><td style="width:50%"></td><td style="width:50%"></td></tr><tr><td style="width:50%"></td><td style="width:50%"></td></tr></table><br><table class="break-word" width="100%"><tr><td>
+			Trzyliterowy kod waluty (ISO 4217):
+					<b>PLN</b></td></tr><tr><td>
+					Kolejny numer faktury, nadany w ramach jednej lub więcej serii, który w sposób jednoznaczny identyfikuje fakturę: 
+				<b>FS/2026/11/0001</b></td></tr><tr><td>
+				Data wystawienia, z zastrzeżeniem art. 106na ust. 1 ustawy: 
+				<b>2026-11-12</b></td></tr><tr><td>Miejsce wystawienia faktury: 
+						<b>Warszawa</b></td></tr><tr><td>
+					Data dokonania lub zakończenia dostawy towarów lub wykonania usługi lub data otrzymania zapłaty, o której mowa w art. 106b ust. 1 pkt 4 ustawy, o ile taka data jest określona i różni się od daty wystawienia faktury. Pole wypełnia się w przypadku, gdy dla wszystkich pozycji faktury data jest wspólna:
+					<b>2026-11-12</b></td></tr><br><br></table><br><table class="white-space"><tr><td class="niewypelniane">Numer wiersza faktury</td><td class="niewypelniane">Uniwersalny unikalny numer wiersza faktury</td><td class="niewypelniane">Nazwa (rodzaj) towaru lub usługi</td><td class="niewypelniane">Indeks</td><td class="niewypelniane">Jednostka miary</td><td class="niewypelniane">Ilość</td><td class="niewypelniane">Cena jednostkowa</td><td class="niewypelniane">Opusty i obniżki cen</td><td class="niewypelniane">Wartość sprzedaży</td><td class="niewypelniane">Kwota VAT</td><td class="niewypelniane">Stawka podatku</td><td class="niewypelniane">Stawka podatku od wartości dodanej</td><td class="niewypelniane">Data dokonania lub zakończenia dostawy towarów lub wykonania usługi lub data otrzymania zapłaty</td><td class="niewypelniane">Klasyfikacja</td><td class="niewypelniane">Kwota podatku akcyzowego zawarta w cenie towaru</td><td class="niewypelniane">Oznaczenie dotyczące dostawy towarów i świadczenia usług lub procedury</td><td class="niewypelniane">Kurs waluty z Działu VI ustawy</td><td class="niewypelniane">Znacznik dla towaru lub usługi z załącznika nr 15 do ustawy</td><td class="niewypelniane">Znacznik stanu przed korektą</td></tr><tr><td class="srodek" width="auto">1</td><td class="srodek" width="auto"></td><td class="lewa" width="auto">Pakiet „Sprawozdawczość finansowa” (1 NIP, 300 MB) — 1 miesiąc</td><td class="srodek" width="auto"></td><td class="srodek" width="auto">usł.</td><td class="prawa" width="auto">1</td><td class="prawa" width="auto"><br>80.00 brutto
+								</td><td class="prawa" width="auto"></td><td class="prawa" width="auto"><br>80.00 brutto
+								</td><td class="prawa" width="auto"></td><td class="srodek" width="auto">23%</td><td class="srodek" width="auto"></td><td class="srodek" width="auto"></td><td class="lewa" width="auto"></td><td class="prawa" width="auto"></td><td class="srodek" width="auto"></td><td class="prawa"></td><td class="srodek"></td><td class="srodek"></td></tr><tr><td class="srodek" width="auto">2</td><td class="srodek" width="auto"></td><td class="lewa" width="auto">Dodatkowe 100 MB miejsca — 1 miesiąc</td><td class="srodek" width="auto"></td><td class="srodek" width="auto">usł.</td><td class="prawa" width="auto">1</td><td class="prawa" width="auto"><br>5.00 brutto
+								</td><td class="prawa" width="auto"></td><td class="prawa" width="auto"><br>5.00 brutto
+								</td><td class="prawa" width="auto"></td><td class="srodek" width="auto">23%</td><td class="srodek" width="auto"></td><td class="srodek" width="auto"></td><td class="lewa" width="auto"></td><td class="prawa" width="auto"></td><td class="srodek" width="auto"></td><td class="prawa"></td><td class="srodek"></td><td class="srodek"></td></tr></table><br><b>Podsumowanie wg stawek</b><br><br><table class="break-word" width="60%"><tr><td class="niewypelniane" width="12%">Stawka VAT</td><td class="niewypelniane" width="12%">Suma wartości sprzedaży netto</td><td class="niewypelniane" width="12%">Kwota podatku od sumy wartości sprzedaży netto</td><td class="niewypelniane" width="12%">Kwota podatku od sumy wartości sprzedaży netto, przeliczona zgodnie z przepisami Działu VI ustawy</td><td class="niewypelniane" width="12%">Kwota podatku od wartości dodanej w przypadku procedury szczególnej, o której mowa w dziale XII w rozdziale 6a ustawy</td><td><table width="10%"><tbody><tr><td></td></tr></tbody></table></td></tr><tr><td class="wypelniane" width="12%">22% lub 23%</td><td class="prawa" width="12%">69.11</td><td class="prawa" width="12%">15.89</td><td class="prawa" width="12%"></td><td class="niewypelniane" width="12%"></td></tr><tr></tr><tr></tr><tr></tr><tr></tr><tr></tr><tr></tr><tr></tr><tr></tr><tr></tr><tr></tr><tr></tr><tr></tr></table><table><tr><td><br><b>
+					Kwota należności ogółem: 
+					85.00 PLN</b><br><br></td></tr><tr><td><br><br></td></tr></table><b>Warunki płatności</b><table class="normalna" width="60%"><tr><td class="niewypelniane" width="30%">
+						Znacznik informujący, że kwota należności wynikająca z faktury została zapłacona: 
+						</td><td class="niewypelniane" width="30%">
+						Data zapłaty, jeśli do wystawienia faktury płatność została dokonana
+						</td></tr><tr><td class="srodek" width="30%"><input type="checkbox" checked disabled><b>1. Tak</b></td><td class="prawa" width="30%">2026-11-12</td></tr><br></table><br><table class="break-word"><tr><td class="niewypelniane" width="20%">Znacznik innej formy płatności:</td><td class="niewypelniane" width="80%">Doprecyzowanie innej formy płatności</td></tr><tr><td class="wypelniane" width="20%"><input type="checkbox" checked disabled><b>1. Tak</b></td><td class="wypelniane" width="80%">Płatność online</td></tr></table><br><b>Adnotacje</b><br><br><table class="break-word"><tr><td class="niewypelniane" width="25%">Metoda kasowa</td><td class="niewypelniane" width="25%">Samofakturowanie</td><td class="niewypelniane" width="25%">Odwrotne obciążenie</td><td class="niewypelniane" width="25%">Mechanizm podzielonej płatności</td></tr><tr><td class="wypelniane" width="25%"><input type="checkbox" checked disabled><b>2. Nie</b></td><td class="wypelniane" width="25%"><input type="checkbox" checked disabled><b>2. Nie</b></td><td class="wypelniane" width="25%"><input type="checkbox" checked disabled><b>2. Nie</b></td><td class="wypelniane" width="25%"><input type="checkbox" checked disabled><b>2. Nie</b></td></tr></table><br>
+					Znacznik braku dostawy towarów lub świadczenia usług zwolnionych od podatku na podstawie art. 43 ust. 1, art. 113 ust. 1 i 9 ustawy albo przepisów wydanych na podstawie art. 82 ust. 3 ustawy lub na podstawie innych przepisów - 
+					<input type="checkbox" checked disabled><b>1. Tak</b><br><br><div>Brak wewnątrzwspólnotowej dostawy nowych środków transportu -
+						<input type="checkbox" checked disabled><b>1. Tak</b></div><br><br><div>VAT: Faktura WE uproszczona na mocy art. 135-138 ustawy o ptu. Podatek z tytułu dokonanej dostawy zostanie rozliczony przez ostatniego w kolejności podatnika podatku od wartości dodanej: 
+				<b><input type="checkbox" checked disabled>2. Nie</b></div><br><div>Brak wystąpienia procedur marży, o których mowa w art. 119 lub art. 120 ustawy:
+						<b><input type="checkbox" checked disabled>1. Tak</b></div><br><br><br><br><br><br><div><b>Pozostałe dane na fakturze</b></div><br><div><b>Numery podmiotu lub grupy podmiotów w innych rejestrach i bazach danych</b></div><br><table class="break-word"><tr><td class="niewypelniane" colspan="2"> (1) Sprzedawca Przykładowy sp. z o.o.</td></tr></table><table class="break-word"><tr><td class="niewypelniane" width="30%">Numer Krajowego Rejestru Sądowego </td><td class="wypelniane" width="70%">0000000001</td></tr><tr><td class="niewypelniane" width="30%">REGON </td><td class="wypelniane" width="70%">123456789</td></tr><tr><td class="niewypelniane" width="30%">Numer w Bazie Danych o Odpadach </td><td class="wypelniane" width="70%"></td></tr></table><br><br><div align="center"><a href="https://www.gov.pl/web/kas/krajowy-system-e-faktur"><b>Krajowy System <font style="color:red">e</font>-Faktur</b></a></div></div></body></html>

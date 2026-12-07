@@ -33,7 +33,7 @@ swojego zakresu). Faktury FA(3) pokazujemy dziś własnym układem `goksefgo/kse
 
 | Kryterium | ROADIE |
 |-----------|--------|
-| wynik dla FA(3) i FA(2) na wszystkich próbkach równy wynikowi `xsltproc` (sposób porównania: pytanie 9 w `open-questions.md`); pozostałe wzory korpusu raportowane, nieblokujące | R, D |
+| wynik dla FA(3) i FA(2) na wszystkich próbkach równy wynikowi `xsltproc` w trzech warstwach ADR 0002 (drzewo wyniku i zapis HTML co do bajtu, wcięcia po normalizacji); pozostałe wzory korpusu raportowane, nieblokujące | R, D |
 | korpus CRD w `testdata/` z manifestem i narzędziem pobierającym | O, R |
 | limity: czas, głębokość rekursji, rozmiar wyniku; testy złośliwych arkuszy | E |
 | fuzzing parsera XPath i wzorców według reguły rodziny (poza Makiem właściciela) | R |
