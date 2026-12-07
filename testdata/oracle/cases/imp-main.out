@@ -1,0 +1,2 @@
+<?xml version="1.0"?>
+<!DOCTYPE out SYSTEM "base.dtd"><out p="base-param">hello from main;only base, who=main;included;main-item;main-item;main-item;base-code;</out>

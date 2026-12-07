@@ -179,6 +179,11 @@ func run(repo string) error {
 		}
 	}
 	summary.WriteString("\nFor every sample, layers 2 and 3 are equal after normalization (checked by the tool).\n")
+	n, err := runCases(repo, &summary)
+	if err != nil {
+		return err
+	}
+	failed += n
 	if err := os.WriteFile(filepath.Join(repo, "testdata", "oracle", "README.md"), []byte(summary.String()), 0o644); err != nil {
 		return err
 	}
@@ -188,9 +193,82 @@ func run(repo string) error {
 	return nil
 }
 
+// runCases przetwarza przypadki syntetyczne z testdata/cases/cases.tsv; wynik arkusza (z jego własnym
+// xsl:output) trafia do testdata/oracle/cases/<arkusz bez .xsl>.out.
+func runCases(repo string, summary *strings.Builder) (int, error) {
+	dir := filepath.Join(repo, "testdata", "cases")
+	list, err := os.ReadFile(filepath.Join(dir, "cases.tsv"))
+	if err != nil {
+		return 0, err
+	}
+	outDir := filepath.Join(repo, "testdata", "oracle", "cases")
+	if err := os.MkdirAll(outDir, 0o755); err != nil {
+		return 0, err
+	}
+	summary.WriteString("\n## Synthetic cases (testdata/cases)\n\n| case | input | compare | exit | bytes | sha256 | stderr |\n|---|---|---|--:|--:|---|---|\n")
+	failed := 0
+	for _, line := range strings.Split(string(list), "\n") {
+		if line == "" || strings.HasPrefix(line, "#") {
+			continue
+		}
+		f := strings.Split(line, "\t")
+		if len(f) != 3 {
+			return 0, fmt.Errorf("cases.tsv: bad line %q", line)
+		}
+		style, input := filepath.Join(dir, f[0]), filepath.Join(dir, f[1])
+		out1, errOut, code := xsltproc("", style, input)
+		out2, _, _ := xsltproc("", style, input)
+		if !bytes.Equal(out1, out2) {
+			return 0, fmt.Errorf("case %s: two runs gave different output", f[0])
+		}
+		if code != 0 {
+			failed++
+		}
+		name := strings.TrimSuffix(f[0], ".xsl")
+		if err := os.WriteFile(filepath.Join(outDir, name+".out"), out1, 0o644); err != nil {
+			return 0, err
+		}
+		sum := sha256.Sum256(out1)
+		stderr := strings.Join(strings.Fields(string(errOut)), " ")
+		if len(stderr) > 160 {
+			stderr = stderr[:160] + "…"
+		}
+		fmt.Fprintf(summary, "| `%s` | `%s` | %s | %d | %d | `%s` | %s |\n", f[0], f[1], f[2], code, len(out1), hex.EncodeToString(sum[:])[:16], stderr)
+		fmt.Printf("cases/%s: exit %d, %d bytes\n", name, code, len(out1))
+	}
+	// przypadki błędne: xsltproc ma je odrzucić (kod wyjścia różny od 0), chyba że wiersz zaczyna się od '!'
+	errList, err := os.ReadFile(filepath.Join(dir, "errors", "errors.tsv"))
+	if err != nil {
+		return 0, err
+	}
+	summary.WriteString("\n## Error cases (testdata/cases/errors)\n\n| case | xsltproc exit | expected |\n|---|--:|---|\n")
+	for _, line := range strings.Split(string(errList), "\n") {
+		if line == "" || strings.HasPrefix(line, "#") {
+			continue
+		}
+		f := strings.Split(line, "\t")
+		name, mustFail := f[0], true
+		if strings.HasPrefix(name, "!") {
+			name, mustFail = name[1:], false
+		}
+		_, _, code := xsltproc("", filepath.Join(dir, "errors", name), filepath.Join(dir, "input.xml"))
+		expect := "xsltproc fails"
+		if !mustFail {
+			expect = "xsltproc accepts (goxsltgo is stricter)"
+		}
+		fmt.Fprintf(summary, "| `%s` | %d | %s |\n", name, code, expect)
+		if mustFail == (code == 0) {
+			return 0, fmt.Errorf("error case %s: xsltproc exit %d, expected %s", name, code, expect)
+		}
+	}
+	return failed, nil
+}
+
 func xsltproc(catalog, style, sample string) (out, stderr []byte, code int) {
 	cmd := exec.Command("xsltproc", "--nonet", style, sample)
-	cmd.Env = append(os.Environ(), "XML_CATALOG_FILES="+catalog)
+	if catalog != "" {
+		cmd.Env = append(os.Environ(), "XML_CATALOG_FILES="+catalog)
+	}
 	var o, e bytes.Buffer
 	cmd.Stdout, cmd.Stderr = &o, &e
 	err := cmd.Run()

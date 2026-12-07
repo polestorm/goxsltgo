@@ -1,0 +1,20 @@
+# Przypadki błędne: arkusz	etap (compile albo transform)	oczekiwany kod goxsltgo
+# tools/oracle sprawdza, że xsltproc też odrzuca każdy z nich (kod wyjścia różny od 0) z wyjątkiem oznaczonych '!'.
+shadow.xsl	compile	xslt-stylesheet
+shadow-param.xsl	compile	xslt-stylesheet
+attr-after-child.xsl	transform	xslt-result-tree
+comment-dashes.xsl	transform	xslt-result-tree
+pi-end.xsl	transform	xslt-result-tree
+unknown-template.xsl	compile	xslt-unknown-template
+unknown-function.xsl	compile	xpath-unknown-function
+syntax.xsl	compile	xpath-syntax
+bad-pattern.xsl	compile	xpath-pattern
+circular.xsl	transform	xslt-circular
+unknown-variable.xsl	transform	xpath-unknown-variable
+terminate.xsl	transform	xslt-terminated
+not-node-set.xsl	transform	xpath-not-node-set
+rtf-as-node-set.xsl	transform	xpath-not-node-set
+infinite.xsl	transform	limit-depth
+duplicate-template.xsl	compile	xslt-stylesheet
+not-xslt.xsl	compile	xslt-stylesheet
+!unknown-instruction.xsl	compile	xslt-stylesheet

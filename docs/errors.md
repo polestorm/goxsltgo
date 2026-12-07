@@ -1,0 +1,31 @@
+# Error codes
+
+Every error returned by `Compile` and `Transform` is a `*xslt.Error`. Its `Code` is one of the codes below
+and never changes its meaning; `Message` is English text for people and may change between versions. `URI`,
+`Line` and `Column` point at the stylesheet element (or document) the error is about, when known; `Err` holds
+the underlying error (an XPath error, a Resolver error, a parse error).
+
+| Code | Constant | When |
+|---|---|---|
+| `xml-parse` | `CodeParse` | the stylesheet, an imported module, a `document()` resource or the source is not well-formed XML |
+| `xslt-stylesheet` | `CodeStylesheet` | the stylesheet breaks a rule of XSLT 1.0: wrong root element, missing attribute, element in a wrong place, duplicate named template or global variable, a local variable shadowing another one, unknown XSLT element |
+| `xslt-unsupported` | `CodeUnsupported` | the stylesheet uses an XSLT 1.0 feature this version does not implement (list: `requirements/xslt.md`, XSL-007); the stylesheet is refused instead of giving a wrong result |
+| `xslt-resolve` | `CodeResolve` | `xsl:import`, `xsl:include` or `document()` could not load a resource: no `Resolver`, or the `Resolver` failed |
+| `xslt-unknown-template` | `CodeUnknownTemplate` | `xsl:call-template` names a template that does not exist (found at compile time) |
+| `xslt-circular` | `CodeCircular` | a global variable depends on itself, or modules import or include each other in a cycle |
+| `xslt-result-tree` | `CodeResultTree` | the transformation built a result XSLT 1.0 forbids: an attribute after children or outside an element, `--` or a final `-` in a comment, `?>` in a processing instruction, an invalid name |
+| `xslt-terminated` | `CodeTerminated` | `xsl:message terminate="yes"` stopped the transformation |
+| `xpath-syntax` | `CodeXPathSyntax` | an expression or pattern is not valid XPath 1.0 |
+| `xpath-unknown-function` | `CodeXPathUnknownFunction` | an expression calls a function that does not exist |
+| `xpath-arity` | `CodeXPathArity` | a function is called with the wrong number of arguments |
+| `xpath-unknown-prefix` | `CodeXPathUnknownPrefix` | a name in an expression uses an undeclared namespace prefix |
+| `xpath-unknown-variable` | `CodeXPathUnknownVariable` | an expression refers to a variable that is not in scope |
+| `xpath-not-node-set` | `CodeXPathNotNodeSet` | a node-set was required (path step, predicate, union, `apply-templates`, `for-each`) and the value is not one; a result tree fragment is not a node-set in XSLT 1.0 |
+| `xpath-pattern` | `CodeXPathPattern` | a `match` attribute is a valid expression but not a pattern (XSLT 1.0, 5.2) |
+| `xpath-function` | `CodeXPathFunction` | a function failed on its arguments |
+| `limit-depth` | `CodeLimitDepth` | template calls are nested deeper than `Options.MaxDepth` (default 3000) |
+| `limit-output` | `CodeLimitOutput` | the result has more nodes than `Options.MaxOutputNodes` (default 10 000 000) |
+| `canceled` | `CodeCanceled` | the context passed to `Transform` was canceled or its deadline passed |
+
+An error raised by `document()` inside an expression keeps its own code (`xslt-resolve`, `xml-parse`), not
+`xpath-function`.

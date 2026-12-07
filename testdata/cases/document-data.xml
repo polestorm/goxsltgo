@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:simpleType name="TKodKraju">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="PL"><xs:annotation><xs:documentation>POLSKA</xs:documentation></xs:annotation></xs:enumeration>
+      <xs:enumeration value="DE"><xs:annotation><xs:documentation>NIEMCY</xs:documentation></xs:annotation></xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+</xs:schema>

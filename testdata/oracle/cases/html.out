@@ -1,0 +1,2 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><title>T &amp; &lt;t&gt; ż</title><style>a < b { x: "&" }</style><script>if (a < b && c) {}</script></head><body><p class="a&amp;b" title='&lt;x&gt; "q" &amp;'>text &amp; &lt; &gt; " ' ż nbsp</p><br><hr><img src="a.png" alt=""><input type="checkbox" checked disabled value=""><td></td><div></div><span>Trzy &amp; &lt;trzy&gt;</span><!--c--><a href="https://example.com/a%20b?x=%C5%BC&amp;y=1">link</a><BR><Input CHECKED></body></html>

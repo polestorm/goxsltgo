@@ -5,11 +5,13 @@ zastosowanie: oficjalne wizualizacje MF z Centralnego Repozytorium Wzorów (CRD)
 KSeF FA(3), obok `schemat.xsd` leży `styl.xsl`, który z pliku XML robi stronę HTML. Skrót roboczy: *xslt.
 
 Katalog przygotowany 2026-12-07 w sesji ksefbridge (decyzja Michała z 2026-12-07: „załóż osobny folder goxsltgo
-i tam zapisz prace: oba etapy, oraz pomiar na początek”). **Stan (2026-12-07): etap 0 zrobiony**, kodu biblioteki brak.
-Repozytorium git jeszcze nie istnieje (ani lokalnie, ani na GitHubie); zakłada się je za zgodą właściciela.
+i tam zapisz prace: oba etapy, oraz pomiar na początek”). **Stan (2026-12-07): etap A zrobiony w kodzie, niezatwierdzony commitem**
+(FA(3), FA(2), VAT-UE(5) równe `xsltproc` w trzech warstwach). Repozytorium git lokalne; na GitHubie jeszcze nie ma
+(za zgodą właściciela). ADR 0003 (rekomendacja zamiast `xsltproc` w czterech miejscach) czeka na decyzję.
 
 Wynik pomiaru: `docs/results/crd-usage.md` (zakres etapu A, szacunek ok. 2 tygodnie). ADR 0001 i 0002 (porównanie
-z `xsltproc` w trzech warstwach) przyjęte 2026-12-07. Następny krok: etap A.
+z `xsltproc` w trzech warstwach) przyjęte 2026-12-07. Następny krok: commit etapu A, kampania fuzzingu na stacjach
+(`FuzzCompile`, `FuzzTransformFA3`, `internal/xpath` `FuzzCompileEval`), decyzja w ADR 0003.
 Korpus: `testdata/crd/` (manifest + `tools/crdfetch`), wyrocznia: `testdata/oracle/` (`tools/oracle`, `xsltproc`).
 
 ## Po co

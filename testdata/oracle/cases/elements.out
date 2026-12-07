@@ -1,0 +1,2 @@
+<?xml version="1.0"?>
+<out xmlns:q="urn:q" a="replaced" b="x2y" c="c-3" q:attr="ns-attr"><made k="v">m</made><dyn-name/><z:el xmlns:z="urn:z">ns</z:el><q:qel>q</q:qel><cp id="r1"><?target instrukcja?><!-- komentarz w źródle --><xsl:template xmlns:xsl="http://www.w3.org/1999/XSL/Transform"/></cp><item xmlns:p="urn:p" n="2" kind="a"><b>Dwa</b> i pół</item><p:extra xmlns:p="urn:p" p:attr="x">zażółć gęślą jaźń</p:extra><!-- a - b --><?pi x y?>  kept  <sp xml:space="preserve">  <w/>  </sp><nosp><w/></nosp></out>

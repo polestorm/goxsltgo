@@ -46,3 +46,45 @@ libexslt 820 was compiled against libxml 20913
 | `vat-ue5/fikcyjna.xml` | `.html` | 0 | 12714 | `6be163e22582ffa6` |  |
 
 For every sample, layers 2 and 3 are equal after normalization (checked by the tool).
+
+## Synthetic cases (testdata/cases)
+
+| case | input | compare | exit | bytes | sha256 | stderr |
+|---|---|---|--:|--:|---|---|
+| `modes.xsl` | `input.xml` | exact | 0 | 148 | `8cbeed3094beeaf1` |  |
+| `priority.xsl` | `input.xml` | exact | 0 | 117 | `4d6d1f6ef9b7c020` |  |
+| `imp-main.xsl` | `input.xml` | exact | 0 | 165 | `a910c937d4d826a9` |  |
+| `variables.xsl` | `input.xml` | exact | 0 | 267 | `8ffef46f34686c14` |  |
+| `elements.xsl` | `input.xml` | exact | 0 | 525 | `63573769d8eb9273` |  |
+| `number.xsl` | `input.xml` | exact | 0 | 151 | `f448200646d3385d` |  |
+| `xpath.xsl` | `input.xml` | exact | 0 | 304 | `33b1da4b86e4ae19` |  |
+| `document.xsl` | `input.xml` | exact | 0 | 118 | `8971857e353f20f3` |  |
+| `html.xsl` | `input.xml` | exact | 0 | 568 | `97622f6073bbddc2` |  |
+| `xmlns.xsl` | `input.xml` | exact | 0 | 295 | `535b226ca4133ee7` |  |
+| `defaultmethod.xsl` | `input.xml` | normalized | 0 | 36 | `fecbad81d32ed2de` |  |
+| `text.xsl` | `input.xml` | exact | 0 | 16 | `8cf97cd2d0fbbbc4` |  |
+| `builtin.xsl` | `input.xml` | exact | 0 | 92 | `7e72b35a81a1a688` |  |
+| `html-attrs.xsl` | `input.xml` | exact | 0 | 1619 | `1cd49ad8820d7e69` |  |
+
+## Error cases (testdata/cases/errors)
+
+| case | xsltproc exit | expected |
+|---|--:|---|
+| `shadow.xsl` | 9 | xsltproc fails |
+| `shadow-param.xsl` | 9 | xsltproc fails |
+| `attr-after-child.xsl` | 9 | xsltproc fails |
+| `comment-dashes.xsl` | 9 | xsltproc fails |
+| `pi-end.xsl` | 9 | xsltproc fails |
+| `unknown-template.xsl` | 9 | xsltproc fails |
+| `unknown-function.xsl` | 10 | xsltproc fails |
+| `syntax.xsl` | 5 | xsltproc fails |
+| `bad-pattern.xsl` | 5 | xsltproc fails |
+| `circular.xsl` | 10 | xsltproc fails |
+| `unknown-variable.xsl` | 10 | xsltproc fails |
+| `terminate.xsl` | 10 | xsltproc fails |
+| `not-node-set.xsl` | 10 | xsltproc fails |
+| `rtf-as-node-set.xsl` | 10 | xsltproc fails |
+| `infinite.xsl` | 10 | xsltproc fails |
+| `duplicate-template.xsl` | 5 | xsltproc fails |
+| `not-xslt.xsl` | 5 | xsltproc fails |
+| `unknown-instruction.xsl` | 0 | xsltproc accepts (goxsltgo is stricter) |

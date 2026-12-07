@@ -1,0 +1,18 @@
+# Changelog
+
+All notable changes to goxsltgo. Versions follow semantic versioning; before 1.0.0 a minor version may change
+the API (with an ADR).
+
+## Unreleased (v0.1, stage A)
+
+- Package `github.com/polestorm/goxsltgo/xslt` (library code in a subpackage, like the other go*go modules).
+- XPath 1.0: full grammar, all 27 core functions, all 13 axes, XSLT patterns with default priorities.
+- XSLT 1.0 subset for the stylesheets of the Polish Central Repository of Templates (CRD): import precedence,
+  includes, modes, named templates, variables and parameters with result tree fragments, `document()` through a
+  caller-supplied `Resolver`, literal result elements, `xsl:element`, `xsl:attribute`, `xsl:copy`,
+  `xsl:copy-of`, `xsl:number value=`, `xsl:message`, built-in rules. Features outside v0.1 are refused at
+  compile time with the code `xslt-unsupported`.
+- Output methods `xml`, `html` and `text`; `xsl:output` merged by import precedence.
+- The official KSeF invoice stylesheets FA(3) and FA(2) and the VAT-UE(5) stylesheet give the same output as
+  xsltproc (docs/adr/0002-oracle-comparison-layers.md).
+- Limits: template nesting depth, result size, context cancellation. Stable error codes: docs/errors.md.

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Wspólne wejście przypadków syntetycznych goxsltgo (testdata/cases). -->
+<root xmlns:p="urn:p" id="r1">
+  <item n="3" kind="a">Trzy &amp; &lt;trzy&gt;</item>
+  <item n="1" kind="b">Jeden</item>
+  <item n="2" kind="a"><b>Dwa</b> i pół</item>
+  <p:extra p:attr="x">zażółć gęślą jaźń</p:extra>
+  <empty/>
+  <?target instrukcja?>
+  <!-- komentarz w źródle -->
+  <code>PL</code>
+</root>

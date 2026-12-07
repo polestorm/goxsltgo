@@ -1,0 +1,15 @@
+# Przypadki syntetyczne: arkusz	wejście	porównanie (exact albo normalized)
+modes.xsl	input.xml	exact
+priority.xsl	input.xml	exact
+imp-main.xsl	input.xml	exact
+variables.xsl	input.xml	exact
+elements.xsl	input.xml	exact
+number.xsl	input.xml	exact
+xpath.xsl	input.xml	exact
+document.xsl	input.xml	exact
+html.xsl	input.xml	exact
+xmlns.xsl	input.xml	exact
+defaultmethod.xsl	input.xml	normalized
+text.xsl	input.xml	exact
+builtin.xsl	input.xml	exact
+html-attrs.xsl	input.xml	exact

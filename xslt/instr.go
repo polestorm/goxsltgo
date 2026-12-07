@@ -1,0 +1,554 @@
+package xslt
+
+import (
+	"strings"
+
+	"github.com/polestorm/goxsltgo/internal/tree"
+	"github.com/polestorm/goxsltgo/internal/xpath"
+)
+
+// instr to instrukcja treści szablonu (sequence constructor).
+type instr interface {
+	exec(f *frame, out *builder) error
+}
+
+// static zwraca kontekst kompilacji wyrażeń elementu arkusza: przestrzenie nazw w jego zasięgu i funkcje XSLT
+// z adresem bazowym modułu (document()).
+func (c *compiler) static(el *tree.Node, uri string) *xpath.Static {
+	return &xpath.Static{
+		Namespace: func(prefix string) (string, bool) { return el.LookupNamespace(prefix) },
+		Funcs:     xsltFuncs(uri),
+	}
+}
+
+// unsupportedFuncs to funkcje XSLT 1.0, których ta wersja jeszcze nie ma: arkusz z nimi jest odrzucany przy
+// kompilacji (CodeUnsupported), a nie w połowie przekształcenia.
+var unsupportedFuncs = map[string]bool{
+	"key": true, "format-number": true, "generate-id": true, "unparsed-entity-uri": true,
+	"element-available": true, "function-available": true,
+}
+
+func (c *compiler) xpathErr(err error, uri string, el *tree.Node) error {
+	e := &Error{URI: uri, Message: "invalid expression", Err: err}
+	if el != nil {
+		e.Line, e.Column = el.Line, el.Column
+	}
+	if xe, ok := err.(*xpath.Error); ok {
+		e.Code = xe.Code
+		if xe.Code == xpath.CodeUnknownFunction {
+			for name := range unsupportedFuncs {
+				if strings.Contains(xe.Message, " "+name+"()") {
+					e.Code = CodeUnsupported
+					e.Message = name + "() is not supported yet"
+				}
+			}
+		}
+	} else {
+		e.Code = CodeStylesheet
+	}
+	return e
+}
+
+func (c *compiler) expr(src string, el *tree.Node, uri string) (*xpath.Expr, error) {
+	e, err := xpath.Compile(src, c.static(el, uri))
+	if err != nil {
+		return nil, c.xpathErr(err, uri, el)
+	}
+	return e, nil
+}
+
+func (c *compiler) requiredExpr(el *tree.Node, uri, attr string) (*xpath.Expr, error) {
+	src, ok := el.Attr("", attr)
+	if !ok {
+		return nil, c.errAt(CodeStylesheet, uri, el, "xsl:"+el.Local+" has no "+attr+" attribute")
+	}
+	return c.expr(src, el, uri)
+}
+
+// avt to szablon wartości atrybutu (XSLT 7.6.2): napisy na przemian z wyrażeniami.
+type avt []avtPart
+
+type avtPart struct {
+	lit  string
+	expr *xpath.Expr
+}
+
+func (c *compiler) avt(src string, el *tree.Node, uri string) (avt, error) {
+	var out avt
+	var lit strings.Builder
+	for i := 0; i < len(src); i++ {
+		ch := src[i]
+		switch {
+		case ch == '{' && i+1 < len(src) && src[i+1] == '{':
+			lit.WriteByte('{')
+			i++
+		case ch == '}' && i+1 < len(src) && src[i+1] == '}':
+			lit.WriteByte('}')
+			i++
+		case ch == '}':
+			return nil, c.errAt(CodeStylesheet, uri, el, "unmatched } in attribute value template "+src)
+		case ch == '{':
+			j := i + 1
+			for j < len(src) && src[j] != '}' {
+				if q := src[j]; q == '"' || q == '\'' {
+					k := strings.IndexByte(src[j+1:], q)
+					if k < 0 {
+						j = len(src)
+						break
+					}
+					j += k + 1
+				}
+				j++
+			}
+			if j >= len(src) {
+				return nil, c.errAt(CodeStylesheet, uri, el, "unterminated { in attribute value template "+src)
+			}
+			e, err := c.expr(src[i+1:j], el, uri)
+			if err != nil {
+				return nil, err
+			}
+			if lit.Len() > 0 {
+				out = append(out, avtPart{lit: lit.String()})
+				lit.Reset()
+			}
+			out = append(out, avtPart{expr: e})
+			i = j
+		default:
+			lit.WriteByte(ch)
+		}
+	}
+	if lit.Len() > 0 || len(out) == 0 {
+		out = append(out, avtPart{lit: lit.String()})
+	}
+	return out, nil
+}
+
+func (a avt) eval(f *frame) (string, error) {
+	if len(a) == 1 && a[0].expr == nil {
+		return a[0].lit, nil
+	}
+	var b strings.Builder
+	for _, p := range a {
+		if p.expr == nil {
+			b.WriteString(p.lit)
+			continue
+		}
+		v, err := f.eval(p.expr)
+		if err != nil {
+			return "", err
+		}
+		b.WriteString(xpath.ToString(v))
+	}
+	return b.String(), nil
+}
+
+// sequence kompiluje listę węzłów arkusza (treść szablonu, xsl:if, elementu wynikowego…).
+func (c *compiler) sequence(nodes []*tree.Node, uri string) ([]instr, error) {
+	var out []instr
+	mark := len(c.locals)
+	defer func() { c.locals = c.locals[:mark] }()
+	for _, n := range nodes {
+		if n.Kind == tree.Text {
+			out = append(out, &textInstr{s: n.Value})
+			continue
+		}
+		in, err := c.instruction(n, uri)
+		if err != nil {
+			return nil, err
+		}
+		switch in.(type) {
+		case nil:
+		case *varInstr:
+			out = append(out, in)
+		default:
+			out = append(out, &placed{in: in, uri: uri, el: n})
+		}
+	}
+	return out, nil
+}
+
+// placed dopisuje do błędu XPath z wykonania instrukcji jej miejsce w arkuszu (najgłębsze miejsce wygrywa,
+// bo placeErr nie zmienia *Error).
+type placed struct {
+	in  instr
+	uri string
+	el  *tree.Node
+}
+
+func (p *placed) exec(f *frame, out *builder) error {
+	if err := p.in.exec(f, out); err != nil {
+		return placeErr(err, p.uri, p.el)
+	}
+	return nil
+}
+
+func (c *compiler) children(el *tree.Node, uri string) ([]instr, error) {
+	return c.sequence(c.significantChildren(el), uri)
+}
+
+func (c *compiler) instruction(el *tree.Node, uri string) (instr, error) {
+	if el.Space != xslNS {
+		return c.literalElement(el, uri)
+	}
+	switch el.Local {
+	case "apply-templates":
+		return c.applyTemplates(el, uri)
+	case "call-template":
+		n, ok := el.Attr("", "name")
+		if !ok {
+			return nil, c.errAt(CodeStylesheet, uri, el, "xsl:call-template has no name attribute")
+		}
+		q, err := c.expandQName(el, uri, n)
+		if err != nil {
+			return nil, err
+		}
+		params, err := c.withParams(el, uri)
+		if err != nil {
+			return nil, err
+		}
+		in := &callInstr{name: q, params: params, el: el, uri: uri}
+		c.calls = append(c.calls, in)
+		return in, nil
+	case "for-each":
+		sel, err := c.requiredExpr(el, uri, "select")
+		if err != nil {
+			return nil, err
+		}
+		kids := c.significantChildren(el)
+		for _, k := range kids {
+			if k.Kind == tree.Element && k.Space == xslNS && k.Local == "sort" {
+				return nil, c.errAt(CodeUnsupported, uri, k, "xsl:sort is not supported yet")
+			}
+		}
+		body, err := c.sequence(kids, uri)
+		if err != nil {
+			return nil, err
+		}
+		return &forEachInstr{sel: sel, body: body}, nil
+	case "if":
+		test, err := c.requiredExpr(el, uri, "test")
+		if err != nil {
+			return nil, err
+		}
+		body, err := c.children(el, uri)
+		if err != nil {
+			return nil, err
+		}
+		return &ifInstr{test: test, body: body}, nil
+	case "choose":
+		return c.choose(el, uri)
+	case "value-of":
+		sel, err := c.requiredExpr(el, uri, "select")
+		if err != nil {
+			return nil, err
+		}
+		if err := c.noDOE(el, uri); err != nil {
+			return nil, err
+		}
+		return &valueOfInstr{sel: sel}, nil
+	case "text":
+		if err := c.noDOE(el, uri); err != nil {
+			return nil, err
+		}
+		var b strings.Builder
+		for _, ch := range el.Children {
+			switch ch.Kind {
+			case tree.Text:
+				b.WriteString(ch.Value)
+			case tree.Element:
+				return nil, c.errAt(CodeStylesheet, uri, ch, "xsl:text may contain only text")
+			}
+		}
+		return &textInstr{s: b.String()}, nil
+	case "copy-of":
+		sel, err := c.requiredExpr(el, uri, "select")
+		if err != nil {
+			return nil, err
+		}
+		return &copyOfInstr{sel: sel}, nil
+	case "variable":
+		d, err := c.varDecl(el, uri)
+		if err != nil {
+			return nil, err
+		}
+		if err := c.bindLocal(d); err != nil {
+			return nil, err
+		}
+		return &varInstr{d: d}, nil
+	case "param":
+		return nil, c.errAt(CodeStylesheet, uri, el, "xsl:param is allowed only at the top level and at the start of xsl:template")
+	case "attribute":
+		return c.attribute(el, uri)
+	case "element":
+		if _, ok := el.Attr("", "use-attribute-sets"); ok {
+			return nil, c.errAt(CodeUnsupported, uri, el, "use-attribute-sets is not supported yet")
+		}
+		name, err := c.requiredAVT(el, uri, "name")
+		if err != nil {
+			return nil, err
+		}
+		ns, err := c.optionalAVT(el, uri, "namespace")
+		if err != nil {
+			return nil, err
+		}
+		body, err := c.children(el, uri)
+		if err != nil {
+			return nil, err
+		}
+		return &elementInstr{name: name, ns: ns, body: body, el: el}, nil
+	case "copy":
+		if _, ok := el.Attr("", "use-attribute-sets"); ok {
+			return nil, c.errAt(CodeUnsupported, uri, el, "use-attribute-sets is not supported yet")
+		}
+		body, err := c.children(el, uri)
+		if err != nil {
+			return nil, err
+		}
+		return &copyInstr{body: body}, nil
+	case "comment":
+		body, err := c.children(el, uri)
+		if err != nil {
+			return nil, err
+		}
+		return &commentInstr{body: body}, nil
+	case "processing-instruction":
+		name, err := c.requiredAVT(el, uri, "name")
+		if err != nil {
+			return nil, err
+		}
+		body, err := c.children(el, uri)
+		if err != nil {
+			return nil, err
+		}
+		return &piInstr{name: name, body: body}, nil
+	case "number":
+		return c.number(el, uri)
+	case "message":
+		body, err := c.children(el, uri)
+		if err != nil {
+			return nil, err
+		}
+		term, _ := el.Attr("", "terminate")
+		return &messageInstr{body: body, terminate: term == "yes", el: el, uri: uri}, nil
+	case "fallback":
+		return nil, nil // xsl:fallback w instrukcji, którą znamy, nic nie robi (15)
+	case "sort":
+		return nil, c.errAt(CodeUnsupported, uri, el, "xsl:sort is not supported yet")
+	case "apply-imports":
+		return nil, c.errAt(CodeUnsupported, uri, el, "xsl:apply-imports is not supported yet")
+	}
+	return nil, c.errAt(CodeStylesheet, uri, el, "unknown XSLT instruction xsl:"+el.Local)
+}
+
+// bindLocal dodaje zmienną lokalną do zasięgu; przesłonięcie innej zmiennej lokalnej albo parametru tego
+// samego szablonu jest błędem (11.5), przesłonięcie globalnej wolno.
+func (c *compiler) bindLocal(d *varDecl) error {
+	for _, q := range c.locals {
+		if q == d.name {
+			return c.errAt(CodeStylesheet, d.uri, d.el, "variable $"+d.name.local+" shadows another local variable or parameter")
+		}
+	}
+	c.locals = append(c.locals, d.name)
+	return nil
+}
+
+func (c *compiler) noDOE(el *tree.Node, uri string) error {
+	if v, _ := el.Attr("", "disable-output-escaping"); v == "yes" {
+		return c.errAt(CodeUnsupported, uri, el, "disable-output-escaping is not supported yet")
+	}
+	return nil
+}
+
+func (c *compiler) requiredAVT(el *tree.Node, uri, attr string) (avt, error) {
+	src, ok := el.Attr("", attr)
+	if !ok {
+		return nil, c.errAt(CodeStylesheet, uri, el, "xsl:"+el.Local+" has no "+attr+" attribute")
+	}
+	return c.avt(src, el, uri)
+}
+
+func (c *compiler) optionalAVT(el *tree.Node, uri, attr string) (avt, error) {
+	src, ok := el.Attr("", attr)
+	if !ok {
+		return nil, nil
+	}
+	return c.avt(src, el, uri)
+}
+
+func (c *compiler) withParams(el *tree.Node, uri string) ([]*varDecl, error) {
+	var out []*varDecl
+	for _, k := range c.significantChildren(el) {
+		if k.Kind == tree.Element && k.Space == xslNS && k.Local == "with-param" {
+			d, err := c.varDecl(k, uri)
+			if err != nil {
+				return nil, err
+			}
+			out = append(out, d)
+			continue
+		}
+		if k.Kind == tree.Element && k.Space == xslNS && k.Local == "sort" {
+			return nil, c.errAt(CodeUnsupported, uri, k, "xsl:sort is not supported yet")
+		}
+		return nil, c.errAt(CodeStylesheet, uri, el, "xsl:"+el.Local+" may contain only xsl:with-param")
+	}
+	return out, nil
+}
+
+func (c *compiler) applyTemplates(el *tree.Node, uri string) (instr, error) {
+	in := &applyInstr{}
+	if sel, ok := el.Attr("", "select"); ok {
+		e, err := c.expr(sel, el, uri)
+		if err != nil {
+			return nil, err
+		}
+		in.sel = e
+	}
+	if md, ok := el.Attr("", "mode"); ok {
+		q, err := c.expandQName(el, uri, md)
+		if err != nil {
+			return nil, err
+		}
+		in.mode = q
+	}
+	params, err := c.withParams(el, uri)
+	if err != nil {
+		return nil, err
+	}
+	in.params = params
+	return in, nil
+}
+
+func (c *compiler) choose(el *tree.Node, uri string) (instr, error) {
+	in := &chooseInstr{}
+	for _, k := range c.significantChildren(el) {
+		if k.Kind != tree.Element || k.Space != xslNS || (k.Local != "when" && k.Local != "otherwise") {
+			return nil, c.errAt(CodeStylesheet, uri, el, "xsl:choose may contain only xsl:when and xsl:otherwise")
+		}
+		body, err := c.children(k, uri)
+		if err != nil {
+			return nil, err
+		}
+		if k.Local == "otherwise" {
+			if in.otherwise != nil {
+				return nil, c.errAt(CodeStylesheet, uri, k, "xsl:choose has more than one xsl:otherwise")
+			}
+			in.otherwise = body
+			if in.otherwise == nil {
+				in.otherwise = []instr{}
+			}
+			continue
+		}
+		if in.otherwise != nil {
+			return nil, c.errAt(CodeStylesheet, uri, k, "xsl:when after xsl:otherwise")
+		}
+		test, err := c.requiredExpr(k, uri, "test")
+		if err != nil {
+			return nil, err
+		}
+		in.whens = append(in.whens, when{test, body})
+	}
+	if len(in.whens) == 0 {
+		return nil, c.errAt(CodeStylesheet, uri, el, "xsl:choose has no xsl:when")
+	}
+	return in, nil
+}
+
+func (c *compiler) attribute(el *tree.Node, uri string) (instr, error) {
+	name, err := c.requiredAVT(el, uri, "name")
+	if err != nil {
+		return nil, err
+	}
+	ns, err := c.optionalAVT(el, uri, "namespace")
+	if err != nil {
+		return nil, err
+	}
+	body, err := c.children(el, uri)
+	if err != nil {
+		return nil, err
+	}
+	return &attributeInstr{name: name, ns: ns, body: body, el: el}, nil
+}
+
+func (c *compiler) number(el *tree.Node, uri string) (instr, error) {
+	val, ok := el.Attr("", "value")
+	if !ok {
+		return nil, c.errAt(CodeUnsupported, uri, el, "xsl:number without a value attribute is not supported yet")
+	}
+	for _, a := range []string{"level", "count", "from", "lang", "letter-value", "grouping-separator", "grouping-size"} {
+		if _, ok := el.Attr("", a); ok {
+			return nil, c.errAt(CodeUnsupported, uri, el, "xsl:number with "+a+" is not supported yet")
+		}
+	}
+	e, err := c.expr(val, el, uri)
+	if err != nil {
+		return nil, err
+	}
+	format := avt{{lit: "1"}}
+	if f, ok := el.Attr("", "format"); ok {
+		format, err = c.avt(f, el, uri)
+		if err != nil {
+			return nil, err
+		}
+	}
+	return &numberInstr{value: e, format: format}, nil
+}
+
+// literalElement kompiluje element wynikowy (XSLT 7.1.1): atrybuty jako szablony wartości, węzły przestrzeni
+// nazw z arkusza bez przestrzeni XSLT i bez przestrzeni wyłączonych.
+func (c *compiler) literalElement(el *tree.Node, uri string) (instr, error) {
+	if _, ok := el.Attr(xslNS, "use-attribute-sets"); ok {
+		return nil, c.errAt(CodeUnsupported, uri, el, "xsl:use-attribute-sets is not supported yet")
+	}
+	excluded := excludedNamespaces(el)
+	in := &literalInstr{space: el.Space, local: el.Local, prefix: el.Prefix}
+	for _, b := range el.InScope() {
+		if b.Prefix == "xml" || excluded[b.URI] {
+			continue
+		}
+		in.decls = append(in.decls, b)
+	}
+	for _, a := range el.Attrs {
+		if a.Space == xslNS {
+			continue
+		}
+		v, err := c.avt(a.Value, el, uri)
+		if err != nil {
+			return nil, err
+		}
+		in.attrs = append(in.attrs, literalAttr{space: a.Space, local: a.Local, prefix: a.Prefix, value: v})
+	}
+	body, err := c.children(el, uri)
+	if err != nil {
+		return nil, err
+	}
+	in.body = body
+	return in, nil
+}
+
+// excludedNamespaces zbiera przestrzenie wyłączone z wyniku dla elementu wynikowego: XSLT,
+// exclude-result-prefixes i extension-element-prefixes na xsl:stylesheet oraz xsl:exclude-result-prefixes
+// na elementach wynikowych przodkach (7.1.1).
+func excludedNamespaces(el *tree.Node) map[string]bool {
+	out := map[string]bool{xslNS: true}
+	for e := el; e != nil && e.Kind == tree.Element; e = e.Parent {
+		space := ""
+		if e.Space != xslNS {
+			space = xslNS
+		}
+		for _, attr := range []string{"exclude-result-prefixes", "extension-element-prefixes"} {
+			v, ok := e.Attr(space, attr)
+			if !ok {
+				continue
+			}
+			for _, p := range strings.Fields(v) {
+				if p == "#default" {
+					p = ""
+				}
+				if u, ok := e.LookupNamespace(p); ok {
+					out[u] = true
+				}
+			}
+		}
+	}
+	return out
+}
