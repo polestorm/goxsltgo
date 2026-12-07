@@ -317,3 +317,53 @@ func writeResults(path string, e env, rs []result) error {
 	}
 	return os.WriteFile(path, []byte(w.String()), 0o644)
 }
+
+// difference to udokumentowana różnica goxsltgo wobec xsltproc (testdata/samples/differences.tsv, ADR 0003):
+// goxsltgo dopisuje insert dokładnie count razy, poza tym wynik jest równy wyroczni.
+type difference struct {
+	insert string
+	count  int
+}
+
+func loadDifferences(repo string) (map[string]difference, error) {
+	b, err := os.ReadFile(filepath.Join(repo, "testdata", "samples", "differences.tsv"))
+	if err != nil {
+		return nil, err
+	}
+	out := map[string]difference{}
+	for _, line := range strings.Split(string(b), "\n") {
+		if line == "" || strings.HasPrefix(line, "#") {
+			continue
+		}
+		f := strings.Split(line, "\t")
+		var n int
+		if len(f) != 4 {
+			return nil, fmt.Errorf("differences.tsv: bad line %q", line)
+		}
+		if _, err := fmt.Sscan(f[2], &n); err != nil || n < 1 {
+			return nil, fmt.Errorf("differences.tsv: bad count in %q", line)
+		}
+		out[f[0]] = difference{f[1], n}
+	}
+	return out, nil
+}
+
+// equalWithInserts mówi, ile razy trzeba usunąć ins z got, żeby dostać want; ok=false, gdy to nie wystarcza.
+// Wstawkę bierzemy tylko tam, gdzie want w tym miejscu jej nie ma.
+func equalWithInserts(got, want []byte, ins string) (n int, ok bool) {
+	i, j := 0, 0
+	for i < len(got) {
+		if bytes.HasPrefix(got[i:], []byte(ins)) && !bytes.HasPrefix(want[j:], []byte(ins)) {
+			i += len(ins)
+			n++
+			continue
+		}
+		if j < len(want) && got[i] == want[j] {
+			i++
+			j++
+			continue
+		}
+		return n, false
+	}
+	return n, j == len(want)
+}

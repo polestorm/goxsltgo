@@ -53,6 +53,17 @@ func TestSpecWhereXsltprocDiffers(t *testing.T) {
 	if want := `<r><item xmlns:p="urn:p"/></r>`; got != want {
 		t.Errorf("xsl:copy: got %q, want %q", got, want)
 	}
+	// XSLT 7.1.1: element wynikowy dostaje węzły przestrzeni nazw elementu z arkusza, także wewnątrz instrukcji;
+	// xsltproc zostawia je tylko elementom stojącym wprost w xsl:template (tu pomija xmlns:t na z i w)
+	got, err = run(t, `<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:t="urn:t"><xsl:output method="xml" omit-xml-declaration="yes"/>`+
+		`<xsl:template match="/"><xsl:element name="r"><xsl:if test="true()"><z/></xsl:if><xsl:for-each select="*"><w/></xsl:for-each></xsl:element></xsl:template></xsl:stylesheet>`,
+		`<a/>`, Options{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if want := `<r><z xmlns:t="urn:t"/><w xmlns:t="urn:t"/></r>`; got != want {
+		t.Errorf("literal result element: got %q, want %q", got, want)
+	}
 }
 
 // TestLimits: limity głębokości i rozmiaru wyniku, anulowanie kontekstu.

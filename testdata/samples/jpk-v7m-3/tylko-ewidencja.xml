@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Fikcyjny JPK_V7M(3) do testów goxsltgo; dane wymyślone. Sama ewidencja, bez deklaracji, bez wierszy. -->
+<JPK xmlns="http://crd.gov.pl/wzor/2025/12/19/14090/" xmlns:etd="http://crd.gov.pl/xml/schematy/dziedzinowe/mf/2022/09/13/eD/DefinicjeTypy/">
+  <Naglowek>
+    <KodFormularza kodSystemowy="JPK_V7M (3)" wersjaSchemy="1-0E">JPK_VAT</KodFormularza>
+    <WariantFormularza>3</WariantFormularza>
+    <DataWytworzeniaJPK>2026-02-25T23:59:59Z</DataWytworzeniaJPK>
+    <CelZlozenia poz="P_7">1</CelZlozenia>
+    <KodUrzedu>0202</KodUrzedu>
+    <Rok>2026</Rok>
+    <Miesiac>1</Miesiac>
+  </Naglowek>
+  <Podmiot1 rola="Podatnik">
+    <OsobaNiefizyczna>
+      <NIP>5260001246</NIP>
+      <PelnaNazwa>Przykładowa Spółka z o.o. w likwidacji</PelnaNazwa>
+      <Email>likwidator@przyklad.example</Email>
+    </OsobaNiefizyczna>
+  </Podmiot1>
+  <Ewidencja>
+    <SprzedazCtrl>
+      <LiczbaWierszySprzedazy>0</LiczbaWierszySprzedazy>
+      <PodatekNalezny>0.00</PodatekNalezny>
+    </SprzedazCtrl>
+    <ZakupCtrl>
+      <LiczbaWierszyZakupow>0</LiczbaWierszyZakupow>
+      <PodatekNaliczony>0.00</PodatekNaliczony>
+    </ZakupCtrl>
+  </Ewidencja>
+</JPK>

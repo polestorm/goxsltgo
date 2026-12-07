@@ -62,6 +62,21 @@ libexslt 820 was compiled against libxml 20913
 | `vat-ue5/fikcyjna.xml` | `.tree.xml` | 0 | 12548 | `a1202c11e6349af8` |  |
 | `vat-ue5/fikcyjna.xml` | `.noindent.html` | 0 | 12568 | `0e5127782ac1a253` |  |
 | `vat-ue5/fikcyjna.xml` | `.html` | 0 | 12714 | `6be163e22582ffa6` |  |
+| `pit-11-29/korekta-nierezydent.xml` | `.tree.xml` | 0 | 60787 | `7400b29c3cb3c1cd` |  |
+| `pit-11-29/korekta-nierezydent.xml` | `.noindent.html` | 0 | 61110 | `617f2fc7a061e2ee` |  |
+| `pit-11-29/korekta-nierezydent.xml` | `.html` | 0 | 62184 | `d4302159c84cec00` |  |
+| `pit-11-29/umowa-o-prace.xml` | `.tree.xml` | 0 | 45515 | `96f3db6de3e598e4` |  |
+| `pit-11-29/umowa-o-prace.xml` | `.noindent.html` | 0 | 45781 | `2c8d0b7723a9bc65` |  |
+| `pit-11-29/umowa-o-prace.xml` | `.html` | 0 | 46479 | `3dfabc87486b129c` |  |
+| `jpk-v7m-3/korekta-zwrot.xml` | `.tree.xml` | 0 | 50299 | `ee241ce651aaecf5` |  |
+| `jpk-v7m-3/korekta-zwrot.xml` | `.noindent.html` | 0 | 49946 | `6dc43451ea7324c8` |  |
+| `jpk-v7m-3/korekta-zwrot.xml` | `.html` | 0 | 50823 | `ac945c95aa6df0c9` |  |
+| `jpk-v7m-3/miesiac.xml` | `.tree.xml` | 0 | 59715 | `cecc13e086299335` |  |
+| `jpk-v7m-3/miesiac.xml` | `.noindent.html` | 0 | 59662 | `5fadd2d2e0e8d44e` |  |
+| `jpk-v7m-3/miesiac.xml` | `.html` | 0 | 60771 | `f2d34f751db18b9e` |  |
+| `jpk-v7m-3/tylko-ewidencja.xml` | `.tree.xml` | 0 | 14876 | `5015cc20c1b6c450` |  |
+| `jpk-v7m-3/tylko-ewidencja.xml` | `.noindent.html` | 0 | 14881 | `b4cbdc2c5e526591` |  |
+| `jpk-v7m-3/tylko-ewidencja.xml` | `.html` | 0 | 15001 | `53b1d01a8d9ce51a` |  |
 
 For every sample, layers 2 and 3 are equal after normalization (checked by the tool).
 

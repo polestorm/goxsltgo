@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Fikcyjna korekta PIT-11(29) do testów goxsltgo; dane wymyślone. Nierezydent, płatnik to osoba fizyczna,
+     wiele wierszy części E, załączniki PIT-R i ORD-ZU. -->
+<Deklaracja xmlns="http://crd.gov.pl/wzor/2022/11/09/11890/" xmlns:etd="http://crd.gov.pl/xml/schematy/dziedzinowe/mf/2022/03/15/eD/DefinicjeTypy/" xmlns:zr="http://crd.gov.pl/xml/schematy/dziedzinowe/mf/2022/03/15/eD/PITR/" xmlns:zzu="http://crd.gov.pl/xml/schematy/dziedzinowe/mf/2022/03/15/eD/ORDZU/">
+  <Naglowek>
+    <KodFormularza kodSystemowy="PIT-11 (29)" kodPodatku="PIT" rodzajZobowiazania="Z" wersjaSchemy="1-1E">PIT-11</KodFormularza>
+    <WariantFormularza>29</WariantFormularza>
+    <CelZlozenia poz="P_7">2</CelZlozenia>
+    <Rok>2024</Rok>
+    <KodUrzedu>1228</KodUrzedu>
+  </Naglowek>
+  <Podmiot1 rola="Płatnik/Składający">
+    <OsobaFizyczna>
+      <etd:NIP>1132854461</etd:NIP>
+      <etd:ImiePierwsze>ANNA</etd:ImiePierwsze>
+      <etd:Nazwisko>WZOROWA</etd:Nazwisko>
+      <etd:DataUrodzenia>1970-06-15</etd:DataUrodzenia>
+    </OsobaFizyczna>
+  </Podmiot1>
+  <Podmiot2 rola="Podatnik">
+    <OsobaFizyczna>
+      <PESEL>92071512346</PESEL>
+      <ImiePierwsze>HANS</ImiePierwsze>
+      <Nazwisko>BEISPIEL</Nazwisko>
+      <DataUrodzenia>1992-07-15</DataUrodzenia>
+      <NrId poz="P_13">DE-T22000129</NrId>
+      <RodzajNrId poz="P_14">2</RodzajNrId>
+      <KodKrajuWydania poz="P_15A">DE</KodKrajuWydania>
+    </OsobaFizyczna>
+    <AdresZamieszkania rodzajAdresu="RAD">
+      <KodKraju poz="P_19A">DE</KodKraju>
+      <Ulica poz="P_23">Musterstraße</Ulica>
+      <NrDomu poz="P_24">7a</NrDomu>
+      <Miejscowosc poz="P_26">Berlin</Miejscowosc>
+    </AdresZamieszkania>
+  </Podmiot2>
+  <PozycjeSzczegolowe>
+    <P_5>2</P_5>
+    <P_11>2</P_11>
+    <P_28>2</P_28>
+    <P_29>54000.50</P_29>
+    <P_30>1200.00</P_30>
+    <P_31>3000.00</P_31>
+    <P_32>250.00</P_32>
+    <P_33>4321</P_33>
+    <P_34>10000.00</P_34>
+    <P_35>5000.00</P_35>
+    <P_36>8000.00</P_36>
+    <P_38>1600.00</P_38>
+    <P_40>576</P_40>
+    <P_50>3000.00</P_50>
+    <P_51>600.00</P_51>
+    <P_53>216</P_53>
+    <P_75>1500.00</P_75>
+    <P_76>0.00</P_76>
+    <P_77>300</P_77>
+    <P_90>2000.00</P_90>
+    <P_92>400.00</P_92>
+    <P_94>144</P_94>
+    <P_95>320.10</P_95>
+    <P_96>45.00</P_96>
+    <P_97>12.34</P_97>
+    <P_98>700.00</P_98>
+    <P_99>stypendium sportowe</P_99>
+    <P_100>1200.00</P_100>
+    <P_105>9800.75</P_105>
+    <P_107>150.00</P_107>
+    <P_109>2500.00</P_109>
+    <P_110>2400.00</P_110>
+    <P_114>1800.00</P_114>
+    <P_115>1700.00</P_115>
+    <P_118>1</P_118>
+    <P_120>1</P_120>
+    <P_121>2</P_121>
+    <P_122>100.00</P_122>
+    <P_123>200.00</P_123>
+  </PozycjeSzczegolowe>
+  <Pouczenie>1</Pouczenie>
+  <Zalaczniki>
+    <zr:Zalacznik_PIT-R>
+      <zr:Naglowek>
+        <zr:KodFormularza kodSystemowy="PIT-R (21)" wersjaSchemy="1-0E">PIT-R</zr:KodFormularza>
+        <zr:WariantFormularza>21</zr:WariantFormularza>
+      </zr:Naglowek>
+      <zr:PozycjeSzczegolowe>
+        <zr:P_12>4000.00</zr:P_12>
+        <zr:P_13>400.00</zr:P_13>
+        <zr:P_15>720.00</zr:P_15>
+        <zr:P_24>1500.00</zr:P_24>
+        <zr:P_27>270.00</zr:P_27>
+        <zr:P_60>990.00</zr:P_60>
+      </zr:PozycjeSzczegolowe>
+    </zr:Zalacznik_PIT-R>
+    <zzu:Zalacznik_ORD-ZU>
+      <zzu:Naglowek>
+        <zzu:KodFormularza kodSystemowy="ORD-ZU (3)" wersjaSchemy="9-0E">ORD-ZU</zzu:KodFormularza>
+        <zzu:WariantFormularza>3</zzu:WariantFormularza>
+      </zzu:Naglowek>
+      <zzu:PozycjeSzczegolowe>
+        <zzu:P_13>Korekta dotyczy przychodów z umowy zlecenia za listopad, wykazanych omyłkowo w wierszu 1. Kwoty &amp; koszty poprawiono; poprzednia informacja: „PIT-11” z 2025-01-20.</zzu:P_13>
+      </zzu:PozycjeSzczegolowe>
+    </zzu:Zalacznik_ORD-ZU>
+  </Zalaczniki>
+</Deklaracja>

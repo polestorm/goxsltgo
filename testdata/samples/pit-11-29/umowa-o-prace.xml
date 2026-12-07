@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Fikcyjna informacja PIT-11(29) do testów goxsltgo; dane wymyślone. Pracownik, rezydent, płatnik to spółka. -->
+<Deklaracja xmlns="http://crd.gov.pl/wzor/2022/11/09/11890/" xmlns:etd="http://crd.gov.pl/xml/schematy/dziedzinowe/mf/2022/03/15/eD/DefinicjeTypy/">
+  <Naglowek>
+    <KodFormularza kodSystemowy="PIT-11 (29)" kodPodatku="PIT" rodzajZobowiazania="Z" wersjaSchemy="1-1E">PIT-11</KodFormularza>
+    <WariantFormularza>29</WariantFormularza>
+    <CelZlozenia poz="P_7">1</CelZlozenia>
+    <Rok>2025</Rok>
+    <KodUrzedu>1435</KodUrzedu>
+  </Naglowek>
+  <Podmiot1 rola="Płatnik/Składający">
+    <OsobaNiefizyczna>
+      <NIP>5260001246</NIP>
+      <PelnaNazwa>Przykładowa Spółka z o.o.</PelnaNazwa>
+    </OsobaNiefizyczna>
+  </Podmiot1>
+  <Podmiot2 rola="Podatnik">
+    <OsobaFizyczna>
+      <PESEL>85010112345</PESEL>
+      <ImiePierwsze>JAN</ImiePierwsze>
+      <Nazwisko>PRZYKŁADOWY</Nazwisko>
+      <DataUrodzenia>1985-01-01</DataUrodzenia>
+    </OsobaFizyczna>
+    <AdresZamieszkania rodzajAdresu="RAD">
+      <KodKraju poz="P_19A">PL</KodKraju>
+      <Wojewodztwo>MAZOWIECKIE</Wojewodztwo>
+      <Powiat>m. st. Warszawa</Powiat>
+      <Gmina>Warszawa</Gmina>
+      <Ulica poz="P_23">Przykładowa</Ulica>
+      <NrDomu poz="P_24">12</NrDomu>
+      <NrLokalu poz="P_25">3</NrLokalu>
+      <Miejscowosc poz="P_26">Warszawa</Miejscowosc>
+      <KodPocztowy poz="P_27">00-001</KodPocztowy>
+    </AdresZamieszkania>
+  </Podmiot2>
+  <PozycjeSzczegolowe>
+    <P_11>1</P_11>
+    <P_29>96000.00</P_29>
+    <P_31>3000.00</P_31>
+    <P_33>6120</P_33>
+    <P_70>12000.00</P_70>
+    <P_71>2400.00</P_71>
+    <P_72>924</P_72>
+    <P_105>14400.00</P_105>
+    <P_121>1</P_121>
+  </PozycjeSzczegolowe>
+  <Pouczenie>1</Pouczenie>
+</Deklaracja>

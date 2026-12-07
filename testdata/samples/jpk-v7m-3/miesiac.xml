@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Fikcyjny JPK_V7M(3) do testów goxsltgo; dane wymyślone. Spółka, deklaracja i ewidencja z różnymi
+     oznaczeniami wierszy (KSeF, OFF, BFK, DI, GTU, procedury, korekty, import). -->
+<JPK xmlns="http://crd.gov.pl/wzor/2025/12/19/14090/" xmlns:etd="http://crd.gov.pl/xml/schematy/dziedzinowe/mf/2022/09/13/eD/DefinicjeTypy/">
+  <Naglowek>
+    <KodFormularza kodSystemowy="JPK_V7M (3)" wersjaSchemy="1-0E">JPK_VAT</KodFormularza>
+    <WariantFormularza>3</WariantFormularza>
+    <DataWytworzeniaJPK>2026-03-20T09:15:00Z</DataWytworzeniaJPK>
+    <NazwaSystemu>System Przykładowy 1.0</NazwaSystemu>
+    <CelZlozenia poz="P_7">1</CelZlozenia>
+    <KodUrzedu>1435</KodUrzedu>
+    <Rok>2026</Rok>
+    <Miesiac>2</Miesiac>
+  </Naglowek>
+  <Podmiot1 rola="Podatnik">
+    <OsobaNiefizyczna>
+      <NIP>5260001246</NIP>
+      <PelnaNazwa>Przykładowa Spółka z o.o.</PelnaNazwa>
+      <Email>biuro@przyklad.example</Email>
+      <Telefon>+48 22 000 00 00</Telefon>
+    </OsobaNiefizyczna>
+  </Podmiot1>
+  <Deklaracja>
+    <Naglowek>
+      <KodFormularzaDekl kodSystemowy="VAT-7 (23)" kodPodatku="VAT" rodzajZobowiazania="Z" wersjaSchemy="1-0E">VAT-7</KodFormularzaDekl>
+      <WariantFormularzaDekl>23</WariantFormularzaDekl>
+    </Naglowek>
+    <PozycjeSzczegolowe>
+      <P_10>1200</P_10>
+      <P_11>3000</P_11>
+      <P_12>0</P_12>
+      <P_15>2000</P_15>
+      <P_16>100</P_16>
+      <P_17>5000</P_17>
+      <P_18>400</P_18>
+      <P_19>40000</P_19>
+      <P_20>9200</P_20>
+      <P_21>4500</P_21>
+      <P_22>800</P_22>
+      <P_23>6000</P_23>
+      <P_24>1380</P_24>
+      <P_27>1000</P_27>
+      <P_28>230</P_28>
+      <P_31>2500</P_31>
+      <P_32>575</P_32>
+      <P_33>12</P_33>
+      <P_37>62200</P_37>
+      <P_38>11897</P_38>
+      <P_40>10000</P_40>
+      <P_41>2300</P_41>
+      <P_42>15000</P_42>
+      <P_43>3450</P_43>
+      <P_44>-100</P_44>
+      <P_48>5650</P_48>
+      <P_51>6247</P_51>
+      <P_63>1</P_63>
+      <P_65>1</P_65>
+    </PozycjeSzczegolowe>
+    <Pouczenia>1</Pouczenia>
+  </Deklaracja>
+  <Ewidencja>
+    <SprzedazWiersz>
+      <LpSprzedazy>1</LpSprzedazy>
+      <NrKontrahenta>1132854461</NrKontrahenta>
+      <NazwaKontrahenta>Odbiorca Krajowy S.A.</NazwaKontrahenta>
+      <DowodSprzedazy>FV/2026/02/001</DowodSprzedazy>
+      <DataWystawienia>2026-02-03</DataWystawienia>
+      <DataSprzedazy>2026-02-02</DataSprzedazy>
+      <NrKSeF>5260001246-20260203-0A1B2C-3D4E5F-AB</NrKSeF>
+      <GTU_06>1</GTU_06>
+      <GTU_12>1</GTU_12>
+      <TP>1</TP>
+      <K_19>40000.00</K_19>
+      <K_20>9200.00</K_20>
+    </SprzedazWiersz>
+    <SprzedazWiersz>
+      <LpSprzedazy>2</LpSprzedazy>
+      <NrKontrahenta>brak</NrKontrahenta>
+      <NazwaKontrahenta>Sprzedaż detaliczna</NazwaKontrahenta>
+      <DowodSprzedazy>RK 02/2026</DowodSprzedazy>
+      <DataWystawienia>2026-02-28</DataWystawienia>
+      <BFK>1</BFK>
+      <TypDokumentu>RO</TypDokumentu>
+      <K_15>2000.00</K_15>
+      <K_16>100.00</K_16>
+      <K_17>5000.00</K_17>
+      <K_18>400.00</K_18>
+    </SprzedazWiersz>
+    <SprzedazWiersz>
+      <LpSprzedazy>3</LpSprzedazy>
+      <KodKrajuNadaniaTIN>DE</KodKrajuNadaniaTIN>
+      <NrKontrahenta>DE123456789</NrKontrahenta>
+      <NazwaKontrahenta>Beispiel GmbH &amp; Co. KG</NazwaKontrahenta>
+      <DowodSprzedazy>FV/2026/02/002</DowodSprzedazy>
+      <DataWystawienia>2026-02-10</DataWystawienia>
+      <OFF>1</OFF>
+      <K_21>4500.00</K_21>
+      <K_22>800.00</K_22>
+    </SprzedazWiersz>
+    <SprzedazWiersz>
+      <LpSprzedazy>4</LpSprzedazy>
+      <NrKontrahenta>1132854461</NrKontrahenta>
+      <NazwaKontrahenta>Odbiorca Krajowy S.A.</NazwaKontrahenta>
+      <DowodSprzedazy>FK/2026/02/001</DowodSprzedazy>
+      <DataWystawienia>2026-02-20</DataWystawienia>
+      <DI>1</DI>
+      <TypDokumentu>FP</TypDokumentu>
+      <KorektaPodstawyOpodt>1</KorektaPodstawyOpodt>
+      <TerminPlatnosci>2025-10-15</TerminPlatnosci>
+      <K_10>1200.00</K_10>
+      <K_11>3000.00</K_11>
+      <K_12>0.00</K_12>
+      <K_23>6000.00</K_23>
+      <K_24>1380.00</K_24>
+      <K_27>1000.00</K_27>
+      <K_28>230.00</K_28>
+      <K_31>2500.00</K_31>
+      <K_32>575.00</K_32>
+      <K_33>12.00</K_33>
+      <K_35>0.00</K_35>
+      <SprzedazVAT_Marza>350.00</SprzedazVAT_Marza>
+    </SprzedazWiersz>
+    <SprzedazCtrl>
+      <LiczbaWierszySprzedazy>4</LiczbaWierszySprzedazy>
+      <PodatekNalezny>11897.00</PodatekNalezny>
+    </SprzedazCtrl>
+    <ZakupWiersz>
+      <LpZakupu>1</LpZakupu>
+      <NrDostawcy>1132854461</NrDostawcy>
+      <NazwaDostawcy>Dostawca Środków Trwałych sp. j.</NazwaDostawcy>
+      <DowodZakupu>12/02/2026</DowodZakupu>
+      <DataZakupu>2026-02-05</DataZakupu>
+      <DataWplywu>2026-02-06</DataWplywu>
+      <NrKSeF>1132854461-20260205-ABCDEF-012345-9F</NrKSeF>
+      <K_40>10000.00</K_40>
+      <K_41>2300.00</K_41>
+    </ZakupWiersz>
+    <ZakupWiersz>
+      <LpZakupu>2</LpZakupu>
+      <KodKrajuNadaniaTIN>CN</KodKrajuNadaniaTIN>
+      <NrDostawcy>91310000MA1FL0000X</NrDostawcy>
+      <NazwaDostawcy>Example Trading Co., Ltd.</NazwaDostawcy>
+      <DowodZakupu>SAD 26PL000000000001</DowodZakupu>
+      <DataZakupu>2026-02-12</DataZakupu>
+      <OFF>1</OFF>
+      <IMP>1</IMP>
+      <K_42>15000.00</K_42>
+      <K_43>3450.00</K_43>
+    </ZakupWiersz>
+    <ZakupWiersz>
+      <LpZakupu>3</LpZakupu>
+      <NrDostawcy>brak</NrDostawcy>
+      <NazwaDostawcy>Paragony paliwowe</NazwaDostawcy>
+      <DowodZakupu>MK/02/2026</DowodZakupu>
+      <DataZakupu>2026-02-27</DataZakupu>
+      <DI>1</DI>
+      <DokumentZakupu>MK</DokumentZakupu>
+      <K_44>-100.00</K_44>
+      <ZakupVAT_Marza>120.00</ZakupVAT_Marza>
+    </ZakupWiersz>
+    <ZakupCtrl>
+      <LiczbaWierszyZakupow>3</LiczbaWierszyZakupow>
+      <PodatekNaliczony>5650.00</PodatekNaliczony>
+    </ZakupCtrl>
+  </Ewidencja>
+</JPK>

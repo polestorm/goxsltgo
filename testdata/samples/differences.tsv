@@ -1,0 +1,5 @@
+# Próbki, na których goxsltgo celowo różni się od xsltproc, bo trzyma się rekomendacji W3C (ADR 0003).
+# Każdy wiersz: próbka (katalog/nazwa), tekst, który goxsltgo dopisuje, a xsltproc pomija, liczba wstawek
+# w każdej warstwie, punkt ADR. Testy (xslt TestCorpusOracle, tools/compare TestOursAgrees) przyjmują wynik
+# równy wyroczni po usunięciu dokładnie tylu wstawek; każda inna różnica jest błędem.
+pit-11-29/korekta-nierezydent	 xmlns:tns="http://crd.gov.pl/wzor/2022/11/09/11890/"	1	ADR 0003, XSLT 1.0 §7.1.1

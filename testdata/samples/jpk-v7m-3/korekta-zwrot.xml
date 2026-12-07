@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Fikcyjna korekta JPK_V7M(3) do testów goxsltgo; dane wymyślone. Osoba fizyczna, nadwyżka podatku naliczonego
+     ze zwrotem, uzasadnienie korekty (P_ORDZU), wiersze z procedurami i marżą. -->
+<JPK xmlns="http://crd.gov.pl/wzor/2025/12/19/14090/" xmlns:etd="http://crd.gov.pl/xml/schematy/dziedzinowe/mf/2022/09/13/eD/DefinicjeTypy/">
+  <Naglowek>
+    <KodFormularza kodSystemowy="JPK_V7M (3)" wersjaSchemy="1-0E">JPK_VAT</KodFormularza>
+    <WariantFormularza>3</WariantFormularza>
+    <DataWytworzeniaJPK>2026-05-04T14:02:31Z</DataWytworzeniaJPK>
+    <CelZlozenia poz="P_7">2</CelZlozenia>
+    <KodUrzedu>1228</KodUrzedu>
+    <Rok>2026</Rok>
+    <Miesiac>3</Miesiac>
+  </Naglowek>
+  <Podmiot1 rola="Podatnik">
+    <OsobaFizyczna>
+      <etd:NIP>1132854461</etd:NIP>
+      <etd:ImiePierwsze>ANNA</etd:ImiePierwsze>
+      <etd:Nazwisko>WZOROWA</etd:Nazwisko>
+      <etd:DataUrodzenia>1970-06-15</etd:DataUrodzenia>
+      <Email>anna.wzorowa@przyklad.example</Email>
+    </OsobaFizyczna>
+  </Podmiot1>
+  <Deklaracja>
+    <Naglowek>
+      <KodFormularzaDekl kodSystemowy="VAT-7 (23)" kodPodatku="VAT" rodzajZobowiazania="Z" wersjaSchemy="1-0E">VAT-7</KodFormularzaDekl>
+      <WariantFormularzaDekl>23</WariantFormularzaDekl>
+    </Naglowek>
+    <PozycjeSzczegolowe>
+      <P_13>800</P_13>
+      <P_14>200</P_14>
+      <P_19>3000</P_19>
+      <P_20>690</P_20>
+      <P_25>1000</P_25>
+      <P_26>230</P_26>
+      <P_29>400</P_29>
+      <P_30>92</P_30>
+      <P_34>15</P_34>
+      <P_35>20</P_35>
+      <P_36>5</P_36>
+      <P_360>3</P_360>
+      <P_37>5200</P_37>
+      <P_38>1055</P_38>
+      <P_39>250</P_39>
+      <P_40>20000</P_40>
+      <P_41>4600</P_41>
+      <P_45>-30</P_45>
+      <P_46>-20</P_46>
+      <P_47>40</P_47>
+      <P_48>4840</P_48>
+      <P_49>10</P_49>
+      <P_50>5</P_50>
+      <P_51>0</P_51>
+      <P_52>0</P_52>
+      <P_53>3785</P_53>
+      <P_54>3000</P_54>
+      <P_560>1</P_560>
+      <P_59>1</P_59>
+      <P_60>2000</P_60>
+      <P_61>zobowiązanie z tytułu podatku akcyzowego</P_61>
+      <P_62>785</P_62>
+      <P_64>1</P_64>
+      <P_66>1</P_66>
+      <P_660>1</P_660>
+      <P_67>1</P_67>
+      <P_68>-150</P_68>
+      <P_69>-35</P_69>
+      <P_ORDZU>Korekta wynika z otrzymania 2026-04-28 faktury korygującej od dostawcy; zmieniono wiersze zakupu 1 i 2 oraz kwoty w poz. 40, 41 i 48. Zwrot na rachunek z poz. 54 w terminie 25 dni.</P_ORDZU>
+    </PozycjeSzczegolowe>
+    <Pouczenia>1</Pouczenia>
+  </Deklaracja>
+  <Ewidencja>
+    <SprzedazWiersz>
+      <LpSprzedazy>1</LpSprzedazy>
+      <KodKrajuNadaniaTIN>FR</KodKrajuNadaniaTIN>
+      <NrKontrahenta>FR12345678901</NrKontrahenta>
+      <NazwaKontrahenta>Exemple SARL</NazwaKontrahenta>
+      <DowodSprzedazy>1/03/2026</DowodSprzedazy>
+      <DataWystawienia>2026-03-31</DataWystawienia>
+      <DataSprzedazy>2026-03-15</DataSprzedazy>
+      <NrKSeF>1132854461-20260331-FFFFFF-000000-01</NrKSeF>
+      <GTU_01>1</GTU_01>
+      <GTU_13>1</GTU_13>
+      <WSTO_EE>1</WSTO_EE>
+      <IED>1</IED>
+      <TT_WNT>1</TT_WNT>
+      <MR_T>1</MR_T>
+      <MR_UZ>1</MR_UZ>
+      <I_42>1</I_42>
+      <B_SPV>1</B_SPV>
+      <K_13>800.00</K_13>
+      <K_14>200.00</K_14>
+      <K_19>3000.00</K_19>
+      <K_20>690.00</K_20>
+      <K_25>1000.00</K_25>
+      <K_26>230.00</K_26>
+      <K_29>400.00</K_29>
+      <K_30>92.00</K_30>
+      <K_34>15.00</K_34>
+      <K_36>5.00</K_36>
+      <K_360>3.00</K_360>
+    </SprzedazWiersz>
+    <SprzedazWiersz>
+      <LpSprzedazy>2</LpSprzedazy>
+      <NrKontrahenta>5260001246</NrKontrahenta>
+      <NazwaKontrahenta>Przykładowa Spółka z o.o.</NazwaKontrahenta>
+      <DowodSprzedazy>WEW/03/2026</DowodSprzedazy>
+      <DataWystawienia>2026-03-31</DataWystawienia>
+      <DI>1</DI>
+      <TypDokumentu>WEW</TypDokumentu>
+      <I_63>1</I_63>
+      <B_SPV_DOSTAWA>1</B_SPV_DOSTAWA>
+      <B_MPV_PROWIZJA>1</B_MPV_PROWIZJA>
+      <KorektaPodstawyOpodt>1</KorektaPodstawyOpodt>
+      <DataZaplaty>2026-03-30</DataZaplaty>
+      <K_35>20.00</K_35>
+    </SprzedazWiersz>
+    <SprzedazCtrl>
+      <LiczbaWierszySprzedazy>2</LiczbaWierszySprzedazy>
+      <PodatekNalezny>1055.00</PodatekNalezny>
+    </SprzedazCtrl>
+    <ZakupWiersz>
+      <LpZakupu>1</LpZakupu>
+      <NrDostawcy>5260001246</NrDostawcy>
+      <NazwaDostawcy>Przykładowa Spółka z o.o.</NazwaDostawcy>
+      <DowodZakupu>FV/2026/03/017</DowodZakupu>
+      <DataZakupu>2026-03-09</DataZakupu>
+      <DataWplywu>2026-03-10</DataWplywu>
+      <NrKSeF>5260001246-20260309-123ABC-456DEF-7E</NrKSeF>
+      <K_40>20000.00</K_40>
+      <K_41>4600.00</K_41>
+      <K_45>-30.00</K_45>
+      <K_46>-20.00</K_46>
+      <K_47>40.00</K_47>
+    </ZakupWiersz>
+    <ZakupWiersz>
+      <LpZakupu>2</LpZakupu>
+      <NrDostawcy>brak</NrDostawcy>
+      <NazwaDostawcy>Rolnik ryczałtowy</NazwaDostawcy>
+      <DowodZakupu>VAT RR 3/2026</DowodZakupu>
+      <DataZakupu>2026-03-20</DataZakupu>
+      <OFF>1</OFF>
+      <DokumentZakupu>VAT_RR</DokumentZakupu>
+      <ZakupVAT_Marza>210.00</ZakupVAT_Marza>
+    </ZakupWiersz>
+    <ZakupCtrl>
+      <LiczbaWierszyZakupow>2</LiczbaWierszyZakupow>
+      <PodatekNaliczony>4590.00</PodatekNaliczony>
+    </ZakupCtrl>
+  </Ewidencja>
+</JPK>

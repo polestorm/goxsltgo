@@ -57,6 +57,56 @@ func firstDiff(got, want []byte) string {
 
 type corpusSample struct{ dir, style, sample string }
 
+// knownDifference to udokumentowana różnica wobec xsltproc (testdata/samples/differences.tsv, ADR 0003):
+// goxsltgo dopisuje insert dokładnie count razy w każdej warstwie, poza tym wynik jest równy wyroczni.
+type knownDifference struct {
+	insert string
+	count  int
+}
+
+func knownDifferences(t *testing.T) map[string]knownDifference {
+	b, err := os.ReadFile(filepath.Join("..", "testdata", "samples", "differences.tsv"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	out := map[string]knownDifference{}
+	for _, line := range strings.Split(string(b), "\n") {
+		if line == "" || strings.HasPrefix(line, "#") {
+			continue
+		}
+		f := strings.Split(line, "\t")
+		if len(f) != 4 {
+			t.Fatalf("differences.tsv: bad line %q", line)
+		}
+		var n int
+		if _, err := fmt.Sscan(f[2], &n); err != nil || n < 1 {
+			t.Fatalf("differences.tsv: bad count in %q", line)
+		}
+		out[f[0]] = knownDifference{f[1], n}
+	}
+	return out
+}
+
+// equalWithInserts mówi, ile razy trzeba usunąć ins z got, żeby dostać want; ok=false, gdy to nie wystarcza.
+// Wstawkę bierzemy tylko tam, gdzie want w tym miejscu jej nie ma.
+func equalWithInserts(got, want []byte, ins string) (n int, ok bool) {
+	i, j := 0, 0
+	for i < len(got) {
+		if bytes.HasPrefix(got[i:], []byte(ins)) && !bytes.HasPrefix(want[j:], []byte(ins)) {
+			i += len(ins)
+			n++
+			continue
+		}
+		if j < len(want) && got[i] == want[j] {
+			i++
+			j++
+			continue
+		}
+		return n, false
+	}
+	return n, j == len(want)
+}
+
 func corpusSamples(t *testing.T) []corpusSample {
 	forms, err := os.ReadFile(filepath.Join("..", "testdata", "samples", "forms.tsv"))
 	if err != nil {
@@ -79,8 +129,11 @@ func corpusSamples(t *testing.T) []corpusSample {
 // TestCorpusOracle porównuje wynik z wyrocznią xsltproc w trzech warstwach (ADR 0002).
 // REQ: OUT-005, OUT-003, OUT-002, OUT-001, XSL-001, XSL-002, XSL-005, XSL-006
 func TestCorpusOracle(t *testing.T) {
+	diffs := knownDifferences(t)
 	for _, cs := range corpusSamples(t) {
 		name := strings.TrimSuffix(filepath.Base(cs.sample), ".xml")
+		kd, hasDiff := diffs[cs.dir+"/"+name]
+		delete(diffs, cs.dir+"/"+name)
 		src, err := os.ReadFile(cs.sample)
 		if err != nil {
 			t.Fatal(err)
@@ -113,10 +166,21 @@ func TestCorpusOracle(t *testing.T) {
 				if err != nil {
 					t.Fatal(err)
 				}
+				rawEqual := bytes.Equal(got, want)
 				if layer.method == "" {
-					if !bytes.Equal(normalize(got), normalize(want)) {
-						t.Errorf("layer 3 (after normalization): %s", firstDiff(normalize(got), normalize(want)))
-					} else if !bytes.Equal(got, want) {
+					got, want = normalize(got), normalize(want)
+				}
+				if hasDiff {
+					if n, ok := equalWithInserts(got, want, kd.insert); !ok || n != kd.count {
+						t.Errorf("known difference (differences.tsv): %d inserts of %q, want %d; equal otherwise: %v\n%s",
+							n, kd.insert, kd.count, ok, firstDiff(got, want))
+					}
+					return
+				}
+				if layer.method == "" {
+					if !bytes.Equal(got, want) {
+						t.Errorf("layer 3 (after normalization): %s", firstDiff(got, want))
+					} else if !rawEqual {
 						t.Logf("layer 3 equal after normalization, not byte for byte")
 					}
 					return
@@ -126,6 +190,9 @@ func TestCorpusOracle(t *testing.T) {
 				}
 			})
 		}
+	}
+	for k := range diffs {
+		t.Errorf("differences.tsv names %s, which is not a sample", k)
 	}
 }
 

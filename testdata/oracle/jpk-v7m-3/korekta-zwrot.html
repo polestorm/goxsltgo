@@ -1,0 +1,1720 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html xmlns:xs="http://www.w3.org/2001/XMLSchema">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>Jednolity plik kontrolny dla ewidencji w zakresie rozliczenia podatku należnego i naliczonego oraz deklaracji VAT-7K</title>
+<style type="text/css">
+body {
+	background-color: #FFFFFF;
+	color: #000000;
+	font-family: 'Arial', sans-serif;
+	font-size: 11pt;
+	margin: 0;
+	padding: 1px 5%;
+}
+
+div.body {
+	width: 100%;
+	min-width: 480px;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+div.deklaracja, div.zalacznik {
+	margin: 2em 0;
+}
+
+.tlo-zalacznika {
+	background-color: #FFFFDD;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+.normalna, .tytul-sekcja-blok {
+	width: 100%;
+}
+
+.naglowek {
+	background-color: #CCDDFF;
+}
+
+.kod-formularza {
+	font-size: 2em;
+	font-weight: bold;
+}
+
+.naglowek .wartosc {
+	font-weight: bold;	
+}
+
+.tytul {
+	font-size: 2em;
+	font-weight: bold;
+	text-align: center;
+}
+
+.tytulformularza {
+	font-size: xx-large;
+	font-weight: bold;
+	text-align: center;
+}
+
+.okres {
+	display: block;
+	margin: 1em;
+	font-size: 1.2em;
+	text-align: center;
+	vertical-align: top;
+	clear: both; 
+}
+
+.data {
+	border: 1px solid black; 
+	padding: 2px 1.5em;
+	background-color: white;
+	font-weight: bold;
+	margin: 0 2em; 
+}
+
+.obok-daty {
+	text-align: right;
+	display: inline-block;
+	width: 45%;
+}
+
+.objasnienie {
+	border: 2px solid black;
+	padding: 0.25em 0.5em; 
+	font-size: 0.8em; 
+}
+
+.zalacznik-objasnienie {
+	background-color: #DDDDDD;	
+	border: 2px solid black;
+	font-size: 0.8em;
+	width:99.5%;
+}
+
+.prawne {
+	background-color: #DDDDDD;	
+	border: 2px solid black; 
+	font-size: 0.8em;
+}
+
+.prawne .etykieta {
+	min-width: 9em;
+}
+
+.wypelniane {
+	background-color: white;
+}
+
+.niewypelniane, .ukryte {
+	background-color: #DDDDDD;
+}
+
+.pouczenia td {
+	background-color: white;
+	border: 2px solid black;
+}
+
+.tytul-sekcja-blok {
+	background-color: #DDDDFF;
+	border: 2px solid black;
+	text-transform: uppercase;
+	width: auto;
+}
+
+
+h1 {
+	font-size: 1.4em;
+	font-weight: bold;
+	text-align: center;
+	text-transform: uppercase;
+}
+
+h2 {
+	text-align: left;
+	font-size: 1.2em;
+	font-weight: bold; 
+}
+
+h3 {
+	text-align: left;
+	font-size: 1.2em;
+	font-weight: normal;
+}
+
+h4 {
+	text-align: left;
+	font-size: 1em;
+	font-weight: normal;
+}
+
+h1, h2, h3, h4 {
+	font-family: 'Arial', sans-serif;
+	margin: 0;
+	padding: 1px;
+}
+
+.wypelniane {
+	border: 1px solid black; 
+	font-size: 1.2em;
+	padding: 1px; 
+	vertical-align: top;	
+	text-align: left;
+}
+
+	
+.puste {
+	background-color: #DDDDDD;
+	border: 1px solid black; 
+	font-size: 0.8em;
+	padding: 1px; 
+	height: 2em;
+	vertical-align: top;
+}
+
+.puste2 {
+	background-color: #DDDDDD;
+	border: 1px solid black; 
+	 font-size: 1.2em;
+	padding: 1px; 
+	height: 2em;
+	text-align: center;
+}
+
+.niewypelnianeopisy {
+	background-color: #DDDDDD;
+	border: 1px solid black;
+	font-size: 0.8em;
+	padding: 1px; 
+	height: 2em;
+	vertical-align: top;
+	text-align: left;
+}
+
+.center {
+	background-color: #DDDDDD;
+	border: 1px solid black; 
+	font-size: 0.8em;
+	padding: 1px; 
+	height: 2em;
+	vertical-align: top;
+	text-align: center;
+}
+
+.niewypelniane, .pouczenia td, .taknie {
+	border: 1px solid black;
+	font-size: 0.8em;
+	font-weight: bold;
+	padding: 1px; 
+	height: 2em;
+	vertical-align: top; 
+	text-align: center;
+}
+
+.kwota {
+	text-align: right;
+	padding-right: 0.2em;
+}
+
+.opisrubryki {
+	font-size: 0.5em;
+	margin-bottom: 0.2em;
+	text-align: left;
+	font-weight: bold;
+	text-transform: none; 
+}
+
+.opis-tekstowy{
+	font-size: 0.7em;
+	margin-bottom: 0.2em;
+	font-weight: bold;
+	text-transform: none; 
+}
+
+.czcionka td, .czcionka th {
+	font-size: 0.9em;
+	height: 1em;
+}
+
+.nazwa-dla-kodu {
+	font-size: 0.9em;
+}
+
+table.normalna, table.pouczenia, table.sposob-opodatkowania {
+	width: 100%;
+	margin: 0;
+	border: 1px solid black;
+}
+
+h2.tekst {
+	text-align: center;
+	margin: 0.5em auto;
+}
+
+.pouczenie {
+	padding: 0.5em 2em;
+	text-align: center;
+}
+
+p {
+	padding: 0;
+	margin: 0.2em 0;
+}
+
+.objasnienie ol {
+	list-style-type: decimal;
+}
+
+.objasnienie ol ul {
+	list-style-type: disc;
+}
+
+.taknie {
+	text-transform: uppercase;
+	text-align: center;
+}
+
+.normalna-tekstowa {
+	width: 100%; 
+	border: 0px
+}
+
+ .tekst {
+	text-align: center;
+}
+
+.wartosc {
+	vertical-align: top;
+}
+
+.miesiac {
+	border: 1px solid black; 
+	font-size: 0.8em;
+	font-weight: bold;
+	padding: 1px; 
+	height: 2em;
+	vertical-align: middle; 
+	text-align: center;
+	background-color: #DDDDDD;
+}
+
+.podtytul {
+	font-size: medium;
+}
+
+.tytulzalacznika {
+	font-size: x-large;
+	font-weight: bold;
+	text-align: center;
+}
+
+.opis {
+	font-size: 1em;
+	padding: 4px; 
+}
+
+.opis-tabela {
+	font-size: 1em;
+	padding: 4px; 
+	border: 0;
+}
+
+.dodatkowe {
+	background-color: white; 
+	border: 0;
+}
+
+.wypunktowane {
+	font-size: 1em;
+	padding: 1px; 
+	vertical-align: top;
+}
+
+.tlo-formularza, .tlo-zalacznika {
+	padding-bottom: 1px;
+}
+
+<!--@media print {
+	.lamstrone {
+		page-break-before: always;
+	}
+
+	.sekcja {
+		page-break-inside: avoid;
+	}
+}
+</style>
+<style xmlns:tns="http://crd.gov.pl/wzor/2025/12/19/14090/" type="text/css">
+      .tlo-formularza { background-color:#D3D3D3; }
+    </style>
+<style type="text/css">
+
+div.body {
+	width: 100%;
+	min-width: 480px;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+div.deklaracja-new, div.zalacznik-new {
+	margin: 2em 0;
+}
+
+.tlo-zalacznika-new {
+	background-color: #D3D3D3;
+}
+
+table-new {
+	border-collapse: collapse;
+}
+
+.normalna-new, .tytul-sekcja-blok-new {
+	width: 100%;
+}
+
+.naglowek-new {
+	background-color: #CCDDFF;
+}
+
+.kod-formularza-new {
+	font-size: 2em;
+	font-weight: bold;
+}
+
+.naglowek-new .wartosc-new {
+	font-weight: bold;	
+}
+
+.tytul-new {
+	font-size: 2em;
+	font-weight: bold;
+	text-align: center;
+}
+
+.tytulformularza-new {
+	font-size: xx-large;
+	font-weight: bold;
+	text-align: center;
+}
+
+.okres-new {
+	display: block;
+	margin: 1em;
+	font-size: 1.2em;
+	text-align: center;
+	vertical-align: top;
+	clear: both; 
+}
+
+.data-new {
+	border: 1px solid black; 
+	padding: 2px 1.5em;
+	background-color: white;
+	font-weight: bold;
+	margin: 0 2em; 
+}
+
+.obok-daty-new {
+	text-align: right;
+	display: inline-block;
+	width: 45%;
+}
+
+.objasnienie-new {
+	border: 1px solid black;
+	padding: 0.25em 0.5em; 
+	font-size: 0.8em; 
+}
+
+.zalacznik-objasnienie-new {
+	background-color: #DDDDDD;	
+	border: 1px solid black;
+	font-size: 0.8em;
+	width:99.5%;
+}
+
+.prawne-new {
+	background-color: #DDDDDD;	
+	border: 1px solid black; 
+	font-size: 0.8em;
+}
+
+.prawne-new .etykieta-new {
+	min-width: 9em;
+}
+
+.wypelniane-new {
+	background-color: white;
+}
+
+.niewypelniane-new, .ukryte-new {
+	background-color: #DDDDDD;
+}
+
+.pouczenia-new td-new {
+	background-color: white;
+	border: 1px solid black;
+}
+
+.tytul-sekcja-blok-new {
+	background-color: #DDDDDD;
+	border: 1px solid black;
+	width: auto;
+}
+
+
+h1-new {
+	font-size: 1.4em;
+	font-weight: bold;
+	text-align: center;
+}
+
+h2-new {
+	text-align: left;
+	font-size: 1.2em;
+	font-weight: bold; 
+}
+
+h3-new {
+	text-align: left;
+	font-size: 1.2em;
+	font-weight: normal;
+}
+
+h4-new {
+	text-align: left;
+	font-size: 1em;
+	font-weight: normal;
+}
+
+h1-new, h2-new, h3-new, h4-new {
+	font-family: 'Calibri', sans-serif;
+	margin: 0;
+	padding: 1px;
+}
+
+.wypelniane-new {
+	border: 1px solid black; 
+	font-size: 1.2em;
+	padding: 1px; 
+	vertical-align: top;	
+	text-align: left;
+}
+
+	
+.puste-new {
+	background-color: #DDDDDD;
+	border: 1px solid black; 
+	font-size: 0.8em;
+	padding: 1px; 
+	height: 2em;
+	vertical-align: top;
+}
+
+.puste2-new {
+	background-color: #DDDDDD;
+	border: 1px solid black; 
+	 font-size: 1.2em;
+	padding: 1px; 
+	height: 2em;
+	text-align: center;
+}
+
+.niewypelnianeopisy-new {
+	background-color: #DDDDDD;
+	border: 1px solid black;
+	font-size: 0.8em;
+	padding: 1px; 
+	height: 2em;
+	vertical-align: top;
+	text-align: left;
+	font-weight: bold;
+}
+
+.niewypelnianeopisy-ciemne-new {
+	background-color: #AAAAAA;
+	border: 1px solid black;
+	font-size: 0.8em;
+	font-weight: bold;
+	padding: 1px; 
+	height: 2em;
+	vertical-align: top;
+	text-align: left;
+}
+
+.center-new {
+	background-color: #DDDDDD;
+	border: 1px solid black; 
+	font-size: 0.8em;
+	padding: 1px; 
+	height: 2em;
+	vertical-align: top;
+	text-align: center;
+}
+
+.central-new {
+		font-size: 0.8em;
+		padding: 1px; 
+		height: 2em;
+		text-align: center;
+		}
+
+.niewypelniane-new, .pouczenia-new td-new, .taknie-new {
+	border: 1px solid black;
+	font-size: 0.8em;
+	font-weight: bold;
+	padding: 1px; 
+	height: 2em;
+	vertical-align: top; 
+	text-align: center;
+}
+
+.kwota-new {
+	text-align: right;
+	padding-right: 0.2em;
+}
+
+.opisrubryki-new {
+	font-size: 0.5em;
+	margin-bottom: 0.2em;
+	text-align: left;
+	font-weight: bold;
+	text-transform: none; 
+}
+
+.opis-tekstowy-new {
+	font-size: 0.7em;
+	margin-bottom: 0.2em;
+	text-transform: none; 
+}
+
+.czcionka-new td-new, .czcionka-new th-new {
+	font-size: 0.9em;
+	height: 1em;
+}
+
+.nazwa-dla-kodu-new {
+	font-size: 0.9em;
+}
+
+table-new.normalna-new, table-new.pouczenia-new, table-new.sposob-opodatkowania-new {
+	width: 100%;
+	margin: 0;
+	border: 1px solid black;
+}
+
+h2-new.tekst-new {
+	text-align: center;
+	margin: 0.5em auto;
+}
+
+.pouczenie-new {
+	padding: 0.5em 2em;
+	text-align: center;
+}
+
+p-new {
+	padding: 0;
+	margin: 0.2em 0;
+}
+
+.objasnienie-new ol {
+	list-style-type: decimal;
+}
+
+.objasnienie-new ol ul {
+	list-style-type: disc;
+}
+
+.taknie-new {
+	text-transform: uppercase;
+	text-align: center;
+}
+
+.normalna-tekstowa-new {
+	width: 100%; 
+	border: 0px
+}
+
+ .tekst-new {
+	text-align: center;
+}
+
+.wartosc-new-new {
+	vertical-align: top;
+}
+
+.miesiac-new {
+	border: 1px solid black; 
+	font-size: 0.8em;
+	font-weight: bold;
+	padding: 1px; 
+	height: 2em;
+	vertical-align: middle; 
+	text-align: center;
+	background-color: #DDDDDD;
+}
+
+.podtytul-new {
+	font-size: medium;
+}
+
+.tytulzalacznika-new {
+	font-size: x-large;
+	font-weight: bold;
+	text-align: center;
+}
+
+.opis-new {
+	font-size: 1em;
+	padding: 4px; 
+}
+
+.opis-tabela-new {
+	font-size: 1em;
+	padding: 4px; 
+	border: 0;
+}
+
+.dodatkowe-new {
+	background-color: white; 
+	border: 0;
+}
+
+.wypunktowane-new {
+	font-size: 1em;
+	padding: 1px; 
+	vertical-align: top;
+}
+
+.tlo-formularza-new, .tlo-zalacznika-new {
+	padding-bottom: 1px;
+}
+
+@media print {
+	.lamstrone-new {
+		page-break-before: always;
+	}
+
+	.sekcja-new {
+		page-break-inside: avoid;
+	}
+
+</style>
+</head>
+<body><div xmlns:tns="http://crd.gov.pl/wzor/2025/12/19/14090/" class="jpk">
+<div class="naglowek"><table>
+<tr><td colspan="2">
+<span class="kod-formularza">JPK_VAT</span> <span class="wariant">(3)</span>
+</td></tr>
+<tr>
+<td class="etykieta">Kod systemowy</td>
+<td class="tytulformularza">JPK_V7M (3)</td>
+</tr>
+</table></div>
+<div class="tlo-formularza"><h1 class="nazwa">
+<br><b>JEDNOLITY PLIK KONTROLNY</b><br><br>
+</h1></div>
+<table class="normalna"><tr>
+<td class="wypelniane" style="width:50%">
+<div class="opisrubryki">Data i czas sporządzenia JPK_VAT</div>2026-05-04T14:02:31Z</td>
+<td class="wypelniane"><div class="opisrubryki">Nazwa systemu, z którego pochodzą dane</div></td>
+</tr></table>
+<h2 class="tytul-sekcja-blok">A. MIEJSCE I CEL SKŁADANIA</h2>
+<table class="normalna">
+<tr>
+<td class="niewypelnianeopisy" style="width:33%">Kod i nazwa urzędu skarbowego, do którego adresowany jest dokument</td>
+<td class="wypelniane" style="width:auto">1228 
+		<span class="nazwa-dla-kodu">DRUGI URZĄD SKARBOWY KRAKÓW</span>
+</td>
+</tr>
+<tr>
+<td class="niewypelnianeopisy">Cel złożenia formularza</td>
+<td class="wypelniane">
+<input type="checkbox" checked disabled>2. korekta
+						</td>
+</tr>
+</table>
+<div class="sekcja">
+<h2 class="tytul-sekcja-blok">B. DANE PODATNIKA</h2>
+<div class="tytul-sekcja-blok-new" style="text-transform: none"><h3-new>Dane Identyfikacyjne</h3-new></div>
+<table class="normalna-new"><tr><td class="wypelniane-new">
+<div class="opisrubryki-new"> Identyfikator podatkowy NIP</div>1132854461</td></tr></table>
+<table class="normalna-new"><tr>
+<td class="wypelniane-new" style="width:40%">
+<div class="opisrubryki-new">Nazwisko</div>WZOROWA</td>
+<td class="wypelniane-new" style="width:40%">
+<div class="opisrubryki-new">Pierwsze imię</div>ANNA</td>
+<td class="wypelniane-new" style="width:20%">
+<div class="opisrubryki-new">Data urodzenia</div>1970-06-15</td>
+</tr></table>
+</div>
+<table class="normalna"><tr>
+<td class="wypelniane" style="width:50%">
+<div class="opisrubryki">Adres poczty elektronicznej</div>anna.wzorowa@przyklad.example</td>
+<td class="wypelniane"><div class="opisrubryki">Numer telefonu kontaktowego</div></td>
+</tr></table>
+<div class="naglowek"><table>
+<tr><td colspan="2">
+<span class="kod-formularza">VAT-7</span> <span class="wariant">(23)</span>
+</td></tr>
+<tr>
+<td class="etykieta">Kod formularza</td>
+<td class="wartosc">VAT-7 (23)</td>
+</tr>
+<tr>
+<td class="etykieta">Kod podatku</td>
+<td class="wartosc">VAT</td>
+</tr>
+</table></div>
+<div class="tlo-formularza">
+<h1 class="nazwa">
+<br>
+         DEKLARACJA DLA PODATKU OD TOWARÓW I USŁUG
+        </h1>
+<div class="okres">
+<span class="data-new"><span class="opisrubryki-new">Miesiąc  </span>3</span><span class="data-new"><span class="opisrubryki-new">Rok  </span>2026</span>
+</div>
+</div>
+<h2 class="tytul-sekcja-blok">C. ROZLICZENIE PODATKU NALEŻNEGO
+      </h2>
+<table class="normalna">
+<td class="puste" style="width: 50%"></td>
+<td class="niewypelniane" style="width:25%">Podstawa opodatkowania w zł</td>
+<td class="niewypelniane" style="width:25%">Podatek należny w zł</td>
+<tr>
+<td class="niewypelnianeopisy">Wysokość podstawy opodatkowania z tytułu dostawy towarów oraz świadczenia usług na terytorium kraju, zwolnionych od podatku</td>
+<td class="wypelniane">
+<div class="opisrubryki">P_10</div>
+<div class="kwota">
+						zł
+					</div>
+</td>
+<td class="puste"></td>
+</tr>
+<tr>
+<td class="niewypelnianeopisy">Wysokość podstawy opodatkowania z tytułu dostawy towarów oraz świadczenia usług poza terytorium kraju</td>
+<td class="wypelniane">
+<div class="opisrubryki">P_11</div>
+<div class="kwota">
+						zł
+					</div>
+</td>
+<td class="puste"></td>
+</tr>
+<tr>
+<td class="niewypelnianeopisy">Wysokość podstawy opodatkowania z tytułu świadczenia usług, o których mowa w art. 100 ust. 1 pkt 4 ustawy</td>
+<td class="wypelniane">
+<div class="opisrubryki">P_12</div>
+<div class="kwota">
+						zł
+					</div>
+</td>
+<td class="puste"></td>
+</tr>
+<tr>
+<td class="niewypelnianeopisy">Wysokość podstawy opodatkowania z tytułu dostawy towarów oraz świadczenia usług na terytorium kraju, opodatkowanych stawką 0%</td>
+<td class="wypelniane">
+<div class="opisrubryki">P_13</div>
+<div class="kwota">800 zł
+					</div>
+</td>
+<td class="puste"></td>
+</tr>
+<tr>
+<td class="niewypelnianeopisy">Wysokość podstawy opodatkowania z tytułu dostawy towarów, o której mowa w art. 129 ustawy</td>
+<td class="wypelniane">
+<div class="opisrubryki">P_14</div>
+<div class="kwota">200 zł
+					</div>
+</td>
+<td class="puste"></td>
+</tr>
+<tr>
+<td class="niewypelnianeopisy">Wysokość podstawy opodatkowania i podatku należnego z tytułu dostawy towarów oraz świadczenia usług na terytorium kraju, opodatkowanych stawką 5%, oraz korekty dokonanej zgodnie z art. 89a ust. 1 i 4 ustawy</td>
+<td class="wypelniane">
+<div class="opisrubryki">P_15</div>
+<div class="kwota">
+						zł
+					</div>
+</td>
+<td class="wypelniane">
+<div class="opisrubryki">P_16</div>
+<div class="kwota">
+						zł
+					</div>
+</td>
+</tr>
+<tr>
+<td class="niewypelnianeopisy">Wysokość podstawy opodatkowania i podatku należnego z tytułu dostawy towarów oraz świadczenia usług na terytorium kraju, opodatkowanych stawką 7% albo 8%, oraz korekty dokonanej zgodnie z art. 89a ust. 1 i 4 ustawy</td>
+<td class="wypelniane">
+<div class="opisrubryki">P_17</div>
+<div class="kwota">
+						zł
+					</div>
+</td>
+<td class="wypelniane">
+<div class="opisrubryki">P_18</div>
+<div class="kwota">
+						zł
+					</div>
+</td>
+</tr>
+<tr>
+<td class="niewypelnianeopisy">Wysokość podstawy opodatkowania i podatku należnego z tytułu dostawy towarów oraz świadczenia usług na terytorium kraju, opodatkowanych stawką 22% albo 23%, oraz korekty dokonanej zgodnie z art. 89a ust. 1 i 4 ustawy</td>
+<td class="wypelniane">
+<div class="opisrubryki">P_19</div>
+<div class="kwota">3000 zł
+					</div>
+</td>
+<td class="wypelniane">
+<div class="opisrubryki">P_20</div>
+<div class="kwota">690 zł
+					</div>
+</td>
+</tr>
+<tr>
+<td class="niewypelnianeopisy">Wysokość podstawy opodatkowania z tytułu wewnątrzwspólnotowej dostawy towarów</td>
+<td class="wypelniane">
+<div class="opisrubryki">P_21</div>
+<div class="kwota">
+						zł
+					</div>
+</td>
+<td class="puste"></td>
+</tr>
+<tr>
+<td class="niewypelnianeopisy">Wysokość podstawy opodatkowania z tytułu eksportu towarów</td>
+<td class="wypelniane">
+<div class="opisrubryki">P_22</div>
+<div class="kwota">
+						zł
+					</div>
+</td>
+<td class="puste"></td>
+</tr>
+<tr>
+<td class="niewypelnianeopisy">Wysokość podstawy opodatkowania i podatku należnego z tytułu wewnątrzwspólnotowego nabycia towarów</td>
+<td class="wypelniane">
+<div class="opisrubryki">P_23</div>
+<div class="kwota">
+						zł
+					</div>
+</td>
+<td class="wypelniane">
+<div class="opisrubryki">P_24</div>
+<div class="kwota">
+						zł
+					</div>
+</td>
+</tr>
+<tr>
+<td class="niewypelnianeopisy">Wysokość podstawy opodatkowania i podatku należnego z tytułu importu towarów rozliczanego zgodnie z art. 33a ustawy</td>
+<td class="wypelniane">
+<div class="opisrubryki">P_25</div>
+<div class="kwota">1000 zł
+					</div>
+</td>
+<td class="wypelniane">
+<div class="opisrubryki">P_26</div>
+<div class="kwota">230 zł
+					</div>
+</td>
+</tr>
+<tr>
+<td class="niewypelnianeopisy">Wysokość podstawy opodatkowania i podatku należnego z tytułu importu usług, z wyłączeniem usług nabywanych od podatników podatku od wartości dodanej, do których stosuje się art. 28b ustawy</td>
+<td class="wypelniane">
+<div class="opisrubryki">P_27</div>
+<div class="kwota">
+						zł
+					</div>
+</td>
+<td class="wypelniane">
+<div class="opisrubryki">P_28</div>
+<div class="kwota">
+						zł
+					</div>
+</td>
+</tr>
+<tr>
+<td class="niewypelnianeopisy">Wysokość podstawy opodatkowania i podatku należnego z tytułu importu usług nabywanych od podatników podatku od wartości dodanej, do których stosuje się art. 28b ustawy</td>
+<td class="wypelniane">
+<div class="opisrubryki">P_29</div>
+<div class="kwota">400 zł
+					</div>
+</td>
+<td class="wypelniane">
+<div class="opisrubryki">P_30</div>
+<div class="kwota">92 zł
+					</div>
+</td>
+</tr>
+<tr>
+<td class="niewypelnianeopisy">Wysokość podstawy opodatkowania i podatku należnego z tytułu dostawy towarów, dla których podatnikiem jest nabywca zgodnie z art. 17 ust. 1 pkt 5 ustawy</td>
+<td class="wypelniane">
+<div class="opisrubryki">P_31</div>
+<div class="kwota">
+						zł
+					</div>
+</td>
+<td class="wypelniane">
+<div class="opisrubryki">P_32</div>
+<div class="kwota">
+						zł
+					</div>
+</td>
+</tr>
+</table>
+<table class="normalna">
+<tr>
+<td class="niewypelnianeopisy" style="width:75%">Wysokość podatku należnego od towarów objętych spisem z natury, o którym mowa w art. 14 ust. 5 ustawy</td>
+<td class="wypelniane">
+<div class="opisrubryki">P_33</div>
+<div class="kwota">
+						zł
+					</div>
+</td>
+</tr>
+<tr>
+<td class="niewypelnianeopisy" style="width:75%">Wysokość zwrotu odliczonej lub zwróconej kwoty wydanej na zakup kas rejestrujących, o którym mowa w art. 111 ust. 6 ustawy</td>
+<td class="wypelniane">
+<div class="opisrubryki">P_34</div>
+<div class="kwota">15 zł
+					</div>
+</td>
+</tr>
+<tr>
+<td class="niewypelnianeopisy" style="width:75%">Wysokość podatku należnego od wewnątrzwspólnotowego nabycia środków transportu, wykazana w wysokości podatku należnego z tytułu określonego w P_24, podlegająca wpłacie w terminie, o którym mowa w art. 103 ust. 3, w związku z ust. 4 ustawy</td>
+<td class="wypelniane">
+<div class="opisrubryki">P_35</div>
+<div class="kwota">20 zł
+					</div>
+</td>
+</tr>
+<tr>
+<td class="niewypelnianeopisy" style="width:75%">Wysokość podatku od wewnątrzwspólnotowego nabycia towarów, o których mowa w art. 103 ust. 5aa ustawy, podlegająca wpłacie w terminach, o których mowa w art. 103 ust. 5a i 5ac ustawy</td>
+<td class="wypelniane">
+<div class="opisrubryki">P_36</div>
+<div class="kwota">5 zł
+					</div>
+</td>
+</tr>
+<tr>
+<td class="niewypelnianeopisy" style="width:75%">Wysokość podatku od niezwróconej kaucji pobranej za produkty w opakowaniach na napoje objęte systemem kaucyjnym, podlegająca wpłacie przez podmiot reprezentujący, o którym mowa w art. 17b ustawy</td>
+<td class="wypelniane">
+<div class="opisrubryki">P_360</div>
+<div class="kwota">3 zł
+					</div>
+</td>
+</tr>
+</table>
+<table class="normalna"><tr>
+<td class="niewypelnianeopisy" style="width:50%">
+<b>Łączna wysokość podstawy opodatkowania.</b> Suma kwot z P_10, P_11, P_13, P_15, P_17, P_19, P_21, P_22, P_23, P_25, P_27, P_29, P_31<br><b>Łączna wysokość podatku należnego.</b> Suma kwot z P_16, P_18, P_20, P_24, P_26, P_28, P_30, P_32, P_33, P_34 pomniejszona o kwotę z P_35, P_36 i P_360</td>
+<td class="wypelniane" style="width:25%">
+<div class="opisrubryki">P_37</div>
+<div class="kwota">5200 zł
+					</div>
+</td>
+<td class="wypelniane" style="width:25%">
+<div class="opisrubryki">P_38</div>
+<div class="kwota">1055 zł
+					</div>
+</td>
+</tr></table>
+<h2 class="tytul-sekcja-blok">D. ROZLICZENIE PODATKU NALICZONEGO
+      </h2>
+<h3 class="tytul-sekcja-blok">D.1. PRZENIESIENIA
+      </h3>
+<table class="normalna">
+<td class="puste" style="width: 75%"></td>
+<td class="niewypelniane" style="width:25%">Podatek do odliczenia w zł</td>
+<tr>
+<td class="niewypelnianeopisy">Wysokość nadwyżki podatku naliczonego nad należnym z poprzedniej deklaracji</td>
+<td class="wypelniane">
+<div class="opisrubryki">P_39</div>
+<div class="kwota">250 zł
+					</div>
+</td>
+</tr>
+</table>
+<h3 class="tytul-sekcja-blok">D.2. NABYCIE TOWARÓW I USŁUG ORAZ PODATEK NALICZONY Z UWZGLĘDNIENIEM KOREKT
+      </h3>
+<table class="normalna">
+<td class="puste" style="width: 50%"></td>
+<td class="niewypelniane" style="width:25%">Wartość netto w zł</td>
+<td class="niewypelniane" style="width:25%">Podatek naliczony w zł</td>
+<tr>
+<td class="niewypelnianeopisy">Wartość netto oraz wysokość podatku naliczonego z tytułu nabycia towarów i usług zaliczanych u podatnika do środków trwałych</td>
+<td class="wypelniane">
+<div class="opisrubryki">P_40</div>
+<div class="kwota">20000 zł
+					</div>
+</td>
+<td class="wypelniane">
+<div class="opisrubryki">P_41</div>
+<div class="kwota">4600 zł
+					</div>
+</td>
+</tr>
+<tr>
+<td class="niewypelnianeopisy">Wartość netto oraz wysokość podatku naliczonego z tytułu nabycia pozostałych towarów i usług</td>
+<td class="wypelniane">
+<div class="opisrubryki">P_42</div>
+<div class="kwota">
+						zł
+					</div>
+</td>
+<td class="wypelniane">
+<div class="opisrubryki">P_43</div>
+<div class="kwota">
+						zł
+					</div>
+</td>
+</tr>
+</table>
+<h3 class="tytul-sekcja-blok">D.3. PODATEK NALICZONY - DO ODLICZENIA <span style="text-transform:lowercase">(w zł)</span>
+</h3>
+<table class="normalna">
+<td class="niewypelnianeopisy" style="width: 75%">Wysokość podatku naliczonego z tytułu korekty podatku naliczonego od nabycia towarów i usług zaliczanych u podatnika do środków trwałych</td>
+<td class="wypelniane">
+<div class="opisrubryki">P_44</div>
+<div class="kwota">
+						zł
+					</div>
+</td>
+<tr>
+<td class="niewypelnianeopisy" style="width: 75%">Wysokość podatku naliczonego z tytułu korekty podatku naliczonego od nabycia pozostałych towarów i usług</td>
+<td class="wypelniane">
+<div class="opisrubryki">P_45</div>
+<div class="kwota">-30 zł
+					</div>
+</td>
+</tr>
+<tr>
+<td class="niewypelnianeopisy" style="width: 75%">Wysokość podatku naliczonego z tytułu korekty podatku naliczonego, o której mowa w art. 89b ust. 1 ustawy</td>
+<td class="wypelniane">
+<div class="opisrubryki">P_46</div>
+<div class="kwota">-20 zł
+					</div>
+</td>
+</tr>
+<tr>
+<td class="niewypelnianeopisy" style="width: 75%">Wysokość podatku naliczonego z tytułu korekty podatku naliczonego, o której mowa w art. 89b ust. 4 ustawy</td>
+<td class="wypelniane">
+<div class="opisrubryki">P_47</div>
+<div class="kwota">40 zł
+					</div>
+</td>
+</tr>
+<tr>
+<td class="niewypelnianeopisy" style="width: 75%">
+<b>Łączna wysokość podatku naliczonego do odliczenia.</b> Suma kwot z P_39, P_41, P_43, P_44, P_45, P_46 i P_47</td>
+<td class="wypelniane">
+<div class="opisrubryki">P_48</div>
+<div class="kwota">4840 zł
+					</div>
+</td>
+</tr>
+</table>
+<h2 class="tytul-sekcja-blok">E. OBLICZENIE WYSOKOŚCI ZOBOWIĄZANIA PODATKOWEGO LUB KWOTY ZWROTU <span style="text-transform:lowercase">(w zł)</span>
+</h2>
+<table class="normalna">
+<tr>
+<td class="niewypelnianeopisy" style="width: 75%">Kwota wydana na zakup kas rejestrujących, do odliczenia w danym okresie rozliczeniowym pomniejszająca wysokość podatku należnego</td>
+<td class="wypelniane" style="width:25%">
+<div class="opisrubryki">P_49</div>
+<div class="kwota">10 zł
+					</div>
+</td>
+</tr>
+<tr>
+<td class="niewypelnianeopisy" style="width: 75%">Wysokość podatku objęta zaniechaniem poboru</td>
+<td class="wypelniane" style="width:25%">
+<div class="opisrubryki">P_50</div>
+<div class="kwota">5 zł
+					</div>
+</td>
+</tr>
+<tr>
+<td class="niewypelnianeopisy" style="width: 75%">Wysokość podatku podlegająca wpłacie do urzędu skarbowego</td>
+<td class="wypelniane" style="width:25%">
+<div class="opisrubryki">P_51</div>
+<div class="kwota">0 zł
+					</div>
+</td>
+</tr>
+<tr>
+<td class="niewypelnianeopisy" style="width: 75%">Kwota wydana na zakup kas rejestrujących, do odliczenia w danym okresie rozliczeniowym przysługująca do zwrotu w danym okresie rozliczeniowym lub powiększająca wysokość podatku naliczonego do przeniesienia na następny okres rozliczeniowy</td>
+<td class="wypelniane" style="width:25%">
+<div class="opisrubryki">P_52</div>
+<div class="kwota">0 zł
+					</div>
+</td>
+</tr>
+<tr>
+<td class="niewypelnianeopisy" style="width: 75%">Wysokość nadwyżki podatku naliczonego nad należnym</td>
+<td class="wypelniane" style="width:25%">
+<div class="opisrubryki">P_53</div>
+<div class="kwota">3785 zł
+					</div>
+</td>
+</tr>
+<tr>
+<td class="niewypelnianeopisy" style="width: 75%">Wysokość nadwyżki podatku naliczonego nad należnym do zwrotu na rachunek wskazany przez podatnika</td>
+<td class="wypelniane" style="width:25%">
+<div class="opisrubryki">P_54</div>
+<div class="kwota">3000 zł
+					</div>
+</td>
+</tr>
+</table>
+<table class="normalna"><tr>
+<td class="wypelniane" style="width:20%"><div class="opisrubryki">P_540 Zwrot na rachunek rozliczeniowy podatnika w terminie 15 dni:</div></td>
+<td class="wypelniane" style="width:20%"><div class="opisrubryki">P_55 Zwrot na rachunek VAT podatnika w terminie 25 dni:</div></td>
+<td class="wypelniane" style="width:20%"><div class="opisrubryki">P_56 Zwrot na rachunek rozliczeniowy podatnika w terminie 25 dni (art. 87 ust. 6 ustawy):</div></td>
+<td class="wypelniane" style="width:20%">
+<div class="opisrubryki">P_560 Zwrot na rachunek rozliczeniowy podatnika w terminie 40 dni:</div>
+<p style="text-align: center"><input type="checkbox" checked disabled> tak
+							</p>
+</td>
+<td class="wypelniane" style="width:20%"><div class="opisrubryki">P_58 Zwrot na rachunek rozliczeniowy podatnika w terminie 180 dni:</div></td>
+</tr></table>
+<table class="normalna">
+<tr>
+<td class="niewypelnianeopisy" style="width: 75%">Zaliczenie zwrotu podatku na poczet przyszłych zobowiązań podatkowych</td>
+<td class="wypelniane" style="width:25%">
+<div class="opisrubryki">P_59</div>
+<p style="text-align: center"><p style="text-align: center"><input type="checkbox" checked disabled> tak
+							</p></p>
+</td>
+</tr>
+<tr>
+<td class="niewypelnianeopisy" style="width: 75%">Wysokość zwrotu do zaliczenia na poczet przyszłych zobowiązań podatkowych</td>
+<td class="wypelniane" style="width:25%">
+<div class="opisrubryki">P_60</div>
+<div class="kwota">2000 zł
+					</div>
+</td>
+</tr>
+<tr><td class="wypelniane" colspan="2">
+<div class="opisrubryki">P_61 Rodzaj przyszłego zobowiązania podatkowego</div>zobowiązanie z tytułu podatku akcyzowego</td></tr>
+</table>
+<table class="normalna"><tr>
+<td class="niewypelnianeopisy" style="width:75%">Wysokość nadwyżki podatku naliczonego nad należnym do przeniesienia na następny okres rozliczeniowy</td>
+<td class="wypelniane" style="width:25%">
+<div class="opisrubryki">P_62</div>
+<div class="kwota">785 zł
+					</div>
+</td>
+</tr></table>
+<h2 class="tytul-sekcja-blok">F. INFORMACJE DODATKOWE
+      </h2>
+<table class="normalna"><tr>
+<td class="niewypelnianeopisy" style="width: 20%">Podatnik wykonywał w okresie rozliczeniowym czynności, o których mowa w:</td>
+<td class="wypelniane">
+<div class="opisrubryki">P_64</div>
+<input type="checkbox" checked disabled>art. 120 ust. 4 lub 5 ustawy
+						</td>
+<td class="wypelniane">
+<div class="opisrubryki">P_66</div>
+<input type="checkbox" checked disabled>art. 136 ustawy
+						</td>
+</tr></table>
+<table class="normalna">
+<tr>
+<td class="wypelniane">
+<div class="opisrubryki">P_660 Podatnik ułatwiał w okresie rozliczeniowym dokonanie czynności, o których mowa w art. 109b ust. 4 ustawy:</div>
+<p style="text-align: center"><input type="checkbox" checked disabled>tak
+							</p>
+</td>
+<td class="wypelniane">
+<div class="opisrubryki">P_67 Podatnik korzysta z obniżenia zobowiązania podatkowego, o którym mowa w art. 108d ustawy:</div>
+<p style="text-align: center"><input type="checkbox" checked disabled>tak
+							</p>
+</td>
+<td class="wypelniane">
+<div class="opisrubryki">P_68 Wysokość korekty podstawy opodatkowania, o której mowa w art. 89a ust. 1 ustawy</div>
+<div class="kwota">-150 zł
+					</div>
+</td>
+<td class="wypelniane">
+<div class="opisrubryki">P_69 Wysokość korekty podatku należnego, o której mowa w art. 89a ust. 1 ustawy</div>
+<div class="kwota">-35 zł
+					</div>
+</td>
+</tr>
+<tr><td class="wypelniane" colspan="4">
+<div class="opisrubryki">P_ORDZU Uzasadnienie przyczyn złożenia korekty</div>Korekta wynika z otrzymania 2026-04-28 faktury korygującej od dostawcy; zmieniono wiersze zakupu 1 i 2 oraz kwoty w poz. 40, 41 i 48. Zwrot na rachunek z poz. 54 w terminie 25 dni.</td></tr>
+</table>
+<h2 class="tekst">Pouczenia</h2>
+<h3 align="justify">
+				W przypadku niewpłacenia w obowiązującym terminie podatku podlegającego wpłacie do urzędu skarbowego lub wpłacenia go w niepełnej wysokości niniejsza deklaracja stanowi podstawę do wystawienia tytułu wykonawczego zgodnie z przepisami o postępowaniu egzekucyjnym w administracji. Niniejsza deklaracja stanowi podstawę do wystawienia tytułu wykonawczego również na członka grupy VAT.<br><br>
+				Za podanie nieprawdy lub zatajenie prawdy i przez to narażenie podatku na uszczuplenie grozi odpowiedzialność przewidziana w przepisach Kodeksu karnego skarbowego.
+			</h3>
+<br><br><div class="lamstrone"></div>
+<div class="tlo-formularza">
+<h1 class="nazwa">
+<br>Ewidencja zawierająca dane pozwalające na prawidłowe rozliczenie podatku należnego<br>
+</h1>
+<div class="okres">
+<span class="data-new"><span class="opisrubryki-new">Miesiąc  </span>3</span><span class="data-new"><span class="opisrubryki-new">Rok  </span>2026</span>
+</div>
+</div>
+<table><tr><td class="tytul-sekcja-blok" style="text-transform: none; font-weight: bold; font-size: 1.3em; ">
+							Lp. wiersza ewidencji w zakresie rozliczenia podatku należnego - <span style="font-size: 1.5em;">1</span>
+</td></tr></table>
+<table class="normalna"><tr>
+<td class="wypelniane" style="width: 20%">
+<div class="opisrubryki">Kod kraju nadania numeru, za pomocą którego nabywca, dostawca lub usługodawca jest zidentyfikowany na potrzeby podatku lub podatku od wartości dodanej</div>
+<div>FR</div>
+</td>
+<td class="wypelniane" style="width: 30%">
+<div class="opisrubryki">Numer, za pomocą którego nabywca, dostawca lub usługodawca jest zidentyfikowany na potrzeby podatku lub podatku od wartości dodanej (wyłącznie kod cyfrowo-literowy)</div>
+<div>FR12345678901</div>
+</td>
+<td class="wypelniane" style="width: 50%">
+<div class="opisrubryki">Imię i nazwisko lub nazwa nabywcy, dostawcy lub usługodawcy</div>
+<div>Exemple SARL</div>
+</td>
+</tr></table>
+<table class="normalna"><tr>
+<td class="wypelniane" style="width: 30%">
+<div class="opisrubryki">Numer dowodu</div>
+<div>1/03/2026</div>
+</td>
+<td class="wypelniane" style="width: 20%">
+<div class="opisrubryki">Data wystawienia dowodu</div>
+<div>2026-03-31</div>
+</td>
+<td class="wypelniane" style="width: 20%">
+<div class="opisrubryki">Data dokonania lub zakończenia dostawy towarów lub wykonania usługi lub data otrzymania zapłaty, o której mowa w art. 106b ust. 1 pkt 4 ustawy, o ile taka data jest określona i różni się od daty wystawienia dowodu. W przeciwnym przypadku - pole puste</div>
+<div>2026-03-15</div>
+</td>
+<td class="wypelniane" style="width: 30%">
+<div class="opisrubryki">Oznaczenie dowodu sprzedaży</div>
+<div></div>
+</td>
+</tr></table>
+<table class="normalna"><tr><td class="wypelniane">
+<div class="opisrubryki">Numer identyfikujący fakturę w Krajowym Systemie e-Faktur</div>1132854461-20260331-FFFFFF-000000-01</td></tr></table>
+<table class="normalna">
+<tr>
+<td class="niewypelniane" style="width: 50%">Oznaczenie dotyczące dostawy i świadczenia usług</td>
+<td class="niewypelniane" style="width: 50%">Oznaczenie dotyczące procedur</td>
+</tr>
+<tr>
+<td class="wypelniane" style="width: 50%">
+						GTU_01 <input type="checkbox" checked disabled>,
+					
+						GTU_13 <input type="checkbox" checked disabled>,
+					</td>
+<td class="wypelniane" style="width: 50%">
+						WSTO_EE <input type="checkbox" checked disabled>,
+						IED <input type="checkbox" checked disabled>,
+					
+						TT_WNT <input type="checkbox" checked disabled>,
+					
+						MR_T <input type="checkbox" checked disabled>,
+					
+						MR_UZ <input type="checkbox" checked disabled>,
+					
+						I_42 <input type="checkbox" checked disabled>,
+					
+						B_SPV <input type="checkbox" checked disabled>,
+					</td>
+</tr>
+</table>
+<table class="normalna"><tr>
+<td class="wypelniane" style="width: 34%">
+<div class="opisrubryki">Korekta podstawy opodatkowania oraz podatku należnego, o której mowa w art. 89a ust. 1 i 4 ustawy</div>
+<div><p style="text-align: center"></p></div>
+</td>
+<td class="wypelniane" style="width: 33%">
+<div class="opisrubryki">Data upływu terminu płatności w przypadku korekt dokonanych zgodnie z art. 89a ust. 1 ustawy</div>
+<div></div>
+</td>
+<td class="wypelniane" style="width: 33%">
+<div class="opisrubryki">Data uregulowania lub zbycia należności w przypadku korekty dokonanej zgodnie z art. 89a ust. 4 ustawy</div>
+<div></div>
+</td>
+</tr></table>
+<table class="normalna">
+<tr>
+<td class="puste"></td>
+<td class="niewypelniane" style="text-align: center; width: 25%">Kwota</td>
+</tr>
+<tr>
+<td class="niewypelnianeopisy">Wysokość podstawy opodatkowania wynikająca z dostawy towarów oraz świadczenia usług na terytorium kraju, opodatkowanych stawką 0%</td>
+<td class="wypelniane">
+<div class="opisrubryki">K_13</div>
+<div class="kwota">800 zł, 00 gr
+      </div>
+</td>
+</tr>
+<tr>
+<td class="niewypelnianeopisy">Wysokość podstawy opodatkowania wynikająca z dostawy towarów, o której mowa w art. 129 ustawy</td>
+<td class="wypelniane">
+<div class="opisrubryki">K_14</div>
+<div class="kwota">200 zł, 00 gr
+      </div>
+</td>
+</tr>
+<tr>
+<td class="niewypelnianeopisy">Wysokość podstawy opodatkowania wynikająca z dostawy towarów oraz świadczenia usług na terytorium kraju, opodatkowanych stawką 22% albo 23%, z uwzględnieniem korekty dokonanej zgodnie z art. 89a ust. 1 i 4 ustawy</td>
+<td class="wypelniane">
+<div class="opisrubryki">K_19</div>
+<div class="kwota">3000 zł, 00 gr
+      </div>
+</td>
+</tr>
+<tr>
+<td class="niewypelnianeopisy">Wysokość podatku należnego wynikająca z dostawy towarów oraz świadczenia usług na terytorium kraju, opodatkowanych stawką 22% albo 23%, z uwzględnieniem korekty dokonanej zgodnie z art. 89a ust. 1 i 4 ustawy</td>
+<td class="wypelniane">
+<div class="opisrubryki">K_20</div>
+<div class="kwota">690 zł, 00 gr
+      </div>
+</td>
+</tr>
+<tr>
+<td class="niewypelnianeopisy">Wysokość podstawy opodatkowania wynikająca z importu towarów rozliczanego zgodnie z art. 33a ustawy, potwierdzona zgłoszeniem celnym lub deklaracją importową, o której mowa w art. 33b ustawy</td>
+<td class="wypelniane">
+<div class="opisrubryki">K_25</div>
+<div class="kwota">1000 zł, 00 gr
+      </div>
+</td>
+</tr>
+<tr>
+<td class="niewypelnianeopisy">Wysokość podatku należnego wynikająca z importu towarów rozliczanego zgodnie z art. 33a ustawy, potwierdzona zgłoszeniem celnym lub deklaracją importową, o której mowa w art. 33b ustawy</td>
+<td class="wypelniane">
+<div class="opisrubryki">K_26</div>
+<div class="kwota">230 zł, 00 gr
+      </div>
+</td>
+</tr>
+<tr>
+<td class="niewypelnianeopisy">Wysokość podstawy opodatkowania wynikająca z importu usług nabywanych od podatników podatku od wartości dodanej, do których stosuje się art. 28b ustawy</td>
+<td class="wypelniane">
+<div class="opisrubryki">K_29</div>
+<div class="kwota">400 zł, 00 gr
+      </div>
+</td>
+</tr>
+<tr>
+<td class="niewypelnianeopisy">Wysokość podatku należnego wynikająca z importu usług nabywanych od podatników podatku od wartości dodanej, do których stosuje się art. 28b ustawy</td>
+<td class="wypelniane">
+<div class="opisrubryki">K_30</div>
+<div class="kwota">92 zł, 00 gr
+      </div>
+</td>
+</tr>
+<tr>
+<td class="niewypelnianeopisy">Wysokość zwrotu odliczonej lub zwróconej kwoty wydanej na zakup kas rejestrujących, o którym mowa w art. 111 ust. 6 ustawy</td>
+<td class="wypelniane">
+<div class="opisrubryki">K_34</div>
+<div class="kwota">15 zł, 00 gr
+      </div>
+</td>
+</tr>
+<tr>
+<td class="niewypelnianeopisy">Wysokość podatku należnego od wewnątrzwspólnotowego nabycia towarów, o których mowa w art. 103 ust. 5aa ustawy, podlegająca wpłacie w terminie, o którym mowa w art. 103 ust. 5a i 5ac ustawy</td>
+<td class="wypelniane">
+<div class="opisrubryki">K_36</div>
+<div class="kwota">5 zł, 00 gr
+      </div>
+</td>
+</tr>
+<tr>
+<td class="niewypelnianeopisy">Wysokość podatku od niezwróconej kaucji pobranej za produkty w opakowaniach na napoje objęte systemem kaucyjnym, podlegająca wpłacie przez podmiot reprezentujący, o którym mowa w art. 17b ustawy</td>
+<td class="wypelniane">
+<div class="opisrubryki">K_360</div>
+<div class="kwota">3 zł, 00 gr
+      </div>
+</td>
+</tr>
+</table>
+<table><tr><td class="tytul-sekcja-blok" style="text-transform: none; font-weight: bold; font-size: 1.3em; ">
+							Lp. wiersza ewidencji w zakresie rozliczenia podatku należnego - <span style="font-size: 1.5em;">2</span>
+</td></tr></table>
+<table class="normalna"><tr>
+<td class="wypelniane" style="width: 20%">
+<div class="opisrubryki">Kod kraju nadania numeru, za pomocą którego nabywca, dostawca lub usługodawca jest zidentyfikowany na potrzeby podatku lub podatku od wartości dodanej</div>
+<div></div>
+</td>
+<td class="wypelniane" style="width: 30%">
+<div class="opisrubryki">Numer, za pomocą którego nabywca, dostawca lub usługodawca jest zidentyfikowany na potrzeby podatku lub podatku od wartości dodanej (wyłącznie kod cyfrowo-literowy)</div>
+<div>5260001246</div>
+</td>
+<td class="wypelniane" style="width: 50%">
+<div class="opisrubryki">Imię i nazwisko lub nazwa nabywcy, dostawcy lub usługodawcy</div>
+<div>Przykładowa Spółka z o.o.</div>
+</td>
+</tr></table>
+<table class="normalna"><tr>
+<td class="wypelniane" style="width: 30%">
+<div class="opisrubryki">Numer dowodu</div>
+<div>WEW/03/2026</div>
+</td>
+<td class="wypelniane" style="width: 20%">
+<div class="opisrubryki">Data wystawienia dowodu</div>
+<div>2026-03-31</div>
+</td>
+<td class="wypelniane" style="width: 20%">
+<div class="opisrubryki">Data dokonania lub zakończenia dostawy towarów lub wykonania usługi lub data otrzymania zapłaty, o której mowa w art. 106b ust. 1 pkt 4 ustawy, o ile taka data jest określona i różni się od daty wystawienia dowodu. W przeciwnym przypadku - pole puste</div>
+<div></div>
+</td>
+<td class="wypelniane" style="width: 30%">
+<div class="opisrubryki">Oznaczenie dowodu sprzedaży</div>
+<div>
+							WEW - Dowód wewnętrzny
+						</div>
+</td>
+</tr></table>
+<table class="normalna"><tr><td class="wypelniane">
+<div class="opisrubryki">Numer identyfikujący fakturę w Krajowym Systemie e-Faktur</div>
+<input type="checkbox" checked disabled>Dowód inny niż faktura
+					</td></tr></table>
+<table class="normalna">
+<tr>
+<td class="niewypelniane" style="width: 50%">Oznaczenie dotyczące dostawy i świadczenia usług</td>
+<td class="niewypelniane" style="width: 50%">Oznaczenie dotyczące procedur</td>
+</tr>
+<tr>
+<td class="wypelniane" style="width: 50%"></td>
+<td class="wypelniane" style="width: 50%">
+						I_63 <input type="checkbox" checked disabled>,
+					
+						B_SPV_DOSTAWA <input type="checkbox" checked disabled>,
+					
+						B_MPV_PROWIZJA <input type="checkbox" checked disabled>,
+					</td>
+</tr>
+</table>
+<table class="normalna"><tr>
+<td class="wypelniane" style="width: 34%">
+<div class="opisrubryki">Korekta podstawy opodatkowania oraz podatku należnego, o której mowa w art. 89a ust. 1 i 4 ustawy</div>
+<div><p style="text-align: center"><input type="checkbox" checked disabled>tak
+						</p></div>
+</td>
+<td class="wypelniane" style="width: 33%">
+<div class="opisrubryki">Data upływu terminu płatności w przypadku korekt dokonanych zgodnie z art. 89a ust. 1 ustawy</div>
+<div></div>
+</td>
+<td class="wypelniane" style="width: 33%">
+<div class="opisrubryki">Data uregulowania lub zbycia należności w przypadku korekty dokonanej zgodnie z art. 89a ust. 4 ustawy</div>
+<div>2026-03-30</div>
+</td>
+</tr></table>
+<table class="normalna">
+<tr>
+<td class="puste"></td>
+<td class="niewypelniane" style="text-align: center; width: 25%">Kwota</td>
+</tr>
+<tr>
+<td class="niewypelnianeopisy">Wysokość podatku należnego od wewnątrzwspólnotowego nabycia środków transportu, wykazana w wysokości podatku należnego z tytułu wewnątrzwspólnotowego nabycia towarów, podlegająca wpłacie w terminie, o którym mowa w art. 103 ust. 3, w związku z ust. 4 ustawy</td>
+<td class="wypelniane">
+<div class="opisrubryki">K_35</div>
+<div class="kwota">20 zł, 00 gr
+      </div>
+</td>
+</tr>
+</table>
+<h3 class="tytul-sekcja-blok"><b>SUMA PODATKU NALEŻNEGO</b></h3>
+<table class="normalna">
+<tr>
+<td class="niewypelnianeopisy" style="width: 75%">
+<b>Liczba wierszy ewidencji w zakresie rozliczenia podatku należnego, w okresie którego dotyczy JPK.</b><br> Jeżeli ewidencja nie zawiera wierszy należy wykazać 0</td>
+<td class="wypelniane">
+<br><div class="kwota">2</div>
+</td>
+</tr>
+<tr>
+<td class="niewypelnianeopisy">
+<b>Podatek należny według ewidencji w okresie, którego dotyczy JPK</b><br> suma kwot z K_16, K_18, K_20, K_24, K_26, K_28, K_30, K_32, K_33 i K_34 pomniejszona o kwotę z K_35, K_36 i K_360, z wyłączeniem faktur oznaczonych FP. Jeżeli w ewidencji nie wypełniono żadnego ze wskazanych elementów, wówczas należy wykazać 0.00</td>
+<td class="wypelniane">
+<br><div class="kwota">1055 zł, 00 gr
+      </div>
+</td>
+</tr>
+</table>
+<div class="tlo-formularza">
+<h1 class="nazwa">
+<br>Ewidencja zawierająca dane pozwalające na prawidłowe rozliczenie podatku naliczonego<br>
+</h1>
+<div class="okres">
+<span class="data-new"><span class="opisrubryki-new">Miesiąc  </span>3</span><span class="data-new"><span class="opisrubryki-new">Rok  </span>2026</span>
+</div>
+</div>
+<table><tr><td class="tytul-sekcja-blok" style="text-transform: none; font-weight: bold; font-size: 1.3em; ">
+							Lp. wiersza ewidencji w zakresie rozliczenia podatku naliczonego - <span style="font-size: 1.5em;">1</span>
+</td></tr></table>
+<table class="normalna"><tr>
+<td class="wypelniane" style="width: 20%">
+<div class="opisrubryki">Kod kraju nadania numeru, za pomocą którego dostawca lub usługodawca jest zidentyfikowany na potrzeby podatku lub podatku od wartości dodanej</div>
+<div></div>
+</td>
+<td class="wypelniane" style="width: 30%">
+<div class="opisrubryki"> Numer, za pomocą którego dostawca lub usługodawca jest zidentyfikowany na potrzeby podatku lub podatku od wartości dodanej (wyłącznie kod cyfrowo-literowy)</div>
+<div>5260001246</div>
+</td>
+<td class="wypelniane" style="width: 50%">
+<div class="opisrubryki"> Imię i nazwisko lub nazwa dostawcy lub usługodawcy</div>
+<div>Przykładowa Spółka z o.o.</div>
+</td>
+</tr></table>
+<table class="normalna"><tr>
+<td class="wypelniane" style="width: 20%">
+<div class="opisrubryki">Numer dowodu zakupu</div>
+<div>FV/2026/03/017</div>
+</td>
+<td class="wypelniane" style="width: 10%">
+<div class="opisrubryki"> Data wystawienia dowodu zakupu</div>
+<div>2026-03-09</div>
+</td>
+<td class="wypelniane" style="width: 10%">
+<div class="opisrubryki">Data otrzymania dowodu zakupu</div>
+<div>2026-03-10</div>
+</td>
+</tr></table>
+<table class="normalna"><tr><td class="wypelniane">
+<div class="opisrubryki">Numer identyfikujący fakturę w Krajowym Systemie e-Faktur</div>5260001246-20260309-123ABC-456DEF-7E</td></tr></table>
+<table class="normalna"><tr>
+<td class="wypelniane" style="width: 30%">
+<div class="opisrubryki">Oznaczenie dowodu zakupu</div>
+<div></div>
+</td>
+<td class="wypelniane" style="width: 20%">
+<div class="opisrubryki">Oznaczenie dotyczące podatku naliczonego z tytułu importu towarów, w tym importu towarów rozliczanego zgodnie z art. 33a ustawy</div>
+<p style="text-align: center"></p>
+</td>
+</tr></table>
+<table class="normalna">
+<tr>
+<td class="puste"></td>
+<td class="niewypelniane" style="text-align: center; width: 25%">Kwota</td>
+</tr>
+<tr>
+<td class="niewypelnianeopisy">Wartość netto wynikająca z nabycia towarów i usług zaliczanych u podatnika do środków trwałych</td>
+<td class="wypelniane">
+<div class="opisrubryki">K_40</div>
+<div class="kwota">20000 zł, 00 gr
+      </div>
+</td>
+</tr>
+<tr>
+<td class="niewypelnianeopisy">Wysokość podatku naliczonego przysługująca do odliczenia z podstaw określonych w art. 86 ust. 2 ustawy, na warunkach określonych w ustawie wynikająca z nabycia towarów i usług zaliczanych u podatnika do środków trwałych</td>
+<td class="wypelniane">
+<div class="opisrubryki">K_41</div>
+<div class="kwota">4600 zł, 00 gr
+      </div>
+</td>
+</tr>
+<tr>
+<td class="niewypelnianeopisy">Wysokość podatku naliczonego wynikająca z korekt podatku naliczonego, o których mowa w art. 90a-90c oraz art. 91 ustawy, z tytułu nabycia pozostałych towarów i usług</td>
+<td class="wypelniane">
+<div class="opisrubryki">K_45</div>
+<div class="kwota">-30 zł, 00 gr
+      </div>
+</td>
+</tr>
+<tr>
+<td class="niewypelnianeopisy">Wysokość podatku naliczonego wynikająca z korekty podatku naliczonego, o której mowa w art. 89b ust. 1 ustawy</td>
+<td class="wypelniane">
+<div class="opisrubryki">K_46</div>
+<div class="kwota">-20 zł, 00 gr
+      </div>
+</td>
+</tr>
+<tr>
+<td class="niewypelnianeopisy">Wysokość podatku naliczonego wynikająca z korekty podatku naliczonego, o której mowa w art. 89b ust. 4 ustawy</td>
+<td class="wypelniane">
+<div class="opisrubryki">K_47</div>
+<div class="kwota">40 zł, 00 gr
+      </div>
+</td>
+</tr>
+</table>
+<table><tr><td class="tytul-sekcja-blok" style="text-transform: none; font-weight: bold; font-size: 1.3em; ">
+							Lp. wiersza ewidencji w zakresie rozliczenia podatku naliczonego - <span style="font-size: 1.5em;">2</span>
+</td></tr></table>
+<table class="normalna"><tr>
+<td class="wypelniane" style="width: 20%">
+<div class="opisrubryki">Kod kraju nadania numeru, za pomocą którego dostawca lub usługodawca jest zidentyfikowany na potrzeby podatku lub podatku od wartości dodanej</div>
+<div></div>
+</td>
+<td class="wypelniane" style="width: 30%">
+<div class="opisrubryki"> Numer, za pomocą którego dostawca lub usługodawca jest zidentyfikowany na potrzeby podatku lub podatku od wartości dodanej (wyłącznie kod cyfrowo-literowy)</div>
+<div>brak</div>
+</td>
+<td class="wypelniane" style="width: 50%">
+<div class="opisrubryki"> Imię i nazwisko lub nazwa dostawcy lub usługodawcy</div>
+<div>Rolnik ryczałtowy</div>
+</td>
+</tr></table>
+<table class="normalna"><tr>
+<td class="wypelniane" style="width: 20%">
+<div class="opisrubryki">Numer dowodu zakupu</div>
+<div>VAT RR 3/2026</div>
+</td>
+<td class="wypelniane" style="width: 10%">
+<div class="opisrubryki"> Data wystawienia dowodu zakupu</div>
+<div>2026-03-20</div>
+</td>
+<td class="wypelniane" style="width: 10%">
+<div class="opisrubryki">Data otrzymania dowodu zakupu</div>
+<div></div>
+</td>
+</tr></table>
+<table class="normalna"><tr><td class="wypelniane">
+<div class="opisrubryki">Numer identyfikujący fakturę w Krajowym Systemie e-Faktur</div>
+<input type="checkbox" checked disabled>Faktura, o której mowa w art. 106nf ust. 1 ustawy, która na dzień złożenia ewidencji nie posiada numeru identyfikującego tę fakturę w Krajowym Systemie e-Faktur
+					</td></tr></table>
+<table class="normalna"><tr>
+<td class="wypelniane" style="width: 30%">
+<div class="opisrubryki">Oznaczenie dowodu zakupu</div>
+<div>
+							VAT_RR - Faktura VAT RR potwierdzająca nabycie produktów rolnych lub usług rolniczych i faktura VAT RR KOREKTA.
+						</div>
+</td>
+<td class="wypelniane" style="width: 20%">
+<div class="opisrubryki">Oznaczenie dotyczące podatku naliczonego z tytułu importu towarów, w tym importu towarów rozliczanego zgodnie z art. 33a ustawy</div>
+<p style="text-align: center"></p>
+</td>
+</tr></table>
+<table class="normalna">
+<tr>
+<td class="puste"></td>
+<td class="niewypelniane" style="text-align: center; width: 25%">Kwota</td>
+</tr>
+<tr>
+<td class="niewypelnianeopisy">Kwota nabycia towarów i usług nabytych od innych podatników dla bezpośredniej korzyści turysty, a także nabycia towarów używanych, dzieł sztuki, przedmiotów kolekcjonerskich i antyków związanych ze sprzedażą opodatkowaną na zasadzie marży zgodnie z art. 120 ustawy</td>
+<td class="wypelniane">
+<div class="opisrubryki">ZakupVAT_Marza</div>
+<div class="kwota">210 zł, 00 gr
+      </div>
+</td>
+</tr>
+</table>
+<h3 class="tytul-sekcja-blok"><b>SUMA PODATKU NALICZONEGO</b></h3>
+<table class="normalna">
+<tr>
+<td class="niewypelnianeopisy" style="width: 75%">
+<b>Liczba wierszy ewidencji w zakresie rozliczenia podatku naliczonego, w okresie którego dotyczy JPK.</b><br> Jeżeli ewidencja nie zawiera wierszy należy wykazać 0</td>
+<td class="wypelniane"><div class="kwota">2</div></td>
+</tr>
+<tr>
+<td class="niewypelnianeopisy">
+<b>Razem kwota podatku naliczonego do odliczenia</b><br> - suma kwot z K_41, K_43, K_44, K_45, K_46, K_47. Jeżeli w ewidencji nie wypełniono żadnego ze wskazanych elementów, wówczas należy wykazać 0.00</td>
+<td class="wypelniane">
+<br><div class="kwota">4590 zł, 00 gr
+      </div>
+</td>
+</tr>
+</table>
+</div></body>
+</html>

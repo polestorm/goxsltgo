@@ -15,6 +15,7 @@ FA(3), FA(2) i VAT-UE(5) dają wynik równy wyroczni we wszystkich trzech warstw
 | `xsl:copy` elementu, który dziedziczy deklarację przestrzeni nazw po przodku | XSLT 7.5: kopiowane są węzły przestrzeni nazw elementu, także dziedziczone | kopiuje tylko deklaracje z samego elementu | kopiuje wszystkie; zapis dokłada `xmlns:p` |
 | liczba `123456789012` zamieniana na napis | XPath 4.2: zapis dziesiętny bez wykładnika | `1.23456789012e+11` | `123456789012` |
 | `1 div 3` zamieniane na napis | XPath 4.2: tyle cyfr, ile trzeba do jednoznacznego odróżnienia od sąsiednich liczb IEEE 754 | 15 cyfr: `0.333333333333333` | `0.3333333333333333` |
+| element wynikowy z arkusza (literal result element) wewnątrz instrukcji (`xsl:if`, `xsl:choose`, `xsl:for-each`, `xsl:element`, po `xsl:variable`), gdy przestrzeń nazw z arkusza nie jest zadeklarowana u przodka w wyniku *(dopisane 2026-12-07)* | XSLT 7.1.1: element dostaje węzły przestrzeni nazw elementu z arkusza (poza przestrzenią XSLT i wykluczonymi) | deklaruje je tylko elementom stojącym wprost w `xsl:template`; w pozostałych pomija | deklaruje wszystkie; zapis dokłada `xmlns:p` |
 
 Dodatkowo goxsltgo jest surowszy w jednym miejscu: nieznany element w przestrzeni nazw XSLT w treści szablonu
 (`<xsl:frobnicate/>`) to błąd kompilacji `xslt-stylesheet`, a `xsltproc` wypisuje komunikat i kończy z kodem 0
@@ -36,6 +37,13 @@ obsługuje).
    etap B.
 
 ## Skutki
+
+- *(2026-12-07, po dodaniu próbek PIT-11(29) i JPK_V7M(3))* Piąta różnica występuje w korpusie: w PIT-11(29)
+  z załącznikiem PIT-R szablon `NaglowekTytulowy` z głównego `styl.xsl` (z `xmlns:tns`) tworzy `div class="prawne"`
+  w `xsl:if` wewnątrz załącznika, gdzie przodek w wyniku nie deklaruje `tns`. goxsltgo dopisuje
+  `xmlns:tns="…"` na tym elemencie, `xsltproc` nie. Próbka `pit-11-29/korekta-nierezydent` jest w
+  `testdata/samples/differences.tsv`: testy przyjmują wynik równy wyroczni po usunięciu dokładnie jednej takiej
+  wstawki w każdej warstwie. Widoczny tekst i drzewo strony (bez atrybutów `xmlns`) są takie same.
 
 - Wynik goxsltgo może się różnić od `xsltproc` dla arkuszy spoza korpusu, które używają powyższych konstrukcji;
   różnice są udokumentowane i mają test.

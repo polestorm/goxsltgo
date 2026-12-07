@@ -59,7 +59,8 @@ func TestNormalizeLayer3(t *testing.T) {
 }
 
 // TestOursAgrees: goxsltgo z kopii roboczej przechodzi wszystkie cztery porównania na każdej próbce,
-// czyli adapter i porównania nie zaniżają wyniku.
+// czyli adapter i porównania nie zaniżają wyniku. Wyjątek to próbki z testdata/samples/differences.tsv
+// (ADR 0003): tekst i drzewo muszą się zgadzać, a warstwy 3 i 2 różnić tylko wymienionymi wstawkami.
 func TestOursAgrees(t *testing.T) {
 	samples, forms, err := loadSamples("../..")
 	if err != nil {
@@ -69,10 +70,44 @@ func TestOursAgrees(t *testing.T) {
 	for _, f := range forms {
 		st.wrappers[wrapperURI(f.dir)] = wrapper(f.style)
 	}
+	diffs, err := loadDifferences("../..")
+	if err != nil {
+		t.Fatal(err)
+	}
 	for _, s := range samples {
 		r := measure(candidates[0], st, s, 1)
-		if !(r.text && r.dom && r.layer3 && r.layer2) || r.err != "" {
-			t.Errorf("%s/%s: %+v", s.form, s.name, r)
+		d, listed := diffs[s.form+"/"+s.name]
+		if !listed {
+			if !(r.text && r.dom && r.layer3 && r.layer2) || r.err != "" {
+				t.Errorf("%s/%s: %+v", s.form, s.name, r)
+			}
+			continue
+		}
+		if !(r.text && r.dom) || r.err != "" {
+			t.Errorf("%s/%s (listed difference): %+v", s.form, s.name, r)
+		}
+		for _, l := range []struct {
+			uri, layer string
+			want       []byte
+			norm       bool
+		}{
+			{s.styleURI, "layer 3", s.want3, true}, {wrapperURI(s.form), "layer 2", s.want2, false},
+		} {
+			tr, err := candidates[0].compile(st, l.uri)
+			if err != nil {
+				t.Fatal(err)
+			}
+			got, err := tr(s.src)
+			if err != nil {
+				t.Fatal(err)
+			}
+			want := l.want
+			if l.norm {
+				got, want = normalize(got), normalize(want)
+			}
+			if n, ok := equalWithInserts(got, want, d.insert); !ok || n != d.count {
+				t.Errorf("%s/%s %s: %d inserts of %q, want %d; equal otherwise: %v", s.form, s.name, l.layer, n, d.insert, d.count, ok)
+			}
 		}
 	}
 }
