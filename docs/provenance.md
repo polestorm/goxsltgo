@@ -1,0 +1,29 @@
+# Rodowód
+
+## Źródła, z których piszemy
+
+- W3C, *XSL Transformations (XSLT) Version 1.0*, Recommendation 16 November 1999 (z erratą).
+- W3C, *XML Path Language (XPath) Version 1.0*, Recommendation 16 November 1999 (z erratą).
+- W3C, *Namespaces in XML*; *XML 1.0* — przez `goxmlgo`.
+- HTML 4.01 — reguły serializacji `method="html"` (sekcja 16.2 XSLT 1.0).
+- Arkusze i schematy MF z CRD (`crd.gov.pl`) — **dane testowe**, nie kod do naśladowania.
+
+## Uruchamiane jako czarna skrzynka (pomiar 2026-12-07)
+
+- `xsltproc` z macOS (libxml 20913, libxslt 10135, libexslt 820) — wyrocznia, `tools/oracle`;
+- `xmllint` (libxml 20913) — walidacja próbek schematem `schemat.xsd`.
+
+Próbki: `testdata/samples/fa3/` to faktury z `goksefgo/testdata/*.golden.xml` (własne dane testowe rodziny)
+z danymi podmiotów zamienionymi na fikcyjne przed pierwszym commitem (NIP-y 1234567890/1234567891 i REGON
+123456789 mają błędną sumę kontrolną, więc nie należą do nikogo; adresy, e-maile `example.com`, rachunek), `fa2/` to ich przepisanie na FA(2), `vat-ue5/` napisana ręcznie w tej sesji.
+
+## Implementacji nie czytamy
+
+Wolno je uruchamiać jako czarną skrzynkę (wyrocznia, porównanie wyników i szybkości); kodu źródłowego, testów
+wewnętrznych ani dokumentacji projektowej nie czytamy i nie kopiujemy:
+
+- libxslt / libxml2 (`xsltproc`) i nakładki Go na nie (cgo);
+- Saxon, Xalan (Java i C++), MSXML / System.Xml.Xsl (.NET);
+- biblioteki XPath / XSLT w Go (np. pakiety XPath dla `encoding/xml` i podobne) — lista do uzupełnienia przy
+  porównaniu z konkurencją w etapie A;
+- implementacje XSLT w przeglądarkach (Blink, Gecko, WebKit).

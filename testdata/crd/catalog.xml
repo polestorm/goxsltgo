@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<!-- Maps CRD URLs to the local corpus copies, so xsltproc runs offline with the nonet option. -->
+<catalog xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog">
+  <rewriteURI uriStartString="http://crd.gov.pl/" rewritePrefix="crd.gov.pl/"/>
+  <rewriteURI uriStartString="https://crd.gov.pl/" rewritePrefix="crd.gov.pl/"/>
+  <rewriteSystem systemIdStartString="http://crd.gov.pl/" rewritePrefix="crd.gov.pl/"/>
+</catalog>

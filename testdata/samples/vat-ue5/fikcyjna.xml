@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Fikcyjna informacja VAT-UE(5) do testów goxsltgo; dane wymyślone. -->
+<Deklaracja xmlns="http://crd.gov.pl/wzor/2021/01/12/10293/" xmlns:etd="http://crd.gov.pl/xml/schematy/dziedzinowe/mf/2020/03/11/eD/DefinicjeTypy/">
+  <Naglowek>
+    <KodFormularza kodSystemowy="VAT-UE (5)" wersjaSchemy="2-0E">VAT-UE</KodFormularza>
+    <WariantFormularza>5</WariantFormularza>
+    <Rok>2026</Rok>
+    <Miesiac>11</Miesiac>
+    <CelZlozenia>1</CelZlozenia>
+    <KodUrzedu>1471</KodUrzedu>
+  </Naglowek>
+  <Podmiot1 rola="Podatnik">
+    <etd:OsobaNiefizyczna>
+      <etd:NIP>1234567891</etd:NIP>
+      <etd:PelnaNazwa>Przykładowa Spółka z o.o.</etd:PelnaNazwa>
+    </etd:OsobaNiefizyczna>
+  </Podmiot1>
+  <PozycjeSzczegolowe>
+    <Grupa1>
+      <P_Da>DE</P_Da>
+      <P_Db>123456789</P_Db>
+      <P_Dc>12500</P_Dc>
+      <P_Dd>1</P_Dd>
+    </Grupa1>
+    <Grupa2>
+      <P_Na>FR</P_Na>
+      <P_Nb>12345678901</P_Nb>
+      <P_Nc>3400</P_Nc>
+      <P_Nd>2</P_Nd>
+    </Grupa2>
+    <Grupa3>
+      <P_Ua>CZ</P_Ua>
+      <P_Ub>12345678</P_Ub>
+      <P_Uc>800</P_Uc>
+    </Grupa3>
+  </PozycjeSzczegolowe>
+  <Pouczenie>1</Pouczenie>
+</Deklaracja>

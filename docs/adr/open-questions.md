@@ -1,0 +1,30 @@
+# Pytania otwarte
+
+1. **Czy Aplikacja Podatnika MF pokazuje FA(3) arkuszem `styl.xsl` z CRD**, czy własnym generatorem? (Od tego
+   zależy, czy „wygląd jak w Aplikacji Podatnika” = wynik tego arkusza.) — sprawdzić porównaniem wyglądu,
+   bez czytania cudzego kodu. *(2026-12-07: nadal otwarte.)*
+2. **Czy arkusz FA(3) zawiera kod QR** (KOD I / KOD II)? Jeśli nie — wywołujący (ksefbridge, xml.pro) dokłada go
+   do wyniku HTML; czy przez parametr arkusza, czy przez wstawienie po transformacji.
+   *(2026-12-07, pomiar: arkusz FA(3) nie ma kodu QR ani parametru na wstawkę — wywołujący wstawia go po
+   transformacji; miejsce wstawienia do ustalenia w ksefbridge/xml.pro.)*
+3. **Które inne wzory CRD** mają `styl.xsl` i są potrzebne xml.pro (JPK, e-Deklaracje, FA(2))? — lista do korpusu. *(2026-12-07: korpus ma FA(3), FA(2), JPK_V7M(3), PIT-11(29),
+   VAT-UE(5); wszystkie mieszczą się w zakresie FA(3) plus kilka tanich funkcji. Decyzja właściciela z 2026-12-07:
+   biblioteka nie trafia na razie do xml.pro; punktem odniesienia jest urzędowy arkusz faktur KSeF — ADR 0001,
+   pkt 7–8. Zamknięte.)*
+4. **Czy wynik HTML arkuszy CRD da się wydrukować `gopdfgo/htmlpdf`** (CSS, tabele, podziały stron), czy potrzeba
+   zmian w `gopdfgo`? *(2026-12-07: drukuje bez zmian; szeroka tabela wierszy FA(3) wychodzi poza A4 w pionie —
+   decyzja o wydruku poziomym po stronie wywołującego; arkusze chcą czcionki Arial lub zamiennika.)*
+5. **Zestaw testów zgodności XSLT 1.0 / XPath 1.0**: który (OASIS, W3C), na jakiej licencji, czy można go trzymać
+   w repozytorium, czy przez manifest.
+6. **Nazwa i publikacja**: `goxsltgo` (zgodnie z rodziną); repozytorium prywatne czy publiczne od v0.1.
+7. **Priorytet względem innych prac** — moduł nie blokuje ksefbridge (`ksefview` spełnia wymogi prawne).
+   *(2026-12-07: biblioteka samodzielna, bez dołączania do xml.pro; ksefbridge ewentualnie — ADR 0001, pkt 8.)*
+8. **Próbki `fa3/` z `goksefgo`** (repozytorium prywatne, bez pliku `LICENSE`): czy fikcyjne faktury
+   `*.golden.xml` mogą trafić do publicznego `goxsltgo` na Apache 2.0? Te same dane w `fa2/` (przepisane).
+   Do decyzji właściciela przed upublicznieniem. *(2026-12-07, właściciel: „jeśli faktury mają fikcyjne dane, to
+   ok, przed upublicznieniem jeszcze będziemy sprawdzać”. Uwaga z przeglądu próbek: sprzedawca to „XML.PRO
+   sp. z o.o.” z NIP 9522290444 i `kontakt@xml.pro`, a NIP nabywcy 5260250274 bywa podawany jako NIP MF — to mogą
+   być dane realnych podmiotów. Za zgodą właściciela zamienione na fikcyjne przed pierwszym commitem — także KRS,
+   REGON, rachunek, VAT UE, `SystemInfo`. Przed upublicznieniem: ponowny przegląd.)*
+9. **Porównanie z wyrocznią a wcięcia**: `indent="yes"` w libxslt dokłada wcięcia według własnej heurystyki. Czy
+   kryterium v0.1 to równość po normalizacji białych znaków między znacznikami (propozycja), czy co do bajtu?

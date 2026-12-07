@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Faktura xmlns="http://crd.gov.pl/wzor/2025/06/25/13775/">
+  <Naglowek>
+    <KodFormularza kodSystemowy="FA (3)" wersjaSchemy="1-0E">FA</KodFormularza>
+    <WariantFormularza>3</WariantFormularza>
+    <DataWytworzeniaFa>2026-11-12T12:30:00Z</DataWytworzeniaFa>
+    <SystemInfo>System testowy</SystemInfo>
+  </Naglowek>
+  <Podmiot1>
+    <DaneIdentyfikacyjne>
+      <NIP>1234567890</NIP>
+      <Nazwa>Sprzedawca Przykładowy sp. z o.o.</Nazwa>
+    </DaneIdentyfikacyjne>
+    <Adres>
+      <KodKraju>PL</KodKraju>
+      <AdresL1>ul. Wzorcowa 3</AdresL1>
+      <AdresL2>00-003 Warszawa</AdresL2>
+    </Adres>
+    <DaneKontaktowe>
+      <Email>sprzedawca@example.com</Email>
+    </DaneKontaktowe>
+  </Podmiot1>
+  <Podmiot2>
+    <DaneIdentyfikacyjne>
+      <NIP>1234567891</NIP>
+      <Nazwa>Przykładowa Firma sp. z o.o.</Nazwa>
+    </DaneIdentyfikacyjne>
+    <Adres>
+      <KodKraju>PL</KodKraju>
+      <AdresL1>ul. Testowa 5</AdresL1>
+      <AdresL2>00-005 Warszawa</AdresL2>
+    </Adres>
+    <DaneKontaktowe>
+      <Email>faktury@example.com</Email>
+    </DaneKontaktowe>
+    <JST>2</JST>
+    <GV>2</GV>
+  </Podmiot2>
+  <Fa>
+    <KodWaluty>PLN</KodWaluty>
+    <P_1>2026-11-12</P_1>
+    <P_1M>Warszawa</P_1M>
+    <P_2>FS/2026/11/0003</P_2>
+    <P_6>2026-11-12</P_6>
+    <P_13_7>85.00</P_13_7>
+    <P_15>85.00</P_15>
+    <Adnotacje>
+      <P_16>2</P_16>
+      <P_17>2</P_17>
+      <P_18>2</P_18>
+      <P_18A>2</P_18A>
+      <Zwolnienie>
+        <P_19>1</P_19>
+        <P_19A>art. 43 ust. 1 pkt 37 ustawy o VAT</P_19A>
+      </Zwolnienie>
+      <NoweSrodkiTransportu>
+        <P_22N>1</P_22N>
+      </NoweSrodkiTransportu>
+      <P_23>2</P_23>
+      <PMarzy>
+        <P_PMarzyN>1</P_PMarzyN>
+      </PMarzy>
+    </Adnotacje>
+    <RodzajFaktury>VAT</RodzajFaktury>
+    <FaWiersz>
+      <NrWierszaFa>1</NrWierszaFa>
+      <P_7>Pakiet „Sprawozdawczość finansowa” (1 NIP, 300 MB) — 1 miesiąc</P_7>
+      <P_8A>usł.</P_8A>
+      <P_8B>1</P_8B>
+      <P_9B>80.00</P_9B>
+      <P_11A>80.00</P_11A>
+      <P_12>zw</P_12>
+    </FaWiersz>
+    <FaWiersz>
+      <NrWierszaFa>2</NrWierszaFa>
+      <P_7>Dodatkowe 100 MB miejsca — 1 miesiąc</P_7>
+      <P_8A>usł.</P_8A>
+      <P_8B>1</P_8B>
+      <P_9B>5.00</P_9B>
+      <P_11A>5.00</P_11A>
+      <P_12>zw</P_12>
+    </FaWiersz>
+    <Platnosc>
+      <Zaplacono>1</Zaplacono>
+      <DataZaplaty>2026-11-12</DataZaplaty>
+      <PlatnoscInna>1</PlatnoscInna>
+      <OpisPlatnosci>Płatność online</OpisPlatnosci>
+    </Platnosc>
+  </Fa>
+  <Stopka>
+    <Rejestry>
+      <PelnaNazwa>Sprzedawca Przykładowy sp. z o.o.</PelnaNazwa>
+      <KRS>0000000001</KRS>
+      <REGON>123456789</REGON>
+    </Rejestry>
+  </Stopka>
+</Faktura>

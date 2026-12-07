@@ -1,0 +1,22 @@
+# Wzory CRD z arkuszem styl.xsl, z których składa się korpus goxsltgo.
+# Każdy wiersz: adres pliku; crdfetch pobiera go razem z zależnościami.
+# FA(3) — faktura KSeF, cel pierwszego zastosowania
+http://crd.gov.pl/wzor/2025/06/25/13775/styl.xsl
+http://crd.gov.pl/wzor/2025/06/25/13775/schemat.xsd
+http://crd.gov.pl/wzor/2025/06/25/13775/wyroznik.xml
+# FA(2) — poprzednia struktura faktury
+http://crd.gov.pl/wzor/2023/06/29/12648/styl.xsl
+http://crd.gov.pl/wzor/2023/06/29/12648/schemat.xsd
+http://crd.gov.pl/wzor/2023/06/29/12648/wyroznik.xml
+# JPK_V7M(3) — JPK z deklaracją VAT
+http://crd.gov.pl/wzor/2025/12/19/14090/styl.xsl
+http://crd.gov.pl/wzor/2025/12/19/14090/schemat.xsd
+http://crd.gov.pl/wzor/2025/12/19/14090/wyroznik.xml
+# PIT-11(29) — e-Deklaracja z załącznikami (ORD-ZU, PIT-R)
+http://crd.gov.pl/wzor/2022/11/09/11890/styl.xsl
+http://crd.gov.pl/wzor/2022/11/09/11890/schemat.xsd
+http://crd.gov.pl/wzor/2022/11/09/11890/wyroznik.xml
+# VAT-UE(5) — mała e-Deklaracja
+http://crd.gov.pl/wzor/2021/01/12/10293/styl.xsl
+http://crd.gov.pl/wzor/2021/01/12/10293/schemat.xsd
+http://crd.gov.pl/wzor/2021/01/12/10293/wyroznik.xml

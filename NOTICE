@@ -1,0 +1,13 @@
+goxsltgo
+Copyright 2026 Michał Głębowski
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Test data by other authors is not covered by the licence of goxsltgo:
+
+- testdata/crd/crd.gov.pl/: stylesheets (styl.xsl), schemas and code lists published by the Polish Ministry of
+  Finance in the Central Repository of Templates (Centralne Repozytorium Wzorów, https://crd.gov.pl/). They are
+  official documents, copied unchanged; addresses, dates and SHA-256 checksums are in testdata/crd/manifest.tsv,
+  and tools/crdfetch downloads and checks them again.
+- testdata/oracle/: outputs of xsltproc (libxslt) for the samples in testdata/samples, produced by tools/oracle
+  and used as expected results. No libxslt code is included.
