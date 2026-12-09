@@ -23,5 +23,6 @@ the API (with an ADR).
   and transforms about 14% faster (docs/testing.md). New error codes `xpath-limit-*` report the limits of
   goxpathgo (docs/errors.md).
 - goxpathgo `ad8c2ac`: `//T[predicate]` is evaluated in one step; FA(3) transforms about 31% faster again.
+- goxpathgo v0.1.0, its first release; the XPath code is that of `842f29c`, used before.
 - `tools/compare`: comparison with the other pure-Go XSLT processors on the CRD corpus; method in
   docs/methodology.md, results in docs/results/compare.md.

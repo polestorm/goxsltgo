@@ -33,3 +33,27 @@ fuzzing stations.
 | `FuzzCompileEval` (`internal/xpath`) | owner's Mac (darwin/arm64) | 2026-12-07 | 41 s | 2 | 0.02 | 3 990 296 | 577 | 0 |
 | `FuzzCompile` (`./xslt`) | owner's Mac (darwin/arm64) | 2026-12-07 | 40 s | 2 | 0.02 | 3 077 216 | 147 | 0 |
 | `FuzzTransformFA3` (`./xslt`) | owner's Mac (darwin/arm64) | 2026-12-07 | 31 s | 2 | 0.02 | 646 593 | 2 | 0 |
+
+Campaign on commit `d25f936`, before the move to goxpathgo, with goxsltgo's own copy of XPath in
+`internal/xpath`. It was queued as the release campaign and kept running after ADR 0004, so it is not one: the code
+it tested is no longer in the library, though `internal/xpath` moved to goxpathgo almost unchanged. The three
+fuzzers ran at once on M6, 2 processes each. Test binary built with `-fuzz` (the logs start with `gathering
+baseline coverage`), Go 1.26.6.
+
+| Fuzzer | Station | Date | Wall clock | Processes | Core hours | Execs | New inputs | Failures |
+|---|---|---|---|---|---|---|---|---|
+| `FuzzCompileEval` (`internal/xpath`) | M6 (darwin/arm64) | 2026-12-08 05:36–17:36 | 12 h | 2 | 24.0 | 4 987 025 395 | 1347 | 0 |
+| `FuzzCompile` (`./xslt`) | M6 (darwin/arm64) | 2026-12-08 05:36–17:36 | 12 h | 2 | 24.0 | 2 640 702 248 | 712 | 0 |
+| `FuzzTransformFA3` (`./xslt`) | M6 (darwin/arm64) | 2026-12-08 05:36–17:36 | 12 h | 2 | 24.0 | 1 897 858 221 | 858 | 0 |
+
+Campaign on commit `d39f6ce`: goxsltgo on goxpathgo `842f29c`, whose `./xpath` code is the code that goxpathgo
+v0.1.0 released after its own campaign on `d52b269` (see the goxpathgo test log). Queued on M6 and moved to pgx2
+before it started, then run outside pgx2's night window at the owner's request (2026-12-08). Both fuzzers ran at
+once, 9 processes each, 18 in all; on pgx2 only the 10 fast cores count, so core hours are wall clock × processes
+× 10/18. Test binary built with `-fuzz`, Go 1.26.6. Fuzz caches of all three jobs removed after the campaigns; no
+failing input, so nothing was added to `testdata/fuzz`.
+
+| Fuzzer | Station | Date | Wall clock | Processes | Core hours | Execs | New inputs | Failures |
+|---|---|---|---|---|---|---|---|---|
+| `FuzzCompile` (`./xslt`) | pgx2 (linux/arm64, GB10) | 2026-12-08 10:35–15:23 | 4 h 48 min | 9 | 24.0 | 2 832 466 218 | 953 | 0 |
+| `FuzzTransformFA3` (`./xslt`) | pgx2 (linux/arm64, GB10) | 2026-12-08 10:35–15:23 | 4 h 48 min | 9 | 24.0 | 2 091 897 946 | 872 | 0 |

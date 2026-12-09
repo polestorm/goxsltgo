@@ -113,8 +113,9 @@ A compiled `*Stylesheet` can be reused. Limits: `Options.MaxDepth` (template nes
 v0.1 is in progress and not released. The stylesheets for KSeF FA(3) and FA(2), VAT-UE(5), PIT-11(29) and
 JPK_V7M(3) give the same output as xsltproc in all three layers of [ADR 0002](docs/adr/0002-oracle-comparison-layers.md): the result tree
 and the HTML byte for byte, and the indented HTML after whitespace normalization, except the one
-difference that ADR 0003 records. Fuzzing so far: short local runs
-only; the release campaign runs on the fuzzing stations ([docs/test-log.md](docs/test-log.md)).
+difference that ADR 0003 records. Fuzzing of the current code (commit `d39f6ce`, XPath from goxpathgo):
+24 core hours for each of the two fuzzers, `FuzzCompile` and `FuzzTransformFA3`, longest run 4 h 48 min by the
+clock, no failure; XPath itself is fuzzed in goxpathgo ([docs/test-log.md](docs/test-log.md)).
 
 ## The test corpus
 

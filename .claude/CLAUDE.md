@@ -11,10 +11,10 @@ i tam zapisz prace: oba etapy, oraz pomiar na początek”). **Stan (2026-12-07)
 (`polestorm/goxsltgo`). ADR 0001–0003 przyjęte (0003: rekomendacja W3C zamiast `xsltproc`, decyzja z 2026-12-07).
 Porównanie z konkurencją zrobione (`tools/compare`, `docs/methodology.md`, `docs/results/compare.md`; ostatni pomiar
 2026-12-07 na `d582e15`, 20 próbek).
-XPath i model danych pochodzą z modułu `goxpathgo` (ADR 0004, `../goxpathgo`, przejście 2026-12-07, dziś `842f29c`;
-fragment drzewa wyniku to dokument `Opaque`); v0.1.0 czeka na goxpathgo v0.1.0. Dopóki `goxpathgo` jest
-prywatne, CI na GitHubie nie pobierze zależności.
-Kampania `goxsltgo-d25f936` na M6 nie jest już kampanią wydania.
+XPath i model danych pochodzą z modułu `goxpathgo` (ADR 0004, `../goxpathgo`, przejście 2026-12-07, od 2026-12-09
+wydanie v0.1.0; fragment drzewa wyniku to dokument `Opaque`). Dopóki `goxpathgo` jest prywatne, CI na GitHubie
+nie pobierze zależności. Kampania fuzzingu kodu na goxpathgo: `d39f6ce` na pgx2, 2 × 24 h rdzenia, bez błędów
+(`docs/test-log.md`); kampania `d25f936` dotyczyła dawnej własnej kopii XPath.
 Korpus: `testdata/crd/` (manifest + `tools/crdfetch`), wyrocznia: `testdata/oracle/` (`tools/oracle`, `xsltproc`).
 
 ## Po co
@@ -24,7 +24,9 @@ Korpus: `testdata/crd/` (manifest + `tools/crdfetch`), wyrocznia: `testdata/orac
   z arkusza MF i wygląda inaczej niż wizualizacja MF. Procesor XSLT dałby wygląd z oficjalnego `styl.xsl`.
 - **Punkt odniesienia: urzędowy `styl.xsl` faktur KSeF** (FA(3), razem z nim FA(2)) — decyzja właściciela
   z 2026-12-07 (ADR 0001, pkt 7–8). Biblioteka jest samodzielna: **na razie nie dołączamy jej do xml.pro**,
-  ewentualnie trafi do ksefbridge (bez przesądzenia). Inne wzory CRD w korpusie (JPK, e-Deklaracje) to testy
+  ewentualnie trafi do ksefbridge (bez przesądzenia). **Decyzja właściciela z 2026-12-08:** wizualizacja według
+  `styl.xsl` MF trafia do programu końcowego (np. ksefbridge jako opcja obok `ksefview`), nie do goksefgo, które
+  zostaje bez zależności; arkusz MF nie rysuje KOD I ani numeru KSeF, więc kopia dla nabywcy zostaje przy `ksefview`. Inne wzory CRD w korpusie (JPK, e-Deklaracje) to testy
   dodatkowe, nieblokujące.
 - Procesory XSLT w czystym Go **istnieją** (sprawdzone 2026-12-07): `go-xslt/xslt` i jego odpowiednik
   `go-ruby-xslt/xslt` (XSLT 1.0), `knroy/go-xml` (XSLT 2.0/3.0; bieżąca wersja główna to moduł `/v2`),
