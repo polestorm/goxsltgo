@@ -15,7 +15,8 @@
    zmian w `gopdfgo`? *(2026-12-07: drukuje bez zmian; szeroka tabela wierszy FA(3) wychodzi poza A4 w pionie —
    decyzja o wydruku poziomym po stronie wywołującego; arkusze chcą czcionki Arial lub zamiennika.)*
 5. **Zestaw testów zgodności XSLT 1.0 / XPath 1.0**: który (OASIS, W3C), na jakiej licencji, czy można go trzymać
-   w repozytorium, czy przez manifest.
+   w repozytorium, czy przez manifest. *(2026-12-10: rozstrzygnięte — testy `XSLT10+` z W3C `xslt30-test` przez
+   manifest i narzędzie, wyrocznia `xsltproc`, ADR 0005 pkt 3. Zamknięte.)*
 6. **Nazwa i publikacja**: `goxsltgo` (zgodnie z rodziną); repozytorium prywatne czy publiczne od v0.1.
 7. **Priorytet względem innych prac** — moduł nie blokuje ksefbridge (`ksefview` spełnia wymogi prawne).
    *(2026-12-07: biblioteka samodzielna, bez dołączania do xml.pro; ksefbridge ewentualnie — ADR 0001, pkt 8.)*

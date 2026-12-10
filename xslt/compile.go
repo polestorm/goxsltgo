@@ -35,6 +35,8 @@ type Stylesheet struct {
 	keys       map[qname][]*keyDecl // xsl:key według nazwy (§12.2)
 	// decimalFormats: xsl:decimal-format według nazwy; format domyślny ma pustą nazwę (§12.3)
 	decimalFormats map[qname]decimalFormat
+	// spaceRules: xsl:strip-space i xsl:preserve-space (§3.4)
+	spaceRules []spaceRule
 }
 
 type module struct {
@@ -323,9 +325,8 @@ func (c *compiler) declarations(m *module) error {
 				return withPlace(err, uri, el)
 			}
 		case "strip-space", "preserve-space":
-			// preserve-space bez strip-space nic nie zmienia (domyślnie zachowujemy wszystko)
-			if el.Local() == "strip-space" {
-				return c.errAt(CodeUnsupported, uri, el, "xsl:strip-space is not supported yet")
+			if err := c.spaceDecl(el, uri, m.prec); err != nil {
+				return err
 			}
 		case "key":
 			if err := c.keyDecl(el, uri); err != nil {

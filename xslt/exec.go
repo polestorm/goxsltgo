@@ -1046,7 +1046,7 @@ func (t *transform) load(uri string) (*xpath.Document, error) {
 	if err != nil {
 		return nil, &Error{Code: CodeResolve, Message: "document(): cannot load " + uri, Err: err}
 	}
-	d, err := parseXML(src, uri, t.newSeq())
+	d, err := t.s.readSource(src, uri, t.newSeq())
 	if err != nil {
 		return nil, err
 	}

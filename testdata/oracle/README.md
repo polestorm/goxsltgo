@@ -101,6 +101,7 @@ For every sample, layers 2 and 3 are equal after normalization (checked by the t
 | `sort.xsl` | `sort.xml` | exact | 0 | 510 | `adf23c60bb4ea416` |  |
 | `key.xsl` | `key.xml` | exact | 0 | 349 | `fa73d5a90a4b0530` |  |
 | `format-number.xsl` | `input.xml` | exact | 0 | 1183 | `fcde20c4970e9d32` |  |
+| `space.xsl` | `space.xml` | exact | 0 | 132 | `07fb7bb307b84e9d` |  |
 
 ## Error cases (testdata/cases/errors)
 

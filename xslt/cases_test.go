@@ -42,7 +42,7 @@ func tsvLines(t *testing.T, path string) [][]string {
 }
 
 // TestCases porównuje przypadki syntetyczne z wyrocznią xsltproc (testdata/oracle/cases).
-// REQ: OUT-006, OUT-001, OUT-002, OUT-003, OUT-004, XSL-001, XSL-002, XSL-003, XSL-004, XSL-005, XSL-006, XSL-010, XSL-011, XSL-012, XP-003, XP-004, XP-006
+// REQ: OUT-006, OUT-001, OUT-002, OUT-003, OUT-004, XSL-001, XSL-002, XSL-003, XSL-004, XSL-005, XSL-006, XSL-010, XSL-011, XSL-012, XSL-013, XP-003, XP-004, XP-006
 func TestCases(t *testing.T) {
 	for _, f := range tsvLines(t, filepath.Join("..", "testdata", "cases", "cases.tsv")) {
 		t.Run(f[0], func(t *testing.T) {

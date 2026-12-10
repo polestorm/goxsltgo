@@ -157,7 +157,7 @@ func TestErrorCatalog(t *testing.T) {
 	}
 }
 
-// TestModule: moduł zależy tylko od goxpathgo i, przez niego, od goxmlgo (ADR 0004; bez cgo sprawdza CI:
+// TestModule: moduł zależy tylko od goxpathgo i goxmlgo (ADR 0004; goxmlgo/xmlreader wprost od ADR 0005; bez cgo sprawdza CI:
 // CGO_ENABLED=0 go build).
 // REQ: API-003
 func TestModule(t *testing.T) {

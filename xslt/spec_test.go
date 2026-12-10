@@ -142,7 +142,6 @@ func TestResolverErrors(t *testing.T) {
 // REQ: XSL-007
 func TestUnsupported(t *testing.T) {
 	for _, body := range []string{
-		`<xsl:strip-space elements="*"/>`,
 		`<xsl:attribute-set name="s"/>`,
 		`<xsl:template match="/"><xsl:apply-imports/></xsl:template>`,
 		`<xsl:template match="/"><xsl:value-of select="." disable-output-escaping="yes"/></xsl:template>`,

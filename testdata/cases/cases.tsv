@@ -16,3 +16,4 @@ html-attrs.xsl	input.xml	exact
 sort.xsl	sort.xml	exact
 key.xsl	key.xml	exact
 format-number.xsl	input.xml	exact
+space.xsl	space.xml	exact

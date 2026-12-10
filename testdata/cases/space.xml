@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE doc [
+  <!ATTLIST item id ID #IMPLIED>
+]>
+<doc xmlns:p="urn:p">
+  <list>
+    <item id="i1">  </item>
+    <item id="i2"> a </item>
+    <item>
+      <sub>   </sub>
+    </item>
+  </list>
+  <keep>
+    <item>  </item>
+  </keep>
+  <p:any>
+    <p:x>  </p:x>
+    <p:y>  <![CDATA[ ]]>  </p:y>
+    <p:z>  <![CDATA[x]]>  </p:z>
+  </p:any>
+  <mixed>  <!-- c -->  <b/>  </mixed>
+</doc>

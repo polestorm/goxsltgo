@@ -1,7 +1,7 @@
 # 0005 Etap B: pełne XSLT 1.0
 
-Status: **propozycja** · 2026-12-10 (polecenie właściciela z 2026-12-10: „kontynuuj etap B”; pkt 3 i 4 czekają na
-potwierdzenie).
+Status: **przyjęta** · 2026-12-10 (polecenie właściciela z 2026-12-10: „kontynuuj etap B”; pkt 3 i 4 przyjęte
+2026-12-10: „zgoda na 3 i 4”).
 
 ## Kontekst
 
@@ -27,7 +27,7 @@ Brakuje, według kodu v0.1.0:
    2. `xsl:key` i `key()`, `generate-id()` (grupowanie metodą Muencha potrzebuje obu; **zrobione 2026-12-10**,
       XSL-011);
    3. `format-number()` i `xsl:decimal-format` (**zrobione 2026-12-10**, XSL-012);
-   4. `xsl:strip-space` i `xsl:preserve-space`;
+   4. `xsl:strip-space` i `xsl:preserve-space` (**zrobione 2026-12-10**, XSL-013);
    5. `xsl:apply-imports`, `xsl:attribute-set` z `use-attribute-sets`, `xsl:namespace-alias`;
    6. pełne `xsl:number`;
    7. `disable-output-escaping`, `cdata-section-elements`, kodowania, `doctype-*` dla `xml`, wcięcia;
@@ -45,8 +45,8 @@ Brakuje, według kodu v0.1.0:
 3. **Zestaw zgodności (pytanie otwarte nr 5).** Proponuję testy z zestawu W3C `xslt30-test`
    (https://github.com/w3c/xslt30-test) oznaczone jako `XSLT10+`, ok. 2040 przypadków (zliczenie 2026-12-10 na
    commicie `fddf1cf`). Repozytorium nie ma pliku licencji; W3C wydaje zestawy testów na swojej licencji zestawów
-   testów i na licencji BSD z trzema klauzulami (https://www.w3.org/copyright/test-suites-licenses/) — do
-   potwierdzenia przez właściciela przed użyciem. Sposób:
+   testów i na licencji BSD z trzema klauzulami (https://www.w3.org/copyright/test-suites-licenses/); właściciel
+   przyjął to 2026-12-10. Sposób:
    - manifest z adresem, przypiętym commitem i sumami SHA-256 oraz narzędzie, które pobiera tylko wybrane pliki
      (jak `tools/crdfetch`); w repozytorium nie trzymamy kopii zestawu;
    - **wyrocznią jest `xsltproc`, nie oczekiwane wyniki zestawu**: zestaw opisuje wyniki asercjami XPath 3.1
@@ -62,6 +62,11 @@ Brakuje, według kodu v0.1.0:
    przebudowy dokumentu w goxsltgo (`Builder`, bez białych węzłów), tylko gdy arkusz ma `xsl:strip-space`;
    docelowo opcja `ParseOptions` w goxpathgo (osobne wydanie tamże, z pomiarem), bo przebudowa kosztuje drugi
    przebieg po dokumencie.
+
+   *Zmiana przy realizacji (2026-12-10):* zamiast przebudowy filtr na strumieniu tokenów goxmlgo przed
+   `xpath.ReadDocument` (`xslt/space.go`), tylko gdy arkusz ma regułę usuwania. Jeden przebieg jak bez
+   usuwania, identyfikatory z DTD dla `id()` zostają (przebudowa przez `Builder` by je zgubiła), a goxpathgo nie
+   potrzebuje nowej opcji. goxsltgo importuje przez to `goxmlgo/xmlreader` wprost; zbiór modułów się nie zmienia.
 5. **Zaokrąglanie w `format-number()`.** XSLT 1.0 przejmuje z JDK 1.1 tylko składnię wzorca, sposobu
    zaokrąglania nie określa. Zaokrąglamy połowę od zera na dokładnej wartości liczby IEEE 754, jak `xsltproc`
    (sprawdzone jako czarna skrzynka): `2.5` → `3`, `2.675` (binarnie 2,67499…) → `2.67`. Wzorzec, którego składnia

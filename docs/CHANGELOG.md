@@ -12,6 +12,9 @@ the API (with an ADR).
 - `format-number()` and `xsl:decimal-format`, rounding half away from zero on the exact value of the number, as
   xsltproc does. Quoted text, digits from a `zero-digit` outside ASCII and large integers follow the
   recommendation where xsltproc does not (ADR 0003).
+- `xsl:strip-space` and `xsl:preserve-space` for the source and for documents read by `document()`, done by
+  a filter on the token stream of goxmlgo, so identifiers declared in a DTD still work in `id()`.
+  `xml:space="preserve"` keeps whitespace, which xsltproc ignores (ADR 0003). New fuzzer `FuzzStripSpace`.
 - `ExampleError` now shows an unknown function, since `xsl:key` is no longer refused.
 - New fuzzer `FuzzFormatNumber`.
 

@@ -95,3 +95,34 @@ func FuzzFormatNumber(f *testing.F) {
 		}
 	})
 }
+
+// FuzzStripSpace: dowolny dokument czytany przez filtr xsl:strip-space daje wynik albo *Error, a każdy biały
+// węzeł tekstu, który zostaje, leży pod xml:space="preserve" albo w elemencie z regułą zachowania.
+// REQ: XSL-013, SAFE-004
+func FuzzStripSpace(f *testing.F) {
+	for _, s := range []string{`<a> <b> x </b> <c xml:space="preserve"> </c></a>`, `<a><![CDATA[ ]]> <!--c--> </a>`,
+		`<!DOCTYPE a [<!ATTLIST a id ID #IMPLIED>]><a id="x"> <k> </k></a>`, `<p:a xmlns:p="urn:p"> <k> </k> </p:a>`} {
+		f.Add([]byte(s))
+	}
+	sheet, err := Compile([]byte(`<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">`+
+		`<xsl:output method="text"/><xsl:strip-space elements="*"/><xsl:preserve-space elements="k"/>`+
+		`<xsl:template match="/"><xsl:for-each select="//text()[normalize-space() = '']">`+
+		`<xsl:if test="not(ancestor::*[@xml:space][1][@xml:space = 'preserve']) and not(parent::k)">!</xsl:if>`+
+		`</xsl:for-each></xsl:template></xsl:stylesheet>`), Options{})
+	if err != nil {
+		f.Fatal(err)
+	}
+	f.Fuzz(func(t *testing.T, doc []byte) {
+		out, err := sheet.Transform(context.Background(), doc, nil)
+		if err != nil {
+			var e *Error
+			if !errors.As(err, &e) {
+				t.Fatalf("error is %T, not *Error: %v", err, err)
+			}
+			return
+		}
+		if len(out) > 0 {
+			t.Fatalf("a whitespace text node was kept outside xml:space=\"preserve\" and k: %q", out)
+		}
+	})
+}

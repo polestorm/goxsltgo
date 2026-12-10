@@ -21,6 +21,7 @@ FA(3), FA(2) i VAT-UE(5) dają wynik równy wyroczni we wszystkich trzech warstw
 | `format-number()` z `zero-digit` spoza ASCII (np. `٠`) *(dopisane 2026-12-10)* | XSLT 12.3: cyfry wyniku to kolejne znaki od `zero-digit` | znaki zepsute (bajty UTF-8 traktowane osobno) | `١٢٣` |
 | `format-number()` dużej liczby całkowitej (`123456789012345678`) *(dopisane 2026-12-10)* | XPath 4.2 i XSLT 12.3: liczba to wartość IEEE 754 (`123456789012345680`) | `123456789012345706` | `123456789012345680` |
 | `format-number()` nieskończoności ze wzorcem z podwzorcem ujemnym (`0;(0)`) *(dopisane 2026-12-10)* | XSLT 12.3 i JDK 1.1: podwzorzec ujemny daje przedrostek i przyrostek liczby ujemnej | `-Infinity` (pomija podwzorzec) | `(Infinity)` |
+| `xsl:strip-space` w elemencie z `xml:space="preserve"` *(dopisane 2026-12-10, ADR 0005)* | XSLT 3.4: biały węzeł tekstu zostaje, gdy przodek ma `xml:space="preserve"`, a żaden bliższy nie ma `"default"` | pomija `xml:space` i usuwa węzeł | zachowuje |
 
 Dodatkowo goxsltgo jest surowszy w jednym miejscu: nieznany element w przestrzeni nazw XSLT w treści szablonu
 (`<xsl:frobnicate/>`) to błąd kompilacji `xslt-stylesheet`, a `xsltproc` wypisuje komunikat i kończy z kodem 0

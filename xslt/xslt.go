@@ -57,7 +57,7 @@ func Compile(stylesheet []byte, opts Options) (*Stylesheet, error) {
 // Transform applies the stylesheet to a source document and returns the serialized result.
 func (s *Stylesheet) Transform(ctx context.Context, source []byte, params Params) ([]byte, error) {
 	// dokument źródłowy dostaje numer po modułach arkusza, żeby kolejność drzew była stała
-	doc, err := parseXML(source, "", s.nextSeq+1)
+	doc, err := s.readSource(source, "", s.nextSeq+1)
 	if err != nil {
 		return nil, err
 	}
@@ -71,16 +71,21 @@ func (s *Stylesheet) Transform(ctx context.Context, source []byte, params Params
 // parseXML czyta dokument XML do modelu XPath.
 func parseXML(src []byte, uri string, seq int) (*xpath.Document, error) {
 	d, err := xpath.Parse(bytes.NewReader(src), xpath.ParseOptions{URI: uri, Sequence: seq})
+	return d, parseErr(err, uri)
+}
+
+// parseErr zamienia błąd budowy dokumentu na *Error: limity XPath zachowują kod, reszta to CodeParse.
+func parseErr(err error, uri string) error {
 	if err != nil {
 		var xe *xpath.Error
 		if errors.As(err, &xe) {
 			if xe.Code != xpath.CodeDocument {
 				// limit węzłów albo głębokości drzewa: kod XPath zostaje
-				return nil, &Error{Code: xe.Code, URI: uri, Message: xe.Message}
+				return &Error{Code: xe.Code, URI: uri, Message: xe.Message}
 			}
 			err = xe.Err
 		}
-		return nil, &Error{Code: CodeParse, URI: uri, Message: "the document is not well-formed", Err: err}
+		return &Error{Code: CodeParse, URI: uri, Message: "the document is not well-formed", Err: err}
 	}
-	return d, nil
+	return nil
 }
