@@ -57,3 +57,14 @@ failing input, so nothing was added to `testdata/fuzz`.
 |---|---|---|---|---|---|---|---|---|
 | `FuzzCompile` (`./xslt`) | pgx2 (linux/arm64, GB10) | 2026-12-08 10:35–15:23 | 4 h 48 min | 9 | 24.0 | 2 832 466 218 | 953 | 0 |
 | `FuzzTransformFA3` (`./xslt`) | pgx2 (linux/arm64, GB10) | 2026-12-08 10:35–15:23 | 4 h 48 min | 9 | 24.0 | 2 091 897 946 | 872 | 0 |
+
+## v0.1.0 (2026-12-10)
+
+Released from the commit tagged `v0.1.0` (signed tag), with goxpathgo v0.1.0. The library code is that of
+`d39f6ce`, on which the campaign above ran (2 fuzzers, 24 core hours each, no failure); goxpathgo v0.1.0 has the
+XPath code of `842f29c`, used at `d39f6ce`, and its own release campaign (goxpathgo test log). The comparison in the
+README was measured at `d582e15`, with the same library and XPath code.
+
+| Date | Commit | What | Result | How |
+|---|---|---|---|---|
+| 2026-12-10 | `24c882b` | unit tests with the race detector, the CRD corpus in three layers, the tests of the four tools, the CRD manifest, a build without cgo | pass; 43 files match the manifest | `go test -race ./...`, `go -C tools/<tool> test ./...`, `go -C tools/crdfetch run . verify -root ../../testdata/crd`, `CGO_ENABLED=0 go build ./...` |

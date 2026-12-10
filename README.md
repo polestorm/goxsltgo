@@ -23,7 +23,7 @@ stylesheets (corpus and method are linked under the table):
 | Stylesheet modules and `document()` | one resolver for both; nothing else is opened | resolver for `xsl:import` and `xsl:include` | a resolver for each | read from the file system |
 | Cancellation with `context.Context` | yes | no | yes | no |
 | License | Apache 2.0 | BSD 3-Clause | MIT | BSD 3-Clause |
-| Released | not yet (v0.1 in progress) | v0.1.0 | v2.3.1 | v0.0.6 |
+| Released | v0.1.0 | v0.1.0 | v2.3.1 | v0.0.6 |
 
 The documents: [The test corpus](#the-test-corpus). How each number was measured and how to repeat it:
 [How the comparison was measured](#how-the-comparison-was-measured), in full in
@@ -110,7 +110,7 @@ A compiled `*Stylesheet` can be reused. Limits: `Options.MaxDepth` (template nes
 
 ## Status
 
-v0.1 is in progress and not released. The stylesheets for KSeF FA(3) and FA(2), VAT-UE(5), PIT-11(29) and
+v0.1.0, released on 2026-12-10 ([docs/CHANGELOG.md](docs/CHANGELOG.md)). The stylesheets for KSeF FA(3) and FA(2), VAT-UE(5), PIT-11(29) and
 JPK_V7M(3) give the same output as xsltproc in all three layers of [ADR 0002](docs/adr/0002-oracle-comparison-layers.md): the result tree
 and the HTML byte for byte, and the indented HTML after whitespace normalization, except the one
 difference that ADR 0003 records. Fuzzing of the current code (commit `d39f6ce`, XPath from goxpathgo):

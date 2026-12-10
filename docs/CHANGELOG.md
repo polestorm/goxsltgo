@@ -3,7 +3,10 @@
 All notable changes to goxsltgo. Versions follow semantic versioning; before 1.0.0 a minor version may change
 the API (with an ADR).
 
-## Unreleased (v0.1, stage A)
+## v0.1.0 (2026-12-10)
+
+The first release (stage A of docs/roadmap.md).
+
 
 - Package `github.com/polestorm/goxsltgo/xslt` (library code in a subpackage, like the other go*go modules).
 - XPath 1.0: full grammar, all 27 core functions, all 13 axes, XSLT patterns with default priorities.
@@ -14,7 +17,8 @@ the API (with an ADR).
   compile time with the code `xslt-unsupported`.
 - Output methods `xml`, `html` and `text`; `xsl:output` merged by import precedence.
 - The official KSeF invoice stylesheets FA(3) and FA(2) and the VAT-UE(5) stylesheet give the same output as
-  xsltproc (docs/adr/0002-oracle-comparison-layers.md).
+  xsltproc (docs/adr/0002-oracle-comparison-layers.md). So do PIT-11(29) and JPK_V7M(3), apart from one namespace
+  declaration that XSLT 1.0 §7.1.1 requires and xsltproc leaves out (ADR 0003, testdata/samples/differences.tsv).
 - Limits: template nesting depth, result size, context cancellation. Stable error codes: docs/errors.md.
 - Where xsltproc departs from the W3C recommendations, goxsltgo follows the recommendations (ADR 0003, accepted).
 - XPath 1.0 and its data model now come from the module `github.com/polestorm/goxpathgo` (ADR 0004); the packages
