@@ -26,6 +26,9 @@ type transform struct {
 	steps   int
 	globals map[qname]xpath.Value
 	busy    map[qname]bool
+	keys    map[keyRef]keyIndex // indeksy kluczy, budowane przy pierwszym key() w dokumencie
+	keyBusy map[keyRef]bool
+	ids     map[idKey]string // generate-id()
 }
 
 // binding to zmienna lokalna w zasięgu (lista jednokierunkowa, najbliższa na początku).
@@ -48,9 +51,14 @@ type xenv struct {
 	t    *transform
 	vars *binding
 	cur  *xpath.Node
+	// inKey: wyrażenie z xsl:key, w którym zmienne są zabronione (§12.2)
+	inKey bool
 }
 
 func (e *xenv) Variable(name xpath.Name) (xpath.Value, bool, error) {
+	if e.inKey {
+		return nil, false, &Error{Code: CodeStylesheet, Message: "xsl:key match and use may not refer to variables ($" + name.Local + ")"}
+	}
 	q := qname{name.Space, name.Local}
 	for b := e.vars; b != nil; b = b.next {
 		if b.name == q {
@@ -74,7 +82,8 @@ func (s *Stylesheet) transform(ctx context.Context, src *xpath.Document, params 
 		ctx = context.Background()
 	}
 	t := &transform{s: s, ctx: ctx, params: params, docs: map[string]*xpath.Document{}, seq: src.Sequence(),
-		globals: map[qname]xpath.Value{}, busy: map[qname]bool{}}
+		globals: map[qname]xpath.Value{}, busy: map[qname]bool{},
+		keys: map[keyRef]keyIndex{}, keyBusy: map[keyRef]bool{}, ids: map[idKey]string{}}
 	t.src = src
 	// zmienne globalne liczymy wszystkie, w kolejności deklaracji (błędy wychodzą zawsze, także nieużywanych)
 	for _, g := range s.globalList {
@@ -354,6 +363,7 @@ type applyInstr struct {
 	sel    *xpath.Expr
 	mode   qname
 	params []*varDecl
+	sort   []*sortKey
 }
 
 func (in *applyInstr) exec(f *frame, out *builder) error {
@@ -370,6 +380,10 @@ func (in *applyInstr) exec(f *frame, out *builder) error {
 			return &Error{Code: CodeXPathNotNodeSet, Message: "xsl:apply-templates select does not give a node-set: " + in.sel.String()}
 		}
 		nodes = ns
+	}
+	nodes, err := sortNodes(f, nodes, in.sort)
+	if err != nil {
+		return err
 	}
 	params, err := f.evalParams(in.params)
 	if err != nil {
@@ -399,6 +413,7 @@ func (in *callInstr) exec(f *frame, out *builder) error {
 
 type forEachInstr struct {
 	sel  *xpath.Expr
+	sort []*sortKey
 	body []instr
 }
 
@@ -410,6 +425,10 @@ func (in *forEachInstr) exec(f *frame, out *builder) error {
 	ns, ok := nodeSet(v)
 	if !ok {
 		return &Error{Code: CodeXPathNotNodeSet, Message: "xsl:for-each select does not give a node-set: " + in.sel.String()}
+	}
+	ns, err = sortNodes(f, ns, in.sort)
+	if err != nil {
+		return err
 	}
 	for i, n := range ns {
 		if err := f.t.check(); err != nil {
@@ -914,8 +933,40 @@ func (b *builder) copyNode(n *xpath.Node) error {
 
 // --- funkcje XSLT (12) ---
 
-func xsltFuncs(base string) map[xpath.Name]*xpath.Function {
+func xsltFuncs(el *xpath.Node, base string) map[xpath.Name]*xpath.Function {
 	return map[xpath.Name]*xpath.Function{
+		{Local: "key"}: {MinArgs: 2, MaxArgs: 2, Call: func(c *xpath.Context, args []xpath.Value) (xpath.Value, error) {
+			e, ok := c.Variables().(*xenv)
+			if !ok || e.t == nil {
+				return xpath.NodeSet{}, nil
+			}
+			return e.t.key(c, el, args)
+		}},
+		{Local: "format-number"}: {MinArgs: 2, MaxArgs: 3, Call: func(c *xpath.Context, args []xpath.Value) (xpath.Value, error) {
+			e, ok := c.Variables().(*xenv)
+			if !ok || e.t == nil {
+				return "", nil
+			}
+			return e.t.s.formatNumber(el, args)
+		}},
+		{Local: "generate-id"}: {MinArgs: 0, MaxArgs: 1, Call: func(c *xpath.Context, args []xpath.Value) (xpath.Value, error) {
+			e, ok := c.Variables().(*xenv)
+			if !ok || e.t == nil {
+				return "", nil
+			}
+			n := c.Node()
+			if len(args) == 1 {
+				set, ok := nodeSet(args[0])
+				if !ok {
+					return nil, &Error{Code: CodeXPathNotNodeSet, Message: "the argument of generate-id() must be a node-set"}
+				}
+				if len(set) == 0 {
+					return "", nil
+				}
+				n = set[0]
+			}
+			return e.t.generateID(n), nil
+		}},
 		{Local: "current"}: {MinArgs: 0, MaxArgs: 0, Call: func(c *xpath.Context, _ []xpath.Value) (xpath.Value, error) {
 			e, ok := c.Variables().(*xenv)
 			if !ok || e.cur == nil {

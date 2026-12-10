@@ -46,12 +46,12 @@ func Example() {
 // ExampleError shows how to read the stable code of an error.
 func ExampleError() {
 	_, err := xslt.Compile([]byte(`<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
-  <xsl:key name="k" match="a" use="@b"/>
+  <xsl:template match="/"><xsl:value-of select="no-such-function()"/></xsl:template>
 </xsl:stylesheet>`), xslt.Options{})
 	var e *xslt.Error
 	if errors.As(err, &e) {
 		fmt.Println(e.Code, e.Line)
 	}
 	// Output:
-	// xslt-unsupported 2
+	// xpath-unknown-function 2
 }

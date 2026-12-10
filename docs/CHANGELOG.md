@@ -3,6 +3,18 @@
 All notable changes to goxsltgo. Versions follow semantic versioning; before 1.0.0 a minor version may change
 the API (with an ADR).
 
+## Unreleased (stage B, docs/adr/0005-stage-b.md)
+
+- `xsl:sort` in `xsl:for-each` and `xsl:apply-templates`: text and number keys, order, several keys, attribute
+  value templates; stable. Text is ordered by Unicode code points, as xsltproc does; `case-order` follows the
+  example of XSLT 1.0 section 10, which xsltproc ignores (ADR 0003).
+- `xsl:key`, `key()` and `generate-id()`, enough for grouping by the Muenchian method.
+- `format-number()` and `xsl:decimal-format`, rounding half away from zero on the exact value of the number, as
+  xsltproc does. Quoted text, digits from a `zero-digit` outside ASCII and large integers follow the
+  recommendation where xsltproc does not (ADR 0003).
+- `ExampleError` now shows an unknown function, since `xsl:key` is no longer refused.
+- New fuzzer `FuzzFormatNumber`.
+
 ## v0.1.0 (2026-12-10)
 
 The first release (stage A of docs/roadmap.md).

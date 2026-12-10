@@ -74,3 +74,24 @@ func FuzzTransformFA3(f *testing.F) {
 		}
 	})
 }
+
+// FuzzFormatNumber: format-number() z dowolnym wzorcem i liczbą kończy się wynikiem albo błędem, bez paniki
+// i bez wyniku nieproporcjonalnie długiego.
+// REQ: XSL-012, SAFE-004
+func FuzzFormatNumber(f *testing.F) {
+	for _, p := range []string{"#,##0.00", "0.0#;(0)", "'x'0%", "#‰", "000", ".##", "0''"} {
+		f.Add(1234.5678, p)
+	}
+	f.Add(-0.5, "0")
+	f.Add(1e300, "#,##0.0000")
+	f.Fuzz(func(t *testing.T, x float64, p string) {
+		out, err := formatDecimal(x, p, defaultDecimalFormat)
+		if err != nil {
+			return
+		}
+		// najdłuższa część całkowita to 309 cyfr z grupowaniem, ułamek nie dłuższy niż wzorzec
+		if len(out) > 4*len(p)+1500 {
+			t.Fatalf("output of %d bytes for pattern of %d", len(out), len(p))
+		}
+	})
+}

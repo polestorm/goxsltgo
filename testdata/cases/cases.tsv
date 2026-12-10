@@ -13,3 +13,6 @@ defaultmethod.xsl	input.xml	normalized
 text.xsl	input.xml	exact
 builtin.xsl	input.xml	exact
 html-attrs.xsl	input.xml	exact
+sort.xsl	sort.xml	exact
+key.xsl	key.xml	exact
+format-number.xsl	input.xml	exact

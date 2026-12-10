@@ -31,7 +31,10 @@ type Stylesheet struct {
 	// globalList: zmienne i parametry globalne w kolejności deklaracji (do obliczenia wszystkich na starcie)
 	globalList []*global
 	output     outputSpec
-	nextSeq    int // numer pierwszego drzewa tworzonego w czasie przekształcenia
+	nextSeq    int                  // numer pierwszego drzewa tworzonego w czasie przekształcenia
+	keys       map[qname][]*keyDecl // xsl:key według nazwy (§12.2)
+	// decimalFormats: xsl:decimal-format według nazwy; format domyślny ma pustą nazwę (§12.3)
+	decimalFormats map[qname]decimalFormat
 }
 
 type module struct {
@@ -324,7 +327,15 @@ func (c *compiler) declarations(m *module) error {
 			if el.Local() == "strip-space" {
 				return c.errAt(CodeUnsupported, uri, el, "xsl:strip-space is not supported yet")
 			}
-		case "key", "decimal-format", "attribute-set", "namespace-alias":
+		case "key":
+			if err := c.keyDecl(el, uri); err != nil {
+				return err
+			}
+		case "decimal-format":
+			if err := c.decimalFormatDecl(el, uri); err != nil {
+				return err
+			}
+		case "attribute-set", "namespace-alias":
 			return c.errAt(CodeUnsupported, uri, el, "xsl:"+el.Local()+" is not supported yet")
 		case "import":
 			return c.errAt(CodeStylesheet, uri, el, "xsl:import must come before other top-level elements")

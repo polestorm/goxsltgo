@@ -142,14 +142,8 @@ func TestResolverErrors(t *testing.T) {
 // REQ: XSL-007
 func TestUnsupported(t *testing.T) {
 	for _, body := range []string{
-		`<xsl:key name="k" match="a" use="@b"/>`,
 		`<xsl:strip-space elements="*"/>`,
-		`<xsl:decimal-format name="d"/>`,
 		`<xsl:attribute-set name="s"/>`,
-		`<xsl:template match="/"><xsl:value-of select="format-number(1, '0.00')"/></xsl:template>`,
-		`<xsl:template match="/"><xsl:value-of select="key('k', 'v')"/></xsl:template>`,
-		`<xsl:template match="/"><xsl:value-of select="generate-id()"/></xsl:template>`,
-		`<xsl:template match="/"><xsl:for-each select="*"><xsl:sort select="."/></xsl:for-each></xsl:template>`,
 		`<xsl:template match="/"><xsl:apply-imports/></xsl:template>`,
 		`<xsl:template match="/"><xsl:value-of select="." disable-output-escaping="yes"/></xsl:template>`,
 	} {

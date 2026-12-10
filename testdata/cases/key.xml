@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<orders xmlns:p="urn:p">
+  <order id="o1" customer="Kowalski" city="Kraków"><item sku="A" qty="2"/><item sku="B" qty="1"/></order>
+  <order id="o2" customer="Nowak" city="Gdańsk"><item sku="A" qty="5"/></order>
+  <order id="o3" customer="Kowalski" city="Kraków"><item sku="C" qty="3"/><item sku="A" qty="1"/></order>
+  <order id="o4" customer="Wiśniewska" city="Gdańsk"><item sku="B" qty="4"/></order>
+  <order id="o5" customer="Nowak" city="Kraków" p:tag="x y"><item sku="D" qty="1"/></order>
+  <ref to="o2 o4"/><ref to="o9"/>
+  <tags><t>y</t><t>x</t></tags>
+</orders>

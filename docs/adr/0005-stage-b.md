@@ -1,0 +1,80 @@
+# 0005 Etap B: pełne XSLT 1.0
+
+Status: **propozycja** · 2026-12-10 (polecenie właściciela z 2026-12-10: „kontynuuj etap B”; pkt 3 i 4 czekają na
+potwierdzenie).
+
+## Kontekst
+
+v0.1.0 (2026-12-10) ma podzbiór XSLT 1.0 potrzebny arkuszom CRD (ADR 0001) i odrzuca resztę przy kompilacji
+z kodem `xslt-unsupported` (XSL-007). Etap B z `docs/roadmap.md` ma dać całe XSLT 1.0. XPath 1.0 jest już pełny
+w goxpathgo (ADR 0004).
+
+Brakuje, według kodu v0.1.0:
+
+- elementy najwyższego poziomu: `xsl:key`, `xsl:strip-space`, `xsl:preserve-space`, `xsl:decimal-format`,
+  `xsl:attribute-set`, `xsl:namespace-alias`;
+- instrukcje i atrybuty: `xsl:sort`, `xsl:apply-imports`, `use-attribute-sets`, `xsl:number` z `level`, `count`,
+  `from`, `letter-value`, `grouping-*` (dziś tylko `value`), `disable-output-escaping`;
+- funkcje: `key()`, `format-number()`, `generate-id()`, `unparsed-entity-uri()`, `element-available()`,
+  `function-available()`, `system-property()`;
+- arkusz uproszczony (element wyniku jako arkusz, 2.3), tryb zgodności w przód (2.5);
+- wynik: `cdata-section-elements`, kodowania inne niż UTF-8, `doctype-*` i wcięcia dla `xml` (OUT-009).
+
+## Decyzja
+
+1. **Kolejność** według tego, jak często arkusze z praktyki używają danej rzeczy, i według zależności:
+   1. `xsl:sort` (**zrobione 2026-12-10**, XSL-010);
+   2. `xsl:key` i `key()`, `generate-id()` (grupowanie metodą Muencha potrzebuje obu; **zrobione 2026-12-10**,
+      XSL-011);
+   3. `format-number()` i `xsl:decimal-format` (**zrobione 2026-12-10**, XSL-012);
+   4. `xsl:strip-space` i `xsl:preserve-space`;
+   5. `xsl:apply-imports`, `xsl:attribute-set` z `use-attribute-sets`, `xsl:namespace-alias`;
+   6. pełne `xsl:number`;
+   7. `disable-output-escaping`, `cdata-section-elements`, kodowania, `doctype-*` dla `xml`, wcięcia;
+   8. funkcje `*-available`, `system-property`, `unparsed-entity-uri`, arkusz uproszczony, tryb zgodności w przód.
+
+   Każdy krok: najpierw przypadek w `testdata/cases` z wynikiem `xsltproc` (`tools/oracle`), testy błędów
+   i wymaganie w `requirements/`, potem kod. Kod `xslt-unsupported` zostaje dla tego, czego jeszcze nie ma.
+2. **Porządek tekstu w `xsl:sort`.** §10 każe sortować tekst „w sposób kulturowo poprawny” dla `lang` i zostawia
+   szczegóły implementacji. Sortujemy według punktów kodowych Unicode, jak `xsltproc` (sprawdzone jako czarna
+   skrzynka: pomija `lang` i `case-order`). Powód: wynik powtarzalny i niezależny od tablic językowych, których nie
+   chcemy wbudowywać (niezależność, rozmiar). `lang` jest liczony (błąd w szablonie wartości wychodzi), ale nie
+   zmienia porządku. **`case-order` działa według przykładu z §10** (`A a B b` przy `upper-first`, `a A b B` przy
+   `lower-first`): najpierw porównanie bez wielkości liter, potem pierwsza różnica wielkości. Tu odchodzimy od
+   `xsltproc`, zgodnie z ADR 0003; arkusze CRD nie sortują.
+3. **Zestaw zgodności (pytanie otwarte nr 5).** Proponuję testy z zestawu W3C `xslt30-test`
+   (https://github.com/w3c/xslt30-test) oznaczone jako `XSLT10+`, ok. 2040 przypadków (zliczenie 2026-12-10 na
+   commicie `fddf1cf`). Repozytorium nie ma pliku licencji; W3C wydaje zestawy testów na swojej licencji zestawów
+   testów i na licencji BSD z trzema klauzulami (https://www.w3.org/copyright/test-suites-licenses/) — do
+   potwierdzenia przez właściciela przed użyciem. Sposób:
+   - manifest z adresem, przypiętym commitem i sumami SHA-256 oraz narzędzie, które pobiera tylko wybrane pliki
+     (jak `tools/crdfetch`); w repozytorium nie trzymamy kopii zestawu;
+   - **wyrocznią jest `xsltproc`, nie oczekiwane wyniki zestawu**: zestaw opisuje wyniki asercjami XPath 3.1
+     i dla procesora XSLT 3.0, który przetwarza arkusze 1.0 w trybie zgodności wstecz, więc części wyników
+     procesor 1.0 nie może dać. Tam, gdzie `xsltproc` odbiega od rekomendacji, obowiązuje ADR 0003;
+   - wynik przebiegu (ile równych, ile różnic w podziale na przyczyny) w `docs/test-log.md`, jako miara postępu
+     etapu B, nieblokująca dla pojedynczego kroku.
+
+   Odrzucony wariant: zestaw OASIS z 2001–2005 r. (testy XSLT 1.0 od kilku firm); warunków licencji nie udało się
+   ustalić z publicznych stron, paczka leży w repozytorium dokumentów komitetu.
+4. **`xsl:strip-space` a goxpathgo.** Usuwanie białych węzłów tekstu musi się stać przy budowie dokumentu
+   źródłowego i dokumentów z `document()` (3.4). goxpathgo v0.1.0 nie ma takiej opcji. Krok 4 zaczynamy od
+   przebudowy dokumentu w goxsltgo (`Builder`, bez białych węzłów), tylko gdy arkusz ma `xsl:strip-space`;
+   docelowo opcja `ParseOptions` w goxpathgo (osobne wydanie tamże, z pomiarem), bo przebudowa kosztuje drugi
+   przebieg po dokumencie.
+5. **Zaokrąglanie w `format-number()`.** XSLT 1.0 przejmuje z JDK 1.1 tylko składnię wzorca, sposobu
+   zaokrąglania nie określa. Zaokrąglamy połowę od zera na dokładnej wartości liczby IEEE 754, jak `xsltproc`
+   (sprawdzone jako czarna skrzynka): `2.5` → `3`, `2.675` (binarnie 2,67499…) → `2.67`. Wzorzec, którego składnia
+   JDK nie dopuszcza (np. `0` po `#` w części ułamkowej), daje błąd `xslt-stylesheet`; `xsltproc` część takich
+   wzorców przyjmuje.
+6. **`generate-id()`** nie wymaga zmian w goxpathgo: identyfikator nadawany leniwie w przekształceniu, w kolejności
+   pierwszego użycia, z kluczem (dokument, węzeł; dla atrybutu i przestrzeni nazw: element i pozycja), więc ten
+   sam węzeł daje zawsze ten sam identyfikator, a wynik jest powtarzalny, bo przekształcenie biegnie w jednym
+   wątku.
+
+## Skutki
+
+- XSL-007 kurczy się z każdym krokiem; nowe wymagania XSL-010 i dalsze.
+- Fuzzer `FuzzCompile` dostaje ziarna z nowymi instrukcjami po każdym kroku; kampania na stacjach przed v0.2.0.
+- Wydanie v0.2.0 po krokach 1–5 albo wcześniej, jeśli właściciel zdecyduje; porównanie z konkurencją
+  powtarzamy przed wydaniem, bo zmienia się kod.

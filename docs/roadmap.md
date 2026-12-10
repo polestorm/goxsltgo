@@ -2,7 +2,8 @@
 
 Stan 2026-12-10: etap A wydany jako **v0.1.0** (podpisany tag, z goxpathgo v0.1.0). Wynik równy `xsltproc` w trzech
 warstwach ADR 0002 dla FA(3), FA(2), VAT-UE(5), PIT-11(29) i JPK_V7M(3), poza jedną różnicą z ADR 0003; kampania
-fuzzingu `d39f6ce` bez błędów (`docs/test-log.md`). Następny: etap B; szacunek nadal wstępny.
+fuzzingu `d39f6ce` bez błędów (`docs/test-log.md`). Etap B w toku (ADR 0005, propozycja): zrobione `xsl:sort`, `xsl:key` z `key()` i `generate-id()`,
+`format-number()` z `xsl:decimal-format` (2026-12-10).
 
 | Etap | Zakres | Szacunek | Stan |
 |------|--------|----------|------|

@@ -1,0 +1,12 @@
+groups: Kowalski=2 o1 o3 Nowak=2 o2 o5 Wiśniewska=1 o4
+two declarations: 1,3
+node-set use: o1;o2;o3;
+node-set argument: o1;o2;o3;o4;o5;
+tokens are not split: 0,1,0
+attributes: Bo1;Ao3;Do5;
+numbers as strings: 3,3,0
+missing: 0,0
+predicate: 2
+pattern: .G.G.
+other document: from the stylesheet,0
+ids: true,false,false,false,false,true,true,true,true

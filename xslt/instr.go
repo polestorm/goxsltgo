@@ -14,14 +14,14 @@ type instr interface {
 // static zwraca kontekst kompilacji wyrażeń elementu arkusza: przestrzenie nazw w jego zasięgu i funkcje XSLT
 // z adresem bazowym modułu (document()).
 func (c *compiler) static(el *xpath.Node, uri string) xpath.CompileOptions {
-	return xpath.CompileOptions{Namespaces: el, Functions: xsltFuncs(uri)}
+	return xpath.CompileOptions{Namespaces: el, Functions: xsltFuncs(el, uri)}
 }
 
 // unsupportedFuncs to funkcje XSLT 1.0, których ta wersja jeszcze nie ma: arkusz z nimi jest odrzucany przy
 // kompilacji (CodeUnsupported), a nie w połowie przekształcenia.
 var unsupportedFuncs = map[string]bool{
-	"key": true, "format-number": true, "generate-id": true, "unparsed-entity-uri": true,
-	"element-available": true, "function-available": true,
+	"unparsed-entity-uri": true,
+	"element-available":   true, "function-available": true,
 }
 
 func (c *compiler) xpathErr(err error, uri string, el *xpath.Node) error {
@@ -210,17 +210,15 @@ func (c *compiler) instruction(el *xpath.Node, uri string) (instr, error) {
 		if err != nil {
 			return nil, err
 		}
-		kids := c.significantChildren(el)
-		for _, k := range kids {
-			if k.Kind() == xpath.KindElement && k.Space() == xslNS && k.Local() == "sort" {
-				return nil, c.errAt(CodeUnsupported, uri, k, "xsl:sort is not supported yet")
-			}
+		keys, kids, err := c.sortKeys(el, uri, c.significantChildren(el), true)
+		if err != nil {
+			return nil, err
 		}
 		body, err := c.sequence(kids, uri)
 		if err != nil {
 			return nil, err
 		}
-		return &forEachInstr{sel: sel, body: body}, nil
+		return &forEachInstr{sel: sel, sort: keys, body: body}, nil
 	case "if":
 		test, err := c.requiredExpr(el, uri, "test")
 		if err != nil {
@@ -329,7 +327,7 @@ func (c *compiler) instruction(el *xpath.Node, uri string) (instr, error) {
 	case "fallback":
 		return nil, nil // xsl:fallback w instrukcji, którą znamy, nic nie robi (15)
 	case "sort":
-		return nil, c.errAt(CodeUnsupported, uri, el, "xsl:sort is not supported yet")
+		return nil, c.errAt(CodeStylesheet, uri, el, "xsl:sort is allowed only in xsl:for-each and xsl:apply-templates")
 	case "apply-imports":
 		return nil, c.errAt(CodeUnsupported, uri, el, "xsl:apply-imports is not supported yet")
 	}
@@ -372,8 +370,12 @@ func (c *compiler) optionalAVT(el *xpath.Node, uri, attr string) (avt, error) {
 }
 
 func (c *compiler) withParams(el *xpath.Node, uri string) ([]*varDecl, error) {
+	return c.withParamsOf(el, uri, c.significantChildren(el))
+}
+
+func (c *compiler) withParamsOf(el *xpath.Node, uri string, kids []*xpath.Node) ([]*varDecl, error) {
 	var out []*varDecl
-	for _, k := range c.significantChildren(el) {
+	for _, k := range kids {
 		if k.Kind() == xpath.KindElement && k.Space() == xslNS && k.Local() == "with-param" {
 			d, err := c.varDecl(k, uri)
 			if err != nil {
@@ -382,8 +384,8 @@ func (c *compiler) withParams(el *xpath.Node, uri string) ([]*varDecl, error) {
 			out = append(out, d)
 			continue
 		}
-		if k.Kind() == xpath.KindElement && k.Space() == xslNS && k.Local() == "sort" {
-			return nil, c.errAt(CodeUnsupported, uri, k, "xsl:sort is not supported yet")
+		if el.Local() == "apply-templates" {
+			return nil, c.errAt(CodeStylesheet, uri, el, "xsl:apply-templates may contain only xsl:sort and xsl:with-param")
 		}
 		return nil, c.errAt(CodeStylesheet, uri, el, "xsl:"+el.Local()+" may contain only xsl:with-param")
 	}
@@ -406,7 +408,12 @@ func (c *compiler) applyTemplates(el *xpath.Node, uri string) (instr, error) {
 		}
 		in.mode = q
 	}
-	params, err := c.withParams(el, uri)
+	keys, kids, err := c.sortKeys(el, uri, c.significantChildren(el), false)
+	if err != nil {
+		return nil, err
+	}
+	in.sort = keys
+	params, err := c.withParamsOf(el, uri, kids)
 	if err != nil {
 		return nil, err
 	}

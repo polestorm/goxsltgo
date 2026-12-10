@@ -16,6 +16,11 @@ FA(3), FA(2) i VAT-UE(5) dają wynik równy wyroczni we wszystkich trzech warstw
 | liczba `123456789012` zamieniana na napis | XPath 4.2: zapis dziesiętny bez wykładnika | `1.23456789012e+11` | `123456789012` |
 | `1 div 3` zamieniane na napis | XPath 4.2: tyle cyfr, ile trzeba do jednoznacznego odróżnienia od sąsiednich liczb IEEE 754 | 15 cyfr: `0.333333333333333` | `0.3333333333333333` |
 | element wynikowy z arkusza (literal result element) wewnątrz instrukcji (`xsl:if`, `xsl:choose`, `xsl:for-each`, `xsl:element`, po `xsl:variable`), gdy przestrzeń nazw z arkusza nie jest zadeklarowana u przodka w wyniku *(dopisane 2026-12-07)* | XSLT 7.1.1: element dostaje węzły przestrzeni nazw elementu z arkusza (poza przestrzenią XSLT i wykluczonymi) | deklaruje je tylko elementom stojącym wprost w `xsl:template`; w pozostałych pomija | deklaruje wszystkie; zapis dokłada `xmlns:p` |
+| `xsl:sort` z `case-order` *(dopisane 2026-12-10, ADR 0005)* | XSLT 10: `upper-first` stawia wielkie litery przed małymi, `lower-first` odwrotnie (przykład: `A a B b` i `a A b B`) | pomija atrybut, sortuje według punktów kodowych (`A B a b`) | według przykładu z rekomendacji; bez `case-order` jak `xsltproc` (punkty kodowe) |
+| `format-number()` z tekstem w apostrofach (`'#'0`, `0' units'`) *(dopisane 2026-12-10, ADR 0005)* | XSLT 12.3 i składnia JDK 1.1: tekst w apostrofach jest dosłowny | `#05`; `0' units'` odrzuca i formatuje wzorcem domyślnym | `#5`, `12 units` |
+| `format-number()` z `zero-digit` spoza ASCII (np. `٠`) *(dopisane 2026-12-10)* | XSLT 12.3: cyfry wyniku to kolejne znaki od `zero-digit` | znaki zepsute (bajty UTF-8 traktowane osobno) | `١٢٣` |
+| `format-number()` dużej liczby całkowitej (`123456789012345678`) *(dopisane 2026-12-10)* | XPath 4.2 i XSLT 12.3: liczba to wartość IEEE 754 (`123456789012345680`) | `123456789012345706` | `123456789012345680` |
+| `format-number()` nieskończoności ze wzorcem z podwzorcem ujemnym (`0;(0)`) *(dopisane 2026-12-10)* | XSLT 12.3 i JDK 1.1: podwzorzec ujemny daje przedrostek i przyrostek liczby ujemnej | `-Infinity` (pomija podwzorzec) | `(Infinity)` |
 
 Dodatkowo goxsltgo jest surowszy w jednym miejscu: nieznany element w przestrzeni nazw XSLT w treści szablonu
 (`<xsl:frobnicate/>`) to błąd kompilacji `xslt-stylesheet`, a `xsltproc` wypisuje komunikat i kończy z kodem 0
