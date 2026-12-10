@@ -1,0 +1,2 @@
+<?xml version="1.0"?>
+<out xmlns:s="urn:sets" xmlns:p="urn:p"><lit class="lit" where="/G"/><lit class="t" where="/G" t="t"/><lit t="t" class="base" where="/G"/><el class="more" num="1" where="own"/><item from="imp" n="30"/><el class="more" num="2" where="own"/><item from="imp" n="10"/><el class="more" num="3" where="own"/><item from="imp" n="20"/><attr id="r1"/></out>

@@ -44,6 +44,8 @@ type frame struct {
 	node      *xpath.Node
 	pos, size int
 	vars      *binding
+	// rule: bieżąca reguła szablonu dla xsl:apply-imports (5.6); nil w xsl:for-each i poza szablonem
+	rule *rule
 }
 
 // xenv łączy XPath ze stanem przekształcenia: zmienne i węzeł bieżący dla current().
@@ -230,6 +232,7 @@ func (t *transform) apply(f *frame, nodes xpath.NodeSet, mode qname, params []*b
 			}
 			continue
 		}
+		fr.rule = r
 		if err := t.invoke(r.t, fr, params, out); err != nil {
 			return err
 		}
@@ -238,8 +241,17 @@ func (t *transform) apply(f *frame, nodes xpath.NodeSet, mode qname, params []*b
 }
 
 func (t *transform) findRule(n *xpath.Node, mode qname) (*rule, error) {
+	return t.findRuleIn(n, mode, nil)
+}
+
+// findRuleIn szuka najsilniejszej reguły trybu, która pasuje do węzła; only, gdy nie jest nil, ogranicza
+// reguły do modułów o podanych pierwszeństwach.
+func (t *transform) findRuleIn(n *xpath.Node, mode qname, only map[int]bool) (*rule, error) {
 	env := &xenv{t: t, cur: n}
 	for _, r := range t.s.rules[mode] {
+		if only != nil && !only[r.prec] {
+			continue
+		}
 		ok, err := r.pat.Matches(t.ctx, n, xpath.EvalOptions{Variables: env})
 		if err != nil {
 			return nil, placeErr(err, r.t.uri, r.t.el)
@@ -273,7 +285,7 @@ func (t *transform) invoke(tp *template, f *frame, params []*binding, out *build
 		return &Error{Code: CodeLimitDepth, URI: tp.uri, Line: tp.el.Line(), Column: tp.el.Column(),
 			Message: "template calls nested deeper than " + strconv.Itoa(t.s.maxDepth())}
 	}
-	fr := &frame{t: t, node: f.node, pos: f.pos, size: f.size}
+	fr := &frame{t: t, node: f.node, pos: f.pos, size: f.size, rule: f.rule}
 	for _, d := range tp.params {
 		var val xpath.Value
 		found := false
@@ -336,12 +348,17 @@ type literalAttr struct {
 type literalInstr struct {
 	space, local, prefix string
 	decls                []xpath.Binding
+	sets                 []qname
 	attrs                []literalAttr
 	body                 []instr
 }
 
 func (in *literalInstr) exec(f *frame, out *builder) error {
 	if err := out.startElement(in.space, in.local, in.prefix, in.decls); err != nil {
+		return err
+	}
+	// atrybuty ze zbiorów przed atrybutami elementu wynikowego, które je zastępują (7.1.4)
+	if err := f.useSets(in.sets, out); err != nil {
 		return err
 	}
 	for _, a := range in.attrs {
@@ -582,6 +599,7 @@ func (f *frame) textOf(body []instr) (string, error) {
 
 type elementInstr struct {
 	name, ns avt
+	sets     []qname
 	body     []instr
 	el       *xpath.Node
 }
@@ -598,13 +616,19 @@ func (in *elementInstr) exec(f *frame, out *builder) error {
 	if err := out.startElement(space, local, prefix, decls); err != nil {
 		return err
 	}
+	if err := f.useSets(in.sets, out); err != nil {
+		return err
+	}
 	if err := execSeq(in.body, f, out); err != nil {
 		return err
 	}
 	return out.endElement()
 }
 
-type copyInstr struct{ body []instr }
+type copyInstr struct {
+	sets []qname
+	body []instr
+}
 
 func (in *copyInstr) exec(f *frame, out *builder) error {
 	n := f.node
@@ -617,6 +641,9 @@ func (in *copyInstr) exec(f *frame, out *builder) error {
 			}
 		}
 		if err := out.startElement(n.Space(), n.Local(), n.Prefix(), decls); err != nil {
+			return err
+		}
+		if err := f.useSets(in.sets, out); err != nil {
 			return err
 		}
 		if err := execSeq(in.body, f, out); err != nil {

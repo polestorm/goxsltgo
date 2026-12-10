@@ -1,0 +1,2 @@
+<?xml version="1.0"?>
+<axsl:stylesheet xmlns:axsl="http://www.w3.org/1999/XSL/Transform" xmlns:o="urn:def" xmlns="urn:def" version="1.0"><axsl:template match="item" o:at="1"><axsl:value-of select="@n"/><o:e o:at="3"><plain/></o:e></axsl:template><o:q xmlns:o="urn:old"/></axsl:stylesheet>

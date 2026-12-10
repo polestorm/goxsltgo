@@ -15,6 +15,10 @@ the API (with an ADR).
 - `xsl:strip-space` and `xsl:preserve-space` for the source and for documents read by `document()`, done by
   a filter on the token stream of goxmlgo, so identifiers declared in a DTD still work in `id()`.
   `xml:space="preserve"` keeps whitespace, which xsltproc ignores (ADR 0003). New fuzzer `FuzzStripSpace`.
+- `xsl:apply-imports`, `xsl:attribute-set` with `use-attribute-sets` (on literal result elements, `xsl:element`,
+  `xsl:copy` and attribute sets) and `xsl:namespace-alias`. Merged attribute sets follow XSLT 1.0 section 7.1.4
+  in two cases where xsltproc does not (ADR 0003). Test cases compared with xsltproc may now ignore the order of
+  attributes (`attr-order`), which XSLT leaves to the processor.
 - `ExampleError` now shows an unknown function, since `xsl:key` is no longer refused.
 - New fuzzer `FuzzFormatNumber`.
 

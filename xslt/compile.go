@@ -37,6 +37,12 @@ type Stylesheet struct {
 	decimalFormats map[qname]decimalFormat
 	// spaceRules: xsl:strip-space i xsl:preserve-space (§3.4)
 	spaceRules []spaceRule
+	// importsOf: dla pierwszeństwa modułu pierwszeństwa modułów, które importuje wprost albo pośrednio
+	// (xsl:apply-imports, 5.6)
+	importsOf map[int]map[int]bool
+	// attrSets: deklaracje xsl:attribute-set według nazwy, od najniższego pierwszeństwa, w kolejności arkusza
+	// (7.1.4)
+	attrSets map[qname][]*attrSet
 }
 
 type module struct {
@@ -100,11 +106,16 @@ type compiler struct {
 	calls []*callInstr
 	// locals: zmienne i parametry lokalne w zasięgu kompilowanej instrukcji (11.5: przesłonięcie to błąd)
 	locals []qname
+	// aliases: xsl:namespace-alias, przestrzeń z arkusza na przestrzeń w wyniku (7.1.1)
+	aliases map[string]string
+	// setRefs: użycia zbiorów atrybutów, sprawdzane po wczytaniu wszystkich deklaracji
+	setRefs []setRef
 }
 
 func compile(src []byte, opts Options) (*Stylesheet, error) {
 	c := &compiler{opts: opts, loading: map[string]bool{}, modules: map[string]*module{}}
-	c.sheet = &Stylesheet{opts: opts, rules: map[qname][]*rule{}, named: map[qname]*template{}, globals: map[qname]*global{}}
+	c.sheet = &Stylesheet{opts: opts, rules: map[qname][]*rule{}, named: map[qname]*template{}, globals: map[qname]*global{},
+		importsOf: map[int]map[int]bool{}, attrSets: map[qname][]*attrSet{}}
 	main, err := c.load(opts.BaseURI, src)
 	if err != nil {
 		return nil, err
@@ -128,9 +139,31 @@ func compile(src []byte, opts Options) (*Stylesheet, error) {
 	}
 	visit(main)
 	for _, m := range ordered {
+		set := map[int]bool{}
+		var walk func(m *module)
+		walk = func(m *module) {
+			for _, im := range m.imports {
+				set[im.prec] = true
+				walk(im)
+			}
+		}
+		walk(m)
+		c.sheet.importsOf[m.prec] = set
+	}
+	// aliasy przestrzeni nazw działają na elementy wynikowe we wszystkich modułach, więc zbieramy je przed
+	// kompilacją szablonów; późniejszy moduł (wyższe pierwszeństwo) nadpisuje wcześniejszy
+	for _, m := range ordered {
+		if err := c.aliasDecls(m); err != nil {
+			return nil, err
+		}
+	}
+	for _, m := range ordered {
 		if err := c.declarations(m); err != nil {
 			return nil, err
 		}
+	}
+	if err := c.checkAttrSets(); err != nil {
+		return nil, err
 	}
 	for _, in := range c.calls {
 		if c.sheet.named[in.name] == nil {
@@ -336,8 +369,12 @@ func (c *compiler) declarations(m *module) error {
 			if err := c.decimalFormatDecl(el, uri); err != nil {
 				return err
 			}
-		case "attribute-set", "namespace-alias":
-			return c.errAt(CodeUnsupported, uri, el, "xsl:"+el.Local()+" is not supported yet")
+		case "attribute-set":
+			if err := c.attrSetDecl(el, uri); err != nil {
+				return err
+			}
+		case "namespace-alias":
+			// zebrane wcześniej przez aliasDecls
 		case "import":
 			return c.errAt(CodeStylesheet, uri, el, "xsl:import must come before other top-level elements")
 		default:

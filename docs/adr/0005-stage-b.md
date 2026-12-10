@@ -28,7 +28,8 @@ Brakuje, według kodu v0.1.0:
       XSL-011);
    3. `format-number()` i `xsl:decimal-format` (**zrobione 2026-12-10**, XSL-012);
    4. `xsl:strip-space` i `xsl:preserve-space` (**zrobione 2026-12-10**, XSL-013);
-   5. `xsl:apply-imports`, `xsl:attribute-set` z `use-attribute-sets`, `xsl:namespace-alias`;
+   5. `xsl:apply-imports`, `xsl:attribute-set` z `use-attribute-sets`, `xsl:namespace-alias` (**zrobione
+      2026-12-10**, XSL-014, XSL-015, XSL-016);
    6. pełne `xsl:number`;
    7. `disable-output-escaping`, `cdata-section-elements`, kodowania, `doctype-*` dla `xml`, wcięcia;
    8. funkcje `*-available`, `system-property`, `unparsed-entity-uri`, arkusz uproszczony, tryb zgodności w przód.
@@ -76,6 +77,20 @@ Brakuje, według kodu v0.1.0:
    pierwszego użycia, z kluczem (dokument, węzeł; dla atrybutu i przestrzeni nazw: element i pozycja), więc ten
    sam węzeł daje zawsze ten sam identyfikator, a wynik jest powtarzalny, bo przekształcenie biegnie w jednym
    wątku.
+7. **Zbiory atrybutów i kolejność atrybutów** *(dopisane 2026-12-10, krok 5)*. Wartości według 7.1.4: deklaracje
+   zbioru o tej samej nazwie wykonujemy od najniższego pierwszeństwa, w kolejności arkusza, każdą jako atrybuty
+   używanych zbiorów (w kolejności listy), a potem własne `xsl:attribute`; późniejszy atrybut o tej samej nazwie
+   zastępuje wcześniejszy (przy remisie pierwszeństwa to naprawa, na którą rekomendacja pozwala, i reguła XSLT
+   2.0). `xsltproc` w dwóch miejscach daje inne wartości (ADR 0003). Kolejność atrybutów w wyniku XSLT nie jest
+   ustalona, a `xsltproc` układa je inaczej (najpierw własne, potem z używanych zbiorów), więc przypadki z
+   wyrocznią mają tryb porównania `attr-order`: bajty po posortowaniu atrybutów i deklaracji przestrzeni nazw
+   w znacznikach początkowych. Tryb przyda się też przy zestawie W3C.
+8. **`xsl:namespace-alias` zostawia prefiks z arkusza** *(dopisane 2026-12-10, krok 5)*. XSLT 1.0 nie mówi, jaki
+   prefiks ma element z aliasem; zostawiamy prefiks z arkusza i wiążemy go z przestrzenią wyniku, jak `xsltproc`,
+   a gdy przestrzeń wyniku jest pusta, element i atrybut tracą prefiks. Alias działa tylko na elementy i atrybuty
+   wynikowe (nie na `xsl:element` ani `xsl:attribute`). `#default` bez przestrzeni domyślnej oznacza przestrzeń
+   pustą (tak robi `xsltproc` i tak precyzuje XSLT 2.0). Bieżąca reguła dla `xsl:apply-imports` przechodzi przez
+   `xsl:call-template`, a `xsl:for-each` ją zeruje (5.6).
 
 ## Skutki
 

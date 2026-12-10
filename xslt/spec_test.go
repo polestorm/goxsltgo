@@ -142,9 +142,8 @@ func TestResolverErrors(t *testing.T) {
 // REQ: XSL-007
 func TestUnsupported(t *testing.T) {
 	for _, body := range []string{
-		`<xsl:attribute-set name="s"/>`,
-		`<xsl:template match="/"><xsl:apply-imports/></xsl:template>`,
 		`<xsl:template match="/"><xsl:value-of select="." disable-output-escaping="yes"/></xsl:template>`,
+		`<xsl:template match="/"><xsl:number level="any"/></xsl:template>`,
 	} {
 		_, err := Compile([]byte(sheetHead+body+`</xsl:stylesheet>`), Options{})
 		if err == nil || !strings.Contains(err.Error(), CodeUnsupported) {

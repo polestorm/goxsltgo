@@ -274,8 +274,9 @@ func (c *compiler) instruction(el *xpath.Node, uri string) (instr, error) {
 	case "attribute":
 		return c.attribute(el, uri)
 	case "element":
-		if _, ok := el.Attr("", "use-attribute-sets"); ok {
-			return nil, c.errAt(CodeUnsupported, uri, el, "use-attribute-sets is not supported yet")
+		sets, err := c.useSets(el, uri, "")
+		if err != nil {
+			return nil, err
 		}
 		name, err := c.requiredAVT(el, uri, "name")
 		if err != nil {
@@ -289,16 +290,17 @@ func (c *compiler) instruction(el *xpath.Node, uri string) (instr, error) {
 		if err != nil {
 			return nil, err
 		}
-		return &elementInstr{name: name, ns: ns, body: body, el: el}, nil
+		return &elementInstr{name: name, ns: ns, sets: sets, body: body, el: el}, nil
 	case "copy":
-		if _, ok := el.Attr("", "use-attribute-sets"); ok {
-			return nil, c.errAt(CodeUnsupported, uri, el, "use-attribute-sets is not supported yet")
+		sets, err := c.useSets(el, uri, "")
+		if err != nil {
+			return nil, err
 		}
 		body, err := c.children(el, uri)
 		if err != nil {
 			return nil, err
 		}
-		return &copyInstr{body: body}, nil
+		return &copyInstr{sets: sets, body: body}, nil
 	case "comment":
 		body, err := c.children(el, uri)
 		if err != nil {
@@ -329,7 +331,10 @@ func (c *compiler) instruction(el *xpath.Node, uri string) (instr, error) {
 	case "sort":
 		return nil, c.errAt(CodeStylesheet, uri, el, "xsl:sort is allowed only in xsl:for-each and xsl:apply-templates")
 	case "apply-imports":
-		return nil, c.errAt(CodeUnsupported, uri, el, "xsl:apply-imports is not supported yet")
+		if len(c.significantChildren(el)) > 0 {
+			return nil, c.errAt(CodeStylesheet, uri, el, "xsl:apply-imports must be empty")
+		}
+		return &applyImportsInstr{el: el, uri: uri}, nil
 	}
 	return nil, c.errAt(CodeStylesheet, uri, el, "unknown XSLT instruction xsl:"+el.Local())
 }
@@ -499,16 +504,39 @@ func (c *compiler) number(el *xpath.Node, uri string) (instr, error) {
 // literalElement kompiluje element wynikowy (XSLT 7.1.1): atrybuty jako szablony wartości, węzły przestrzeni
 // nazw z arkusza bez przestrzeni XSLT i bez przestrzeni wyłączonych.
 func (c *compiler) literalElement(el *xpath.Node, uri string) (instr, error) {
-	if _, ok := el.Attr(xslNS, "use-attribute-sets"); ok {
-		return nil, c.errAt(CodeUnsupported, uri, el, "xsl:use-attribute-sets is not supported yet")
+	sets, err := c.useSets(el, uri, xslNS)
+	if err != nil {
+		return nil, err
 	}
 	excluded := excludedNamespaces(el)
-	in := &literalInstr{space: el.Space(), local: el.Local(), prefix: el.Prefix()}
+	in := &literalInstr{sets: sets}
+	in.space, in.prefix = c.alias(el.Space(), el.Prefix())
+	in.local = el.Local()
 	for _, b := range el.InScopeNamespaces() {
 		if b.Prefix == "xml" || excluded[b.URI] {
 			continue
 		}
+		if to, ok := c.aliases[b.URI]; ok {
+			// węzeł przestrzeni z przestrzenią aliasu dostaje przestrzeń wyniku (7.1.1); prefiksu nie można
+			// związać z pustą przestrzenią, więc taki węzeł znika
+			if to == "" && b.Prefix != "" {
+				continue
+			}
+			b.URI = to
+		}
 		in.decls = append(in.decls, b)
+	}
+	if in.space != el.Space() {
+		// element w przestrzeni z aliasu potrzebuje wiązania swojego prefiksu z nową przestrzenią
+		bound := false
+		for i, b := range in.decls {
+			if b.Prefix == in.prefix {
+				in.decls[i].URI, bound = in.space, true
+			}
+		}
+		if !bound {
+			in.decls = append(in.decls, xpath.Binding{Prefix: in.prefix, URI: in.space})
+		}
 	}
 	for i := range el.NumAttrs() {
 		a := el.AttrAt(i)
@@ -519,7 +547,11 @@ func (c *compiler) literalElement(el *xpath.Node, uri string) (instr, error) {
 		if err != nil {
 			return nil, err
 		}
-		in.attrs = append(in.attrs, literalAttr{space: a.Space(), local: a.Local(), prefix: a.Prefix(), value: v})
+		space, prefix := a.Space(), a.Prefix()
+		if space != "" {
+			space, prefix = c.alias(space, prefix)
+		}
+		in.attrs = append(in.attrs, literalAttr{space: space, local: a.Local(), prefix: prefix, value: v})
 	}
 	body, err := c.children(el, uri)
 	if err != nil {

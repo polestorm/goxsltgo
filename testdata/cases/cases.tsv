@@ -1,4 +1,5 @@
-# Przypadki syntetyczne: arkusz	wejście	porównanie (exact albo normalized)
+# Przypadki syntetyczne: arkusz	wejście	porównanie (exact, normalized albo attr-order: bajty po posortowaniu
+# atrybutów w znacznikach początkowych, bo XSLT nie ustala kolejności atrybutów)
 modes.xsl	input.xml	exact
 priority.xsl	input.xml	exact
 imp-main.xsl	input.xml	exact
@@ -17,3 +18,6 @@ sort.xsl	sort.xml	exact
 key.xsl	key.xml	exact
 format-number.xsl	input.xml	exact
 space.xsl	space.xml	exact
+apply-imports.xsl	input.xml	exact
+attribute-set.xsl	input.xml	attr-order
+namespace-alias.xsl	input.xml	attr-order
