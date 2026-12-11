@@ -12,7 +12,7 @@
   </Naglowek>
   <Podmiot1 rola="Podatnik">
     <OsobaNiefizyczna>
-      <NIP>5260001246</NIP>
+      <NIP>1234567890</NIP>
       <PelnaNazwa>Przykładowa Spółka z o.o. w likwidacji</PelnaNazwa>
       <Email>likwidator@przyklad.example</Email>
     </OsobaNiefizyczna>

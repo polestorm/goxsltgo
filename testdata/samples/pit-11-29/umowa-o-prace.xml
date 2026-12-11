@@ -10,13 +10,13 @@
   </Naglowek>
   <Podmiot1 rola="Płatnik/Składający">
     <OsobaNiefizyczna>
-      <NIP>5260001246</NIP>
+      <NIP>1234567890</NIP>
       <PelnaNazwa>Przykładowa Spółka z o.o.</PelnaNazwa>
     </OsobaNiefizyczna>
   </Podmiot1>
   <Podmiot2 rola="Podatnik">
     <OsobaFizyczna>
-      <PESEL>85010112345</PESEL>
+      <PESEL>85010112340</PESEL>
       <ImiePierwsze>JAN</ImiePierwsze>
       <Nazwisko>PRZYKŁADOWY</Nazwisko>
       <DataUrodzenia>1985-01-01</DataUrodzenia>

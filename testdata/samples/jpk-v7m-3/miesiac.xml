@@ -14,7 +14,7 @@
   </Naglowek>
   <Podmiot1 rola="Podatnik">
     <OsobaNiefizyczna>
-      <NIP>5260001246</NIP>
+      <NIP>1234567890</NIP>
       <PelnaNazwa>Przykładowa Spółka z o.o.</PelnaNazwa>
       <Email>biuro@przyklad.example</Email>
       <Telefon>+48 22 000 00 00</Telefon>
@@ -61,12 +61,12 @@
   <Ewidencja>
     <SprzedazWiersz>
       <LpSprzedazy>1</LpSprzedazy>
-      <NrKontrahenta>1132854461</NrKontrahenta>
+      <NrKontrahenta>1234567891</NrKontrahenta>
       <NazwaKontrahenta>Odbiorca Krajowy S.A.</NazwaKontrahenta>
       <DowodSprzedazy>FV/2026/02/001</DowodSprzedazy>
       <DataWystawienia>2026-02-03</DataWystawienia>
       <DataSprzedazy>2026-02-02</DataSprzedazy>
-      <NrKSeF>5260001246-20260203-0A1B2C-3D4E5F-AB</NrKSeF>
+      <NrKSeF>1234567890-20260203-0A1B2C-3D4E5F-AB</NrKSeF>
       <GTU_06>1</GTU_06>
       <GTU_12>1</GTU_12>
       <TP>1</TP>
@@ -99,7 +99,7 @@
     </SprzedazWiersz>
     <SprzedazWiersz>
       <LpSprzedazy>4</LpSprzedazy>
-      <NrKontrahenta>1132854461</NrKontrahenta>
+      <NrKontrahenta>1234567891</NrKontrahenta>
       <NazwaKontrahenta>Odbiorca Krajowy S.A.</NazwaKontrahenta>
       <DowodSprzedazy>FK/2026/02/001</DowodSprzedazy>
       <DataWystawienia>2026-02-20</DataWystawienia>
@@ -126,12 +126,12 @@
     </SprzedazCtrl>
     <ZakupWiersz>
       <LpZakupu>1</LpZakupu>
-      <NrDostawcy>1132854461</NrDostawcy>
+      <NrDostawcy>1234567891</NrDostawcy>
       <NazwaDostawcy>Dostawca Środków Trwałych sp. j.</NazwaDostawcy>
       <DowodZakupu>12/02/2026</DowodZakupu>
       <DataZakupu>2026-02-05</DataZakupu>
       <DataWplywu>2026-02-06</DataWplywu>
-      <NrKSeF>1132854461-20260205-ABCDEF-012345-9F</NrKSeF>
+      <NrKSeF>1234567891-20260205-ABCDEF-012345-9F</NrKSeF>
       <K_40>10000.00</K_40>
       <K_41>2300.00</K_41>
     </ZakupWiersz>

@@ -11,7 +11,7 @@
   </Naglowek>
   <Podmiot1 rola="Płatnik/Składający">
     <OsobaFizyczna>
-      <etd:NIP>1132854461</etd:NIP>
+      <etd:NIP>1234567891</etd:NIP>
       <etd:ImiePierwsze>ANNA</etd:ImiePierwsze>
       <etd:Nazwisko>WZOROWA</etd:Nazwisko>
       <etd:DataUrodzenia>1970-06-15</etd:DataUrodzenia>
@@ -19,7 +19,7 @@
   </Podmiot1>
   <Podmiot2 rola="Podatnik">
     <OsobaFizyczna>
-      <PESEL>92071512346</PESEL>
+      <PESEL>92071512340</PESEL>
       <ImiePierwsze>HANS</ImiePierwsze>
       <Nazwisko>BEISPIEL</Nazwisko>
       <DataUrodzenia>1992-07-15</DataUrodzenia>

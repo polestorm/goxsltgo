@@ -16,6 +16,10 @@
 Próbki: `testdata/samples/fa3/` to faktury z `goksefgo/testdata/*.golden.xml` (własne dane testowe rodziny)
 z danymi podmiotów zamienionymi na fikcyjne przed pierwszym commitem (NIP-y 1234567890/1234567891 i REGON
 123456789 mają błędną sumę kontrolną, więc nie należą do nikogo; adresy, e-maile `example.com`, rachunek), `fa2/` to ich przepisanie na FA(2), `vat-ue5/` napisana ręcznie w tej sesji.
+`pit-11-29/` i `jpk-v7m-3/` (commit `9ae55e7`) dostały przy pisaniu NIP-y z poprawną sumą kontrolną, które
+w wykazie podatników VAT MF należą do istniejących podmiotów, oraz numery PESEL z poprawną sumą; 2026-12-11
+zamienione na te same fikcyjne NIP-y co w `fa3/` i na PESEL-e z błędną sumą (85010112340, 92071512340),
+wyrocznia wygenerowana ponownie. Stare numery zostają w historii (`9ae55e7`, tag v0.1.0).
 
 ## Implementacji nie czytamy
 
