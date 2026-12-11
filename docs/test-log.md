@@ -68,3 +68,34 @@ README was measured at `d582e15`, with the same library and XPath code.
 | Date | Commit | What | Result | How |
 |---|---|---|---|---|
 | 2026-12-10 | `24c882b` | unit tests with the race detector, the CRD corpus in three layers, the tests of the four tools, the CRD manifest, a build without cgo | pass; 43 files match the manifest | `go test -race ./...`, `go -C tools/<tool> test ./...`, `go -C tools/crdfetch run . verify -root ../../testdata/crd`, `CGO_ENABLED=0 go build ./...` |
+
+## Unreleased (stage B, on top of v0.1.0)
+
+### Fuzzing
+
+Campaign on commit `5654cfa` (stage B steps 1–5: sort, keys, format-number, strip-space, apply-imports,
+attribute sets, namespace aliases) on M5 Pro (darwin/arm64, Apple M5 Pro), 2026-12-10 18:28 to 2026-12-11 02:28.
+All four fuzzers ran at once, 3 processes each, 12 in all; test binary built with `-fuzz`, Go 1.26.6. The fuzz
+cache was removed after the campaign; no failing input was found, so nothing was added to `testdata/fuzz`.
+
+| Fuzzer | Station | Date | Wall clock | Processes | Core hours | Execs | New inputs | Failures |
+|---|---|---|---|---|---|---|---|---|
+| `FuzzCompile` (`./xslt`) | M5 Pro (darwin/arm64) | 2026-12-10 18:28–02:28 | 8 h | 3 | 24.0 | 2 425 429 462 | 696 | 0 (see note) |
+| `FuzzTransformFA3` (`./xslt`) | M5 Pro (darwin/arm64) | 2026-12-10 18:28–02:28 | 8 h | 3 | 24.0 | 1 673 771 822 | 868 | 0 |
+| `FuzzFormatNumber` (`./xslt`) | M5 Pro (darwin/arm64) | 2026-12-10 18:28–02:28 | 8 h | 3 | 24.0 | 2 942 954 697 | 189 | 0 |
+| `FuzzStripSpace` (`./xslt`) | M5 Pro (darwin/arm64) | 2026-12-10 18:28–02:28 | 8 h | 3 | 24.0 | 2 429 637 484 | 775 | 0 |
+
+Note on `FuzzCompile`: the run ended with `--- FAIL: FuzzCompile (28801.01s)` and the single line
+`context deadline exceeded`, at the moment `-fuzztime` ran out, with no failing input and no worker error; one
+local run of 60 s on 2026-12-10 ended the same way. This is a race in the Go 1.26.6 fuzz coordinator, not a
+failure of the fuzz target: `internal/fuzz` suppresses the end-of-time error only when it equals the error of
+its child context `fuzzCtx`, but `context` closes the parent's done channel and stores its error (read without a
+lock) before it cancels the children, so the coordinator can see the deadline on the parent while `fuzzCtx` still
+has no error, and then reports the deadline as the fuzzing error. All executions before that passed.
+
+`FuzzCompile` was run again on the same commit `5654cfa` on M6 (darwin/arm64, Apple M6), alone, 6 processes, and
+ended with `PASS`. The fuzz cache was removed after the run.
+
+| Fuzzer | Station | Date | Wall clock | Processes | Core hours | Execs | New inputs | Failures |
+|---|---|---|---|---|---|---|---|---|
+| `FuzzCompile` (`./xslt`) | M6 (darwin/arm64) | 2026-12-11 12:00–16:00 | 4 h | 6 | 24.0 | 2 871 875 322 | 569 | 0 |
