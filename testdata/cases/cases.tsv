@@ -35,3 +35,9 @@ indent-default.xsl	input.xml	exact
 indent-no.xsl	input.xml	exact
 indent-html.xsl	input.xml	exact
 indent-html-head.xsl	input.xml	exact
+available.xsl	input.xml	exact
+simplified.xsl	input.xml	exact
+simplified-html.xsl	input.xml	exact
+simplified-import.xsl	input.xml	exact
+forwards.xsl	input.xml	exact
+extension.xsl	input.xml	exact

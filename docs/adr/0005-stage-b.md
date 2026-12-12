@@ -33,7 +33,9 @@ Brakuje, według kodu v0.1.0:
    6. pełne `xsl:number` (**zrobione 2026-12-12**, XSL-017);
    7. `disable-output-escaping`, `cdata-section-elements`, kodowania (**zrobione 2026-12-12**, OUT-010, OUT-011,
       OUT-012), `doctype-*` dla `xml`, wcięcia (**zrobione 2026-12-12**, OUT-009);
-   8. funkcje `*-available`, `system-property`, `unparsed-entity-uri`, arkusz uproszczony, tryb zgodności w przód.
+   8. funkcje `*-available`, `system-property`, `unparsed-entity-uri`, arkusz uproszczony, tryb zgodności w przód
+      (**zrobione 2026-12-12** poza `unparsed-entity-uri`, XSL-018, XSL-019, XSL-020; `unparsed-entity-uri`
+      czeka na goxmlgo, `open-questions.md` pkt 11).
 
    Każdy krok: najpierw przypadek w `testdata/cases` z wynikiem `xsltproc` (`tools/oracle`), testy błędów
    i wymaganie w `requirements/`, potem kod. Kod `xslt-unsupported` zostaje dla tego, czego jeszcze nie ma.
@@ -140,6 +142,24 @@ Brakuje, według kodu v0.1.0:
       ma treści ani znacznika końcowego, nawet gdy w drzewie ma dzieci (jak `xsltproc`).
     Reguły są heurystyką `xsltproc`, nie specyfikacji; arkusz, który zależy od białych znaków, powinien ustawić
     `indent="no"`. Koszt: bez nowych alokacji (`BenchmarkTransformFA3` bez zmian, `docs/testing.md`).
+13. **Tryb zgodności w przód, rozszerzenia, arkusz uproszczony** *(dopisane 2026-12-12, krok 8)*.
+    - Tryb (2.5) wyznacza najbliższy przodek albo sam element z `version` (na `xsl:stylesheet`) lub `xsl:version`
+      (na elemencie wynikowym); wartość porównujemy jako liczbę z 1, więc `1` i `1.00` to 1.0, a `1.1` już nie.
+      Rekomendacja nie mówi, czy wewnętrzne `xsl:version="1.0"` wyłącza tryb; bierzemy najbliższe (jak XSLT 2.0).
+    - Błędne wyrażenie w tym trybie zamieniamy na wywołanie funkcji w przestrzeni, której arkusz nie może
+      nazwać (`deferredNS`); funkcja zwraca zapisany błąd z kodem i miejscem z kompilacji. Odkładamy całe
+      wyrażenie, więc `function-available('f') and f()` w trybie zgodności w przód da błąd przy obliczeniu,
+      a nie `false`; strażnik w `xsl:if` lub `xsl:choose` działa. Bez zmian w goxpathgo. Tak samo, w każdym
+      trybie, wywołanie funkcji z prefiksem, której nie ma (14.2): nazwę bierzemy z miejsca błędu w wyrażeniu.
+    - Elementów rozszerzeń nie mamy, więc każdy element z przestrzeni rozszerzeń wykonuje swoje `xsl:fallback`
+      albo daje `xslt-unsupported` przy wykonaniu; `element-available` daje dla nich `false`, a
+      `function-available` dla funkcji z prefiksem `false` (EXSLT nie ma, w przeciwieństwie do `xsltproc`).
+    - Arkusz uproszczony jest modułem z jednym elementem najwyższego poziomu oznaczonym `simplified`; działa też
+      jako moduł importowany i dołączany.
+    - Funkcje XSLT kompilatora (tablica `xsltFuncs`) używają elementu arkusza tylko do rozwijania QName, więc
+      elementy z tym samym najbliższym przodkiem deklarującym przestrzenie nazw dzielą jedną tablicę. Usuwa to
+      wzrost kosztu kompilacji z v0.2.0 (`docs/testing.md`, 2026-12-11): `BenchmarkCompileFA3` 3,15 ms/op wobec
+      3,47 ms/op przed krokiem 8 i 3,37 ms/op w v0.1.0.
 
 ## Skutki
 

@@ -161,7 +161,6 @@ func TestResolverErrors(t *testing.T) {
 // REQ: XSL-007
 func TestUnsupported(t *testing.T) {
 	for _, body := range []string{
-		`<xsl:template match="/"><xsl:value-of select="function-available('concat')"/></xsl:template>`,
 		`<xsl:template match="/"><xsl:value-of select="unparsed-entity-uri('e')"/></xsl:template>`,
 	} {
 		_, err := Compile([]byte(sheetHead+body+`</xsl:stylesheet>`), Options{})

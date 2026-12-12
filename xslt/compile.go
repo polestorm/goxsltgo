@@ -58,6 +58,8 @@ type module struct {
 type topElem struct {
 	el  *xpath.Node
 	uri string // moduł, z którego element pochodzi (dla document() i komunikatów)
+	// simplified: el to element wynikowy, który jest całym modułem (arkusz uproszczony, 2.3)
+	simplified bool
 }
 
 type template struct {
@@ -95,6 +97,7 @@ type global struct {
 
 type compiler struct {
 	opts    Options
+	funcs   map[funcsKey]map[xpath.Name]*xpath.Function // funcsFor
 	seq     int
 	loading map[string]bool
 	modules map[string]*module // według URI: ten sam moduł importowany dwa razy ma jedno drzewo
@@ -236,10 +239,17 @@ func (c *compiler) load(uri string, src []byte) (*module, error) {
 		return nil, err
 	}
 	root := documentElement(doc)
-	if root == nil || root.Space() != xslNS || (root.Local() != "stylesheet" && root.Local() != "transform") {
-		if _, simplified := root.Attr(xslNS, "version"); root != nil && simplified {
-			return nil, c.errAt(CodeUnsupported, uri, root, "a literal result element as the stylesheet is not supported")
+	if root != nil && root.Space() != xslNS {
+		if _, simplified := root.Attr(xslNS, "version"); simplified {
+			// arkusz uproszczony (2.3): element wynikowy z xsl:version to szablon dla korzenia
+			m := &module{uri: uri, doc: doc, root: root, top: []topElem{{el: root, uri: uri, simplified: true}}}
+			if uri != "" {
+				c.modules[uri] = m
+			}
+			return m, nil
 		}
+	}
+	if root == nil || root.Space() != xslNS || (root.Local() != "stylesheet" && root.Local() != "transform") {
 		return nil, c.errAt(CodeStylesheet, uri, root, "the root element is not xsl:stylesheet or xsl:transform")
 	}
 	if _, ok := root.Attr("", "version"); !ok {
@@ -271,7 +281,7 @@ func (c *compiler) load(uri string, src []byte) (*module, error) {
 			m.top = append(m.top, inc.top...)
 			continue
 		}
-		m.top = append(m.top, topElem{el, uri})
+		m.top = append(m.top, topElem{el: el, uri: uri})
 	}
 	if uri != "" {
 		c.modules[uri] = m
@@ -329,6 +339,12 @@ func (c *compiler) errAt(code, uri string, el *xpath.Node, msg string) *Error {
 func (c *compiler) declarations(m *module) error {
 	for _, te := range m.top {
 		el, uri := te.el, te.uri
+		if te.simplified {
+			if err := c.simplifiedTemplate(m, el, uri); err != nil {
+				return err
+			}
+			continue
+		}
 		if el.Space() != xslNS {
 			continue // elementy najwyższego poziomu spoza XSLT są dozwolone i pomijane (2.2)
 		}
@@ -378,6 +394,9 @@ func (c *compiler) declarations(m *module) error {
 		case "import":
 			return c.errAt(CodeStylesheet, uri, el, "xsl:import must come before other top-level elements")
 		default:
+			if forwards(el) {
+				continue // element XSLT, którego 1.0 nie dopuszcza na najwyższym poziomie, w trybie zgodności w przód (2.5)
+			}
 			return c.errAt(CodeStylesheet, uri, el, "xsl:"+el.Local()+" is not allowed at the top level")
 		}
 	}
@@ -465,6 +484,26 @@ func (c *compiler) templateDecl(m *module, el *xpath.Node, uri string) error {
 			c.order++
 			c.sheet.rules[t.mode] = append(c.sheet.rules[t.mode], &rule{t: t, pat: a, prec: t.prec, priority: pr, order: c.order})
 		}
+	}
+	return nil
+}
+
+// simplifiedTemplate tworzy szablon arkusza uproszczonego: match="/" z elementem wynikowym jako treścią (2.3).
+func (c *compiler) simplifiedTemplate(m *module, el *xpath.Node, uri string) error {
+	t := &template{prec: m.prec, el: el, uri: uri}
+	c.locals = c.locals[:0]
+	body, err := c.sequence([]*xpath.Node{el}, uri)
+	if err != nil {
+		return err
+	}
+	t.body = body
+	alts, err := xpath.CompilePattern("/", c.static(el, uri))
+	if err != nil {
+		return c.xpathErr(err, uri, el)
+	}
+	for _, a := range alts {
+		c.order++
+		c.sheet.rules[t.mode] = append(c.sheet.rules[t.mode], &rule{t: t, pat: a, prec: t.prec, priority: a.DefaultPriority(), order: c.order})
 	}
 	return nil
 }

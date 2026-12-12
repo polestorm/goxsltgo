@@ -1,0 +1,50 @@
+<?xml version="1.0"?>
+<r xmlns:q="urn:q">
+  <f n="concat">true</f>
+  <f n="count">true</f>
+  <f n="last">true</f>
+  <f n="id">true</f>
+  <f n="lang">true</f>
+  <f n="round">true</f>
+  <f n="translate">true</f>
+  <f n="substring-after">true</f>
+  <f n="normalize-space">true</f>
+  <f n="not">true</f>
+  <f n="key">true</f>
+  <f n="document">true</f>
+  <f n="current">true</f>
+  <f n="format-number">true</f>
+  <f n="generate-id">true</f>
+  <f n="system-property">true</f>
+  <f n="function-available">true</f>
+  <f n="element-available">true</f>
+  <f n="foo">false</f>
+  <f n="q:f">false</f>
+  <f n="xsl:concat">false</f>
+  <f n="t:key">false</f>
+  <f n="node-set">false</f>
+  <f n="1bad">false</f>
+  <e n="xsl:value-of">true</e>
+  <e n="xsl:if">true</e>
+  <e n="t:for-each">true</e>
+  <e n="xsl:apply-imports">true</e>
+  <e n="xsl:number">true</e>
+  <e n="xsl:message">true</e>
+  <e n="xsl:fallback">true</e>
+  <e n="xsl:variable">true</e>
+  <e n="xsl:copy">true</e>
+  <e n="xsl:template">false</e>
+  <e n="xsl:stylesheet">false</e>
+  <e n="xsl:output">false</e>
+  <e n="xsl:key">false</e>
+  <e n="xsl:import">false</e>
+  <e n="xsl:attribute-set">false</e>
+  <e n="value-of">false</e>
+  <e n="q:x">false</e>
+  <e n="xsl:foo">false</e>
+  <p>true</p>
+  <p>true</p>
+  <p/>
+  <p/>
+  <no-q-x/>
+</r>

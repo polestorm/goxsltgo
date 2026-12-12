@@ -4,7 +4,10 @@ Stan 2026-12-12: etap B, kroki 1–5, wydany jako **v0.2.0** (podpisany tag; kam
 warstwach ADR 0002 dla FA(3), FA(2), VAT-UE(5), PIT-11(29) i JPK_V7M(3), poza jedną różnicą z ADR 0003; kampania
 fuzzingu `d39f6ce` bez błędów (`docs/test-log.md`). Etap B w toku (ADR 0005, przyjęta): zrobione `xsl:sort`, `xsl:key` z `key()` i `generate-id()`,
 `format-number()` z `xsl:decimal-format`, `xsl:strip-space` z `xsl:preserve-space`, `xsl:apply-imports`,
-`xsl:attribute-set`, `xsl:namespace-alias` (2026-12-10); po v0.2.0 pełne `xsl:number` (2026-12-12).
+`xsl:attribute-set`, `xsl:namespace-alias` (2026-12-10); po v0.2.0 (2026-12-12) pełne `xsl:number`, `disable-output-escaping`,
+`cdata-section-elements`, kodowania, wcięcia co do bajtu jak `xsltproc` (korpus CRD równy w trzech warstwach co do bajtu),
+`function-available()`, `element-available()`, arkusz uproszczony i tryb zgodności w przód. Z XSLT 1.0 brakuje tylko
+`unparsed-entity-uri()` (czeka na goxmlgo, `docs/adr/open-questions.md` pkt 11).
 
 | Etap | Zakres | Szacunek | Stan |
 |------|--------|----------|------|

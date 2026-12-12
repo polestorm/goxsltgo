@@ -174,9 +174,15 @@ func placeErr(err error, uri string, el *xpath.Node) error {
 	case *Error:
 		return e
 	case *xpath.Error:
-		// błąd XSLT zgłoszony z funkcji (document(), anulowanie) zachowuje swój kod
+		// błąd XSLT zgłoszony z funkcji (document(), key(), anulowanie) zachowuje swój kod; bez miejsca dostaje
+		// miejsce instrukcji
 		var inner *Error
 		if errors.As(e.Err, &inner) {
+			if inner.URI == "" && inner.Line == 0 && el != nil && inner.Code != CodeCanceled {
+				placed := *inner
+				placed.URI, placed.Line, placed.Column = uri, el.Line(), el.Column()
+				return &placed
+			}
 			return inner
 		}
 		if e.Code == xpath.CodeCanceled {
@@ -960,15 +966,33 @@ func xsltFuncs(el *xpath.Node, base string) map[xpath.Name]*xpath.Function {
 			return e.t.document(args, base)
 		}},
 		{Local: "system-property"}: {MinArgs: 1, MaxArgs: 1, Call: func(_ *xpath.Context, args []xpath.Value) (xpath.Value, error) {
-			switch xpath.ToString(args[0]) {
-			case "xsl:version":
+			q, ok, err := availableName(el, args[0])
+			if err != nil || !ok || q.space != xslNS {
+				return "", err
+			}
+			switch q.local {
+			case "version":
 				return 1.0, nil
-			case "xsl:vendor":
+			case "vendor":
 				return "goxsltgo", nil
-			case "xsl:vendor-url":
+			case "vendor-url":
 				return "https://github.com/polestorm/goxsltgo", nil
 			}
 			return "", nil
+		}},
+		{Local: "function-available"}: {MinArgs: 1, MaxArgs: 1, Call: func(_ *xpath.Context, args []xpath.Value) (xpath.Value, error) {
+			q, ok, err := availableName(el, args[0])
+			if err != nil || !ok {
+				return false, err
+			}
+			return q.space == "" && (xpathCore[q.local] || xsltAvailable[q.local]), nil
+		}},
+		{Local: "element-available"}: {MinArgs: 1, MaxArgs: 1, Call: func(_ *xpath.Context, args []xpath.Value) (xpath.Value, error) {
+			q, ok, err := availableName(el, args[0])
+			if err != nil || !ok {
+				return false, err
+			}
+			return q.space == xslNS && xsltInstructions[q.local], nil
 		}},
 	}
 }

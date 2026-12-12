@@ -23,6 +23,20 @@ the API (with an ADR).
   breaks lines around block elements. The CRD corpus now matches xsltproc byte for byte in all three layers
   (layer 3 was compared after whitespace normalization). Content of an empty HTML element (`br`, `img`, …) is
   not written, as xsltproc does. Use `indent="no"` for output without added whitespace.
+- `function-available()` and `element-available()`; `system-property()` now expands its QName with the
+  namespaces of the stylesheet, so any prefix bound to the XSLT namespace works.
+- Simplified stylesheets: a literal result element with `xsl:version` as the whole stylesheet, also as an
+  imported or included module.
+- Forwards-compatible processing (XSLT 1.0 section 2.5) when `version` is not 1.0: unknown XSLT elements run
+  their `xsl:fallback` children or fail when instantiated, unknown top-level elements and attributes of
+  `xsl:output` are ignored, and an invalid expression is an error only when evaluated. Extension elements run
+  their `xsl:fallback` children; calling an extension function that does not exist is an error only when the
+  call is evaluated. Where xsltproc departs from the recommendation, goxsltgo follows it (ADR 0003).
+- An error raised inside `key()`, `format-number()` and the functions above now carries the place of the
+  instruction in the stylesheet.
+- Compiling a stylesheet is about 9% faster and allocates 16% less: the XSLT function table is shared by
+  elements with the same namespace declarations instead of being built for each.
+- `unparsed-entity-uri()` is still refused with `xslt-unsupported`.
 
 ## v0.2.0 (2026-12-12)
 

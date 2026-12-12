@@ -39,11 +39,20 @@ FA(3), FA(2) i VAT-UE(5) dają wynik równy wyroczni we wszystkich trzech warstw
 | kodowanie, którego procesor nie zna (`encoding="bogus"`) *(dopisane 2026-12-12, ADR 0005)* | XSLT 16.1: procesor może zgłosić błąd, a jeśli nie, powinien użyć UTF-8 albo UTF-16 | pisze UTF-8, ale w deklaracji zostawia `encoding="bogus"` | błąd `xslt-unsupported` |
 | `doctype-public` bez `doctype-system` w metodzie `xml` *(dopisane 2026-12-12, ADR 0005)* | XSLT 16.1: deklarację typu dokumentu pisze się, gdy jest `doctype-system`; samo `doctype-public` jest bez znaczenia | `<!DOCTYPE a PUBLIC "x" "">` (pusty identyfikator systemowy) | bez deklaracji typu dokumentu |
 | pusty wynik w metodzie `xml` *(dopisane 2026-12-12, ADR 0005)* | XSLT 16.1: deklaracja XML, o ile `omit-xml-declaration` nie jest `yes` | nic (zero bajtów) | `<?xml version="1.0"?>` i nowy wiersz |
+| `element-available('xsl:sort')`, także `xsl:when`, `xsl:otherwise`, `xsl:param`, `xsl:with-param` *(dopisane 2026-12-12, ADR 0005)* | XSLT 15: prawda tylko dla instrukcji, a te elementy instrukcjami nie są (dodatek B) | `true` | `false` |
+| `system-property('xsl:version')` *(dopisane 2026-12-12, ADR 0005)* | XSLT 12.4: liczba 1.0, więc jako napis `1` | napis `1.0` | liczba 1 (`1`) |
+| `version="1.1"` na `xsl:stylesheet` *(dopisane 2026-12-12, ADR 0005)* | XSLT 2.5: tryb zgodności w przód, bo wersja różna od 1.0 | jak 1.0: nieznany element XSLT to błąd | tryb zgodności w przód |
+| wyrażenie ze składnią spoza XPath 1.0 w trybie zgodności w przód, nieobliczane *(dopisane 2026-12-12, ADR 0005)* | XSLT 2.5: błąd tylko, gdy wyrażenie jest obliczane | arkusz odrzucony przy kompilacji | błąd dopiero przy obliczeniu |
+| nieznany element XSLT bez `xsl:fallback` w trybie zgodności w przód, wykonywany *(dopisane 2026-12-12, ADR 0005)* | XSLT 2.5, 15: procesor musi zgłosić błąd | komunikat na stderr, element pominięty, kod wyjścia 0 | błąd `xslt-unsupported` |
+| `xsl:extension-element-prefixes` na elemencie wynikowym *(dopisane 2026-12-12, ADR 0005)* | XSLT 14.1: elementy z tej przestrzeni w poddrzewie są elementami rozszerzeń | pomija atrybut, pisze je jak elementy wynikowe | elementy rozszerzeń (`xsl:fallback` albo błąd) |
+| `xsl:exclude-result-prefixes` na korzeniu arkusza uproszczonego *(dopisane 2026-12-12, ADR 0005)* | XSLT 7.1.1: przestrzeń wyłączona z wyniku | pisze deklarację przestrzeni | wyłącza przestrzeń |
 
 Dodatkowo goxsltgo jest surowszy w jednym miejscu: nieznany element w przestrzeni nazw XSLT w treści szablonu
 (`<xsl:frobnicate/>`) to błąd kompilacji `xslt-stylesheet`, a `xsltproc` wypisuje komunikat i kończy z kodem 0
 (XSLT 1.0 §2.1 pozwala na to tylko w trybie zgodności w przód, `version` różne od `1.0`; ten tryb v0.1 nie
-obsługuje).
+obsługuje). *(2026-12-12)* Tryb zgodności w przód jest od kroku 8 etapu B (ADR 0005 pkt 13); przy `version="1.0"`
+nieznany element XSLT zostaje błędem kompilacji, także z dzieckiem `xsl:fallback` (`xsltproc` wykonuje wtedy
+`xsl:fallback`).
 
 ## Decyzja
 

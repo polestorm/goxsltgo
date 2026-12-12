@@ -119,6 +119,12 @@ For every sample, layers 2 and 3 are equal after normalization (checked by the t
 | `indent-no.xsl` | `input.xml` | exact | 0 | 67 | `d60f65dcc4e2ef87` |  |
 | `indent-html.xsl` | `input.xml` | exact | 0 | 8267 | `df61ba340473cd89` |  |
 | `indent-html-head.xsl` | `input.xml` | exact | 0 | 200 | `003e0ce564eab3f8` |  |
+| `available.xsl` | `input.xml` | exact | 0 | 1293 | `0cb5f8c2d5b9646f` |  |
+| `simplified.xsl` | `input.xml` | exact | 0 | 50 | `9338920f75b86fb5` |  |
+| `simplified-html.xsl` | `input.xml` | exact | 0 | 140 | `4a706be62fc29799` |  |
+| `simplified-import.xsl` | `input.xml` | exact | 0 | 62 | `0582b53e0141ce3e` |  |
+| `forwards.xsl` | `input.xml` | exact | 0 | 142 | `4278855dbbb45334` | compilation error: file /Users/michalglebowski/Documents/Projects/goxsltgo/testdata/cases/forwards.xsl line 1 element stylesheet xsl:version: only 1.1 features … |
+| `extension.xsl` | `input.xml` | exact | 0 | 59 | `6b2a5251baa951df` | xsltApplySequenceConstructor: fallback was not compiled |
 
 ## Error cases (testdata/cases/errors)
 

@@ -34,3 +34,10 @@
     `xsl:copy` a dziedziczone przestrzenie nazw, zapis dużych liczb i liczba cyfr): propozycja — rekomendacja,
     ADR 0003. Żadna z różnic nie występuje w korpusie CRD. *(2026-12-07: rozstrzygnięte — rekomendacja W3C, ADR 0003
     przyjęta. Zamknięte.)*
+11. **`unparsed-entity-uri()` (XSLT 12.4) a goxmlgo** *(2026-12-12)*: funkcja potrzebuje identyfikatora
+    systemowego encji nieparsowanej z DTD dokumentu źródłowego (adres bezwzględny względem adresu deklaracji).
+    goxmlgo v0.5.0 mówi tylko, czy encja istnieje (`Reader.UnparsedEntity`), a identyfikatora nie udostępnia.
+    Propozycja: nowa metoda w goxmlgo (np. `UnparsedEntityURI(name) (systemID, publicID string, ok bool)`,
+    osobne wydanie tam, z testem), potem goxsltgo zbiera encje w filtrze tokenów jak przy `xsl:strip-space`.
+    Do tego czasu funkcja daje `xslt-unsupported`, a `function-available` odpowiada `false`. W korpusie CRD jej
+    nie ma. Do decyzji właściciela: czy dodać to do goxmlgo (inna sesja), czy zostawić funkcję bez obsługi.

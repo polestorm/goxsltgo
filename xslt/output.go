@@ -31,6 +31,9 @@ func (o *outputSpec) merge(el *xpath.Node, prec int) error {
 			continue
 		}
 		if !outputAttrs[a.Local()] {
+			if forwards(el) {
+				continue // nieznany atrybut w trybie zgodności w przód (2.5)
+			}
 			return &Error{Code: CodeStylesheet, Message: "unknown attribute " + a.Local() + " on xsl:output"}
 		}
 		switch a.Local() {

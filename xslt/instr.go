@@ -14,14 +14,41 @@ type instr interface {
 // static zwraca kontekst kompilacji wyrażeń elementu arkusza: przestrzenie nazw w jego zasięgu i funkcje XSLT
 // z adresem bazowym modułu (document()).
 func (c *compiler) static(el *xpath.Node, uri string) xpath.CompileOptions {
-	return xpath.CompileOptions{Namespaces: el, Functions: xsltFuncs(el, uri)}
+	return xpath.CompileOptions{Namespaces: el, Functions: c.funcsFor(el, uri)}
+}
+
+// funcsFor zwraca tablicę funkcji XSLT dla elementu. Funkcje używają elementu tylko do rozwijania QName, więc
+// elementy z tym samym najbliższym przodkiem (albo sobą) deklarującym przestrzenie nazw i z tym samym modułem
+// dzielą jedną tablicę zamiast budować ją dla każdego elementu.
+func (c *compiler) funcsFor(el *xpath.Node, uri string) map[xpath.Name]*xpath.Function {
+	scope := el
+	for s := el; s != nil && s.Kind() == xpath.KindElement; s = s.Parent() {
+		if len(s.DeclaredNamespaces()) > 0 {
+			scope = s
+			break
+		}
+	}
+	k := funcsKey{scope, uri}
+	if f, ok := c.funcs[k]; ok {
+		return f
+	}
+	f := xsltFuncs(scope, uri)
+	if c.funcs == nil {
+		c.funcs = map[funcsKey]map[xpath.Name]*xpath.Function{}
+	}
+	c.funcs[k] = f
+	return f
+}
+
+type funcsKey struct {
+	scope *xpath.Node
+	uri   string
 }
 
 // unsupportedFuncs to funkcje XSLT 1.0, których ta wersja jeszcze nie ma: arkusz z nimi jest odrzucany przy
 // kompilacji (CodeUnsupported), a nie w połowie przekształcenia.
 var unsupportedFuncs = map[string]bool{
 	"unparsed-entity-uri": true,
-	"element-available":   true, "function-available": true,
 }
 
 func (c *compiler) xpathErr(err error, uri string, el *xpath.Node) error {
@@ -48,7 +75,13 @@ func (c *compiler) xpathErr(err error, uri string, el *xpath.Node) error {
 func (c *compiler) expr(src string, el *xpath.Node, uri string) (*xpath.Expr, error) {
 	e, err := xpath.Compile(src, c.static(el, uri))
 	if err != nil {
-		return nil, c.xpathErr(err, uri, el)
+		xe := c.xpathErr(err, uri, el)
+		// w trybie zgodności w przód błędne wyrażenie (2.5), a w każdym trybie wywołanie funkcji rozszerzenia,
+		// której nie ma (14.2), jest błędem dopiero przy obliczeniu
+		if e, ok := xe.(*Error); ok && (forwards(el) || extensionCall(err)) {
+			return deferred(e)
+		}
+		return nil, xe
 	}
 	return e, nil
 }
@@ -184,6 +217,13 @@ func (c *compiler) children(el *xpath.Node, uri string) ([]instr, error) {
 
 func (c *compiler) instruction(el *xpath.Node, uri string) (instr, error) {
 	if el.Space() != xslNS {
+		ext, err := c.isExtension(el, uri)
+		if err != nil {
+			return nil, err
+		}
+		if ext {
+			return c.fallback(el, uri) // goxsltgo nie ma elementów rozszerzeń (14.1)
+		}
 		return c.literalElement(el, uri)
 	}
 	switch el.Local() {
@@ -338,6 +378,9 @@ func (c *compiler) instruction(el *xpath.Node, uri string) (instr, error) {
 		}
 		return &applyImportsInstr{el: el, uri: uri}, nil
 	}
+	if forwards(el) {
+		return c.fallback(el, uri) // nieznany element XSLT w trybie zgodności w przód (2.5)
+	}
 	return nil, c.errAt(CodeStylesheet, uri, el, "unknown XSLT instruction xsl:"+el.Local())
 }
 
@@ -436,6 +479,9 @@ func (c *compiler) applyTemplates(el *xpath.Node, uri string) (instr, error) {
 func (c *compiler) choose(el *xpath.Node, uri string) (instr, error) {
 	in := &chooseInstr{}
 	for _, k := range c.significantChildren(el) {
+		if k.Kind() == xpath.KindElement && k.Space() == xslNS && k.Local() != "when" && k.Local() != "otherwise" && forwards(k) {
+			continue // nieznany element XSLT w trybie zgodności w przód (2.5)
+		}
 		if k.Kind() != xpath.KindElement || k.Space() != xslNS || (k.Local() != "when" && k.Local() != "otherwise") {
 			return nil, c.errAt(CodeStylesheet, uri, el, "xsl:choose may contain only xsl:when and xsl:otherwise")
 		}
