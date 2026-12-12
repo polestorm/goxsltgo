@@ -3,7 +3,10 @@
 All notable changes to goxsltgo. Versions follow semantic versioning; before 1.0.0 a minor version may change
 the API (with an ADR).
 
-## Unreleased (stage B, docs/adr/0005-stage-b.md)
+## v0.2.0 (2026-12-12)
+
+Stage B, steps 1–5 (docs/adr/0005-stage-b.md). Tags are signed since v0.1.0.
+
 
 - `xsl:sort` in `xsl:for-each` and `xsl:apply-templates`: text and number keys, order, several keys, attribute
   value templates; stable. Text is ordered by Unicode code points, as xsltproc does; `case-order` follows the
@@ -21,6 +24,13 @@ the API (with an ADR).
   attributes (`attr-order`), which XSLT leaves to the processor.
 - `ExampleError` now shows an unknown function, since `xsl:key` is no longer refused.
 - New fuzzer `FuzzFormatNumber`.
+- `format-number()` takes the exact decimal value from `strconv` instead of `math/big`; the output is the same and
+  the library adds about 100 kB less to a program (docs/testing.md).
+- The PIT-11(29) and JPK_V7M(3) samples used tax numbers (NIP, PESEL) with valid check digits, two of them of
+  existing companies; they now use fictitious numbers with wrong check digits, like the FA(3) samples, and the
+  xsltproc outputs were made again (docs/provenance.md).
+- Comparison with the other pure-Go XSLT processors measured again at `638179e`: the same agreement with
+  xsltproc; FA(3) compiles in 3.45 ms (3.36 ms in v0.1.0) and the library adds 1,069 kB to a program (966 kB).
 
 ## v0.1.0 (2026-12-10)
 

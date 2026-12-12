@@ -15,20 +15,20 @@ stylesheets (corpus and method are linked under the table):
 | Pages with the same HTML tree, of 20[^dom] | 20 🥇 | 0 | 20 🥇 | 0 |
 | Pages with the same bytes, indentation aside, of 20[^bytes] | 19[^spec] 🥇 | 0 | 0 | 0 |
 | Pages with the same bytes with `indent="no"`, of 20 | 19[^spec] 🥇 | 0 | 0 | 0 |
-| Compiling the FA(3) stylesheet[^time] | 3.36 ms | 2.02 ms 🥇 | 8.13 ms | not ranked |
-| Transforming one FA(3) invoice | 0.56 ms 🥇 | 13.87 ms | 1.08 ms | not ranked |
-| Added to a program[^size] | 966 kB | 644 kB 🥇 | 11,571 kB | 4,814 kB |
+| Compiling the FA(3) stylesheet[^time] | 3.45 ms | 2.04 ms 🥇 | 7.58 ms | not ranked |
+| Transforming one FA(3) invoice | 0.56 ms 🥇 | 13.98 ms | 1.09 ms | not ranked |
+| Added to a program[^size] | 1,069 kB | 644 kB 🥇 | 11,571 kB | 4,814 kB |
 | Modules outside the standard library | 2 | 2 | 1 🥇 | 4 |
-| XSLT version | 1.0, without `xsl:key`, `xsl:sort`, `format-number()` and a few more[^scope] | 1.0 | 2.0 and 3.0 | 3.0, beta |
+| XSLT version | 1.0, without full `xsl:number` and a few more[^scope] | 1.0 | 2.0 and 3.0 | 3.0, beta |
 | Stylesheet modules and `document()` | one resolver for both; nothing else is opened | resolver for `xsl:import` and `xsl:include` | a resolver for each | read from the file system |
 | Cancellation with `context.Context` | yes | no | yes | no |
 | License | Apache 2.0 | BSD 3-Clause | MIT | BSD 3-Clause |
-| Released | v0.1.0 | v0.1.0 | v2.3.1 | v0.0.6 |
+| Released | v0.2.0 | v0.1.0 | v2.3.1 | v0.0.6 |
 
 The documents: [The test corpus](#the-test-corpus). How each number was measured and how to repeat it:
 [How the comparison was measured](#how-the-comparison-was-measured), in full in
 [docs/methodology.md](docs/methodology.md). Raw results: [docs/results/compare.md](docs/results/compare.md),
-measured on 2026-12-07 at commit `d582e15`.
+measured on 2026-12-11 at commit `638179e`.
 
 [^ref]: The candidates are only run, through their public API. goxsltgo is written from the W3C recommendations,
     not from the source code of other implementations ([docs/provenance.md](docs/provenance.md)). Not measured:
@@ -52,17 +52,18 @@ measured on 2026-12-07 at commit `d582e15`.
     The difference is listed in `testdata/samples/differences.tsv`, and the tests accept exactly this one.
 [^time]: Median of 20 runs on an Apple M4. Compiling includes every imported stylesheet. Transforming includes
     parsing the invoice and writing the HTML. Times are ranked only for candidates that render the whole page.
-    speedata/goxslt (3.35 ms and 0.11 ms) leaves out most of it, so its times are not comparable. The measurement
+    speedata/goxslt (3.36 ms and 0.11 ms) leaves out most of it, so its times are not comparable. The measurement
     ran on a working machine; differences under about 10 % are not a ranking.
 [^size]: Size of a program that compiles a stylesheet and transforms one document, minus the same program without
     XSLT; `CGO_ENABLED=0 go build -trimpath -ldflags="-s -w"`, macOS arm64.
-[^scope]: The scope of v0.1 is what the CRD stylesheets use, measured in [docs/results/crd-usage.md](docs/results/crd-usage.md).
-    The rest is refused at compile time with `xslt-unsupported` ([requirements/xslt.md](requirements/xslt.md), XSL-007).
+[^scope]: v0.1 covered what the CRD stylesheets use ([docs/results/crd-usage.md](docs/results/crd-usage.md)); v0.2 adds
+    `xsl:sort`, `xsl:key`, `format-number()`, `xsl:strip-space`, attribute sets and the rest of stage B steps 1–5
+    ([ADR 0005](docs/adr/0005-stage-b.md)). The rest is refused at compile time with `xslt-unsupported` ([requirements/xslt.md](requirements/xslt.md), XSL-007).
 
 ## Why goxsltgo
 
 - **The same page as xsltproc.** The official MF stylesheets give the bytes that xsltproc gives. Where xsltproc
-  departs from the W3C text (five places, one of them on a PIT-11 page: one namespace declaration more), goxsltgo
+  departs from the W3C text (thirteen places, one of them on a PIT-11 page: one namespace declaration more), goxsltgo
   follows the text and says so ([ADR 0003](docs/adr/0003-spec-over-xsltproc.md)).
 - **Nothing is opened behind your back.** `xsl:import`, `xsl:include` and `document()` all go through one resolver
   that you provide. Without it, the stylesheet cannot read a file or the network.
@@ -74,12 +75,13 @@ measured on 2026-12-07 at commit `d582e15`.
 
 Where goxsltgo is weaker:
 
-- It covers less of XSLT 1.0 than go-xslt/xslt: `xsl:key`, `xsl:sort`, `format-number()`, `generate-id()`,
-  `xsl:strip-space`, `xsl:attribute-set`, `xsl:apply-imports` and `xsl:number` without `value` come in stage B
-  ([roadmap](docs/roadmap.md)). A stylesheet that uses them is refused at compile time, never run halfway.
+- It does not have all of XSLT 1.0 yet: `xsl:number` with `level`, `count` or `from`, `disable-output-escaping`,
+  `cdata-section-elements`, output encodings other than UTF-8, simplified stylesheets, forwards-compatible mode,
+  `element-available()`, `function-available()` and `unparsed-entity-uri()` are still to come
+  ([roadmap](docs/roadmap.md), [ADR 0005](docs/adr/0005-stage-b.md)). A stylesheet that uses them is refused at
+  compile time, never run halfway.
 - It has no XSLT 2.0 or 3.0, which knroy/go-xml and speedata/goxslt offer.
 - go-xslt/xslt compiles faster and adds less to a program.
-- It has not been released, and its release fuzzing campaign is still running.
 
 ## Contents
 
@@ -110,12 +112,14 @@ A compiled `*Stylesheet` can be reused. Limits: `Options.MaxDepth` (template nes
 
 ## Status
 
-v0.1.0, released on 2026-12-10 ([docs/CHANGELOG.md](docs/CHANGELOG.md)). The stylesheets for KSeF FA(3) and FA(2), VAT-UE(5), PIT-11(29) and
-JPK_V7M(3) give the same output as xsltproc in all three layers of [ADR 0002](docs/adr/0002-oracle-comparison-layers.md): the result tree
-and the HTML byte for byte, and the indented HTML after whitespace normalization, except the one
-difference that ADR 0003 records. Fuzzing of the current code (commit `d39f6ce`, XPath from goxpathgo):
-24 core hours for each of the two fuzzers, `FuzzCompile` and `FuzzTransformFA3`, longest run 4 h 48 min by the
-clock, no failure; XPath itself is fuzzed in goxpathgo ([docs/test-log.md](docs/test-log.md)).
+v0.2.0, released on 2026-12-12 ([docs/CHANGELOG.md](docs/CHANGELOG.md)): XSLT 1.0 without the parts listed under
+"Where goxsltgo is weaker". The stylesheets for KSeF FA(3) and FA(2), VAT-UE(5), PIT-11(29) and JPK_V7M(3) give the
+same output as xsltproc in all three layers of [ADR 0002](docs/adr/0002-oracle-comparison-layers.md): the result tree
+and the HTML byte for byte, and the indented HTML after whitespace normalization, except the one difference that
+ADR 0003 records. Fuzzing of the released code: 24 core hours for each of the four fuzzers (`FuzzCompile`,
+`FuzzTransformFA3`, `FuzzFormatNumber`, `FuzzStripSpace`), 48 for `FuzzCompile` and `FuzzFormatNumber`, 144 core
+hours in all, longest run 8 h by the clock, no failure; XPath itself is fuzzed in goxpathgo
+([docs/test-log.md](docs/test-log.md)).
 
 ## The test corpus
 

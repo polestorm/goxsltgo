@@ -19,7 +19,7 @@ z danymi podmiotów zamienionymi na fikcyjne przed pierwszym commitem (NIP-y 123
 `pit-11-29/` i `jpk-v7m-3/` (commit `9ae55e7`) dostały przy pisaniu NIP-y z poprawną sumą kontrolną, które
 w wykazie podatników VAT MF należą do istniejących podmiotów, oraz numery PESEL z poprawną sumą; 2026-12-11
 zamienione na te same fikcyjne NIP-y co w `fa3/` i na PESEL-e z błędną sumą (85010112340, 92071512340),
-wyrocznia wygenerowana ponownie. Stare numery zostają w historii (`9ae55e7`, tag v0.1.0).
+wyrocznia wygenerowana ponownie. Stare numery zostają w historii (`9ae55e7`, tag v0.1.0); decyzja właściciela z 2026-12-11: historii nie przepisujemy („niczym nie grozi”).
 
 ## Implementacji nie czytamy
 

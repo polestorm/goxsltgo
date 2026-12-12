@@ -1,5 +1,5 @@
-# date	2026-12-07 22:19 UTC
-# goxsltgo commit	d582e15
+# date	2026-12-11 20:09 UTC
+# goxsltgo commit	638179e
 # go	go1.26.6
 # platform	darwin/arm64
 # cpu	Apple M4
@@ -9,83 +9,83 @@
 # candidate	knroy/go-xml	github.com/knroy/go-xml/v2	v2.3.1
 # candidate	speedata/goxslt	github.com/speedata/goxslt	v0.0.6
 candidate	form	sample	text	dom	layer3	layer2	text_runs	oracle_text_runs	compile_us	transform_us	error	first_difference
-goxsltgo	fa3	korekta-zaliczkowej	true	true	true	true	163	163	3357	616		
-goxsltgo	fa3	korekta	true	true	true	true	150	150	3357	676		
-goxsltgo	fa3	np-ii	true	true	true	true	107	107	3357	545		
-goxsltgo	fa3	pelna	true	true	true	true	506	506	3357	1470		
-goxsltgo	fa3	rozliczeniowa	true	true	true	true	120	120	3357	544		
-goxsltgo	fa3	sprzedaz	true	true	true	true	128	128	3357	557		
-goxsltgo	fa3	uproszczona-marza	true	true	true	true	95	95	3357	478		
-goxsltgo	fa3	waluta-netto	true	true	true	true	118	118	3357	562		
-goxsltgo	fa3	zaliczka	true	true	true	true	139	139	3357	587		
-goxsltgo	fa3	zw	true	true	true	true	129	129	3357	561		
-goxsltgo	fa2	np-ii	true	true	true	true	104	104	2848	537		
-goxsltgo	fa2	sprzedaz	true	true	true	true	125	125	2848	547		
-goxsltgo	fa2	waluta-netto	true	true	true	true	115	115	2848	540		
-goxsltgo	fa2	zw	true	true	true	true	126	126	2848	564		
-goxsltgo	vat-ue5	fikcyjna	true	true	true	true	78	78	1063	624		
-goxsltgo	pit-11-29	korekta-nierezydent	true	true	false	false	531	531	2659	1415		layer 3: got "lass=\"okres\"></div></div><div xmlns:tns=\"http://crd.gov.pl/wzor/2022/11/09/11890", oracle "lass=\"okres\"></div></div><div class=\"prawne\"><table><tr><td class=\"etykieta\" sty"
-goxsltgo	pit-11-29	umowa-o-prace	true	true	true	true	353	353	2659	1163		
-goxsltgo	jpk-v7m-3	korekta-zwrot	true	true	true	true	395	395	2432	1248		
-goxsltgo	jpk-v7m-3	miesiac	true	true	true	true	464	464	2432	1344		
-goxsltgo	jpk-v7m-3	tylko-ewidencja	true	true	true	true	55	55	2432	646		
-go-xslt/xslt	fa3	korekta-zaliczkowej	false	false	false	false	163	163	2022	17958		text: got "|Adres nabywcy|Kod kraju: PL|()|Kod kraju: PL|()|Adres: ul. Wzorcowa 3 00-003 Wa", oracle "|Adres nabywcy|Kod kraju: PL|(POLSKA)|Kod kraju: PL|(POLSKA)|Adres: ul. Wzorcowa"
-go-xslt/xslt	fa3	korekta	false	false	false	false	150	150	2022	23115		text: got "|Adres nabywcy|Kod kraju: PL|()|Kod kraju: PL|()|Adres: ul. Wzorcowa 3 00-003 Wa", oracle "|Adres nabywcy|Kod kraju: PL|(POLSKA)|Kod kraju: PL|(POLSKA)|Adres: ul. Wzorcowa"
-go-xslt/xslt	fa3	np-ii	false	false	false	false	107	107	2022	10146		text: got "|Adres nabywcy|Kod kraju: PL|()|Kod kraju: DE|()|Adres: ul. Przykładowa 1 00-00", oracle "|Adres nabywcy|Kod kraju: PL|(POLSKA)|Kod kraju: DE|(NIEMCY)|Adres: ul. Przykła"
-go-xslt/xslt	fa3	pelna	false	false	false	false	506	506	2022	225288		text: got "|Adres nabywcy|Kod kraju: PL|()|Kod kraju: DE|()|Adres: ul. Wzorcowa 3 00-003 Wa", oracle "|Adres nabywcy|Kod kraju: PL|(POLSKA)|Kod kraju: DE|(NIEMCY)|Adres: ul. Wzorcowa"
-go-xslt/xslt	fa3	rozliczeniowa	false	false	false	false	120	120	2022	10820		text: got "|Adres nabywcy|Kod kraju: PL|()|Kod kraju: PL|()|Adres: ul. Wzorcowa 3 00-003 Wa", oracle "|Adres nabywcy|Kod kraju: PL|(POLSKA)|Kod kraju: PL|(POLSKA)|Adres: ul. Wzorcowa"
-go-xslt/xslt	fa3	sprzedaz	false	false	false	false	128	128	2022	13799		text: got "|Adres nabywcy|Kod kraju: PL|()|Kod kraju: PL|()|Adres: ul. Wzorcowa 3 00-003 Wa", oracle "|Adres nabywcy|Kod kraju: PL|(POLSKA)|Kod kraju: PL|(POLSKA)|Adres: ul. Wzorcowa"
-go-xslt/xslt	fa3	uproszczona-marza	false	false	false	false	95	95	2022	5928		text: got "|Adres nabywcy|Kod kraju: PL|()|Kod kraju:|Adres: ul. Wzorcowa 3 00-003 Warszawa", oracle "|Adres nabywcy|Kod kraju: PL|(POLSKA)|Kod kraju:|Adres: ul. Wzorcowa 3 00-003 Wa"
-go-xslt/xslt	fa3	waluta-netto	false	false	false	false	118	118	2022	10360		text: got "|Adres nabywcy|Kod kraju: PL|()|Kod kraju: PL|()|Adres: ul. Przykładowa 1 00-00", oracle "|Adres nabywcy|Kod kraju: PL|(POLSKA)|Kod kraju: PL|(POLSKA)|Adres: ul. Przykła"
-go-xslt/xslt	fa3	zaliczka	false	false	false	false	139	139	2022	16354		text: got "|Adres nabywcy|Kod kraju: PL|()|Kod kraju: PL|()|Adres: ul. Wzorcowa 3 00-003 Wa", oracle "|Adres nabywcy|Kod kraju: PL|(POLSKA)|Kod kraju: PL|(POLSKA)|Adres: ul. Wzorcowa"
-go-xslt/xslt	fa3	zw	false	false	false	false	129	129	2022	13934		text: got "|Adres nabywcy|Kod kraju: PL|()|Kod kraju: PL|()|Adres: ul. Wzorcowa 3 00-003 Wa", oracle "|Adres nabywcy|Kod kraju: PL|(POLSKA)|Kod kraju: PL|(POLSKA)|Adres: ul. Wzorcowa"
-go-xslt/xslt	fa2	np-ii	false	false	false	false	104	104	1917	10012		text: got "|Adres nabywcy|Kod kraju: PL|()|Kod kraju: DE|()|Adres: ul. Przykładowa 1 00-00", oracle "|Adres nabywcy|Kod kraju: PL|(POLSKA)|Kod kraju: DE|(NIEMCY)|Adres: ul. Przykła"
-go-xslt/xslt	fa2	sprzedaz	false	false	false	false	125	125	1917	10762		text: got "|Adres nabywcy|Kod kraju: PL|()|Kod kraju: PL|()|Adres: ul. Wzorcowa 3 00-003 Wa", oracle "|Adres nabywcy|Kod kraju: PL|(POLSKA)|Kod kraju: PL|(POLSKA)|Adres: ul. Wzorcowa"
-go-xslt/xslt	fa2	waluta-netto	false	false	false	false	115	115	1917	10974		text: got "|Adres nabywcy|Kod kraju: PL|()|Kod kraju: PL|()|Adres: ul. Przykładowa 1 00-00", oracle "|Adres nabywcy|Kod kraju: PL|(POLSKA)|Kod kraju: PL|(POLSKA)|Adres: ul. Przykła"
-go-xslt/xslt	fa2	zw	false	false	false	false	126	126	1917	10859		text: got "|Adres nabywcy|Kod kraju: PL|()|Kod kraju: PL|()|Adres: ul. Wzorcowa 3 00-003 Wa", oracle "|Adres nabywcy|Kod kraju: PL|(POLSKA)|Kod kraju: PL|(POLSKA)|Adres: ul. Wzorcowa"
-go-xslt/xslt	vat-ue5	fikcyjna	false	false	false	false	77	78	558	5127		text: got "adresowana informacja|1)|1471|B. DANE PODATNIKA|Dane Identyfikacyjne|Identyfikat", oracle "adresowana informacja|1)|1471|PIERWSZY MAZOWIECKI URZĄD SKARBOWY W WARSZAWIE|B."
-go-xslt/xslt	pit-11-29	korekta-nierezydent	false	false	false	false	530	531	2566	136261		text: got "owana jest informacja|7)|1228|Cel złożenia formularza:|2. korekta informacji|8", oracle "owana jest informacja|7)|1228|DRUGI URZĄD SKARBOWY KRAKÓW|Cel złożenia formu"
-go-xslt/xslt	pit-11-29	umowa-o-prace	false	false	false	false	352	353	2566	23317		text: got "owana jest informacja|7)|1435|Cel złożenia formularza:|1. złożenie informacj", oracle "owana jest informacja|7)|1435|PIERWSZY URZĄD SKARBOWY WARSZAWA-ŚRÓDMIEŚCIE|C"
-go-xslt/xslt	jpk-v7m-3	korekta-zwrot	false	false	false	false	394	395	1808	63032		text: got "adresowany jest dokument|1228|Cel złożenia formularza|2. korekta|B. DANE PODAT", oracle "adresowany jest dokument|1228|DRUGI URZĄD SKARBOWY KRAKÓW|Cel złożenia formu"
-go-xslt/xslt	jpk-v7m-3	miesiac	false	false	false	false	463	464	1808	75009		text: got "adresowany jest dokument|1435|Cel złożenia formularza|1. złożenie|B. DANE PO", oracle "adresowany jest dokument|1435|PIERWSZY URZĄD SKARBOWY WARSZAWA-ŚRÓDMIEŚCIE|C"
-go-xslt/xslt	jpk-v7m-3	tylko-ewidencja	false	false	false	false	54	55	1808	9559		text: got "adresowany jest dokument|0202|Cel złożenia formularza|1. złożenie|B. DANE PO", oracle "adresowany jest dokument|0202|URZĄD SKARBOWY W BOLESŁAWCU|Cel złożenia formu"
-knroy/go-xml	fa3	korekta-zaliczkowej	true	true	false	false	163	163	8134	1163		layer 3: got "ass=\"kod-formularza\">FA</span>&nbsp;<span class=\"wariant\">(3)</span></td></tr><t", oracle "ass=\"kod-formularza\">FA</span>\u00a0<span class=\"wariant\">(3)</span></td></tr><tr><t"
-knroy/go-xml	fa3	korekta	true	true	false	false	150	150	8134	1875		layer 3: got "ass=\"kod-formularza\">FA</span>&nbsp;<span class=\"wariant\">(3)</span></td></tr><t", oracle "ass=\"kod-formularza\">FA</span>\u00a0<span class=\"wariant\">(3)</span></td></tr><tr><t"
-knroy/go-xml	fa3	np-ii	true	true	false	false	107	107	8134	1030		layer 3: got "ass=\"kod-formularza\">FA</span>&nbsp;<span class=\"wariant\">(3)</span></td></tr><t", oracle "ass=\"kod-formularza\">FA</span>\u00a0<span class=\"wariant\">(3)</span></td></tr><tr><t"
-knroy/go-xml	fa3	pelna	true	true	false	false	506	506	8134	5661		layer 3: got "ass=\"kod-formularza\">FA</span>&nbsp;<span class=\"wariant\">(3)</span></td></tr><t", oracle "ass=\"kod-formularza\">FA</span>\u00a0<span class=\"wariant\">(3)</span></td></tr><tr><t"
-knroy/go-xml	fa3	rozliczeniowa	true	true	false	false	120	120	8134	1053		layer 3: got "ass=\"kod-formularza\">FA</span>&nbsp;<span class=\"wariant\">(3)</span></td></tr><t", oracle "ass=\"kod-formularza\">FA</span>\u00a0<span class=\"wariant\">(3)</span></td></tr><tr><t"
-knroy/go-xml	fa3	sprzedaz	true	true	false	false	128	128	8134	1063		layer 3: got "ass=\"kod-formularza\">FA</span>&nbsp;<span class=\"wariant\">(3)</span></td></tr><t", oracle "ass=\"kod-formularza\">FA</span>\u00a0<span class=\"wariant\">(3)</span></td></tr><tr><t"
-knroy/go-xml	fa3	uproszczona-marza	true	true	false	false	95	95	8134	622		layer 3: got "ass=\"kod-formularza\">FA</span>&nbsp;<span class=\"wariant\">(3)</span></td></tr><t", oracle "ass=\"kod-formularza\">FA</span>\u00a0<span class=\"wariant\">(3)</span></td></tr><tr><t"
-knroy/go-xml	fa3	waluta-netto	true	true	false	false	118	118	8134	1054		layer 3: got "ass=\"kod-formularza\">FA</span>&nbsp;<span class=\"wariant\">(3)</span></td></tr><t", oracle "ass=\"kod-formularza\">FA</span>\u00a0<span class=\"wariant\">(3)</span></td></tr><tr><t"
-knroy/go-xml	fa3	zaliczka	true	true	false	false	139	139	8134	1092		layer 3: got "ass=\"kod-formularza\">FA</span>&nbsp;<span class=\"wariant\">(3)</span></td></tr><t", oracle "ass=\"kod-formularza\">FA</span>\u00a0<span class=\"wariant\">(3)</span></td></tr><tr><t"
-knroy/go-xml	fa3	zw	true	true	false	false	129	129	8134	1095		layer 3: got "ass=\"kod-formularza\">FA</span>&nbsp;<span class=\"wariant\">(3)</span></td></tr><t", oracle "ass=\"kod-formularza\">FA</span>\u00a0<span class=\"wariant\">(3)</span></td></tr><tr><t"
-knroy/go-xml	fa2	np-ii	true	true	false	false	104	104	7484	1024		layer 3: got "ass=\"kod-formularza\">FA</span>&nbsp;<span class=\"wariant\">(2)</span></td></tr><t", oracle "ass=\"kod-formularza\">FA</span>\u00a0<span class=\"wariant\">(2)</span></td></tr><tr><t"
-knroy/go-xml	fa2	sprzedaz	true	true	false	false	125	125	7484	1059		layer 3: got "ass=\"kod-formularza\">FA</span>&nbsp;<span class=\"wariant\">(2)</span></td></tr><t", oracle "ass=\"kod-formularza\">FA</span>\u00a0<span class=\"wariant\">(2)</span></td></tr><tr><t"
-knroy/go-xml	fa2	waluta-netto	true	true	false	false	115	115	7484	1053		layer 3: got "ass=\"kod-formularza\">FA</span>&nbsp;<span class=\"wariant\">(2)</span></td></tr><t", oracle "ass=\"kod-formularza\">FA</span>\u00a0<span class=\"wariant\">(2)</span></td></tr><tr><t"
-knroy/go-xml	fa2	zw	true	true	false	false	126	126	7484	1074		layer 3: got "ass=\"kod-formularza\">FA</span>&nbsp;<span class=\"wariant\">(2)</span></td></tr><t", oracle "ass=\"kod-formularza\">FA</span>\u00a0<span class=\"wariant\">(2)</span></td></tr><tr><t"
-knroy/go-xml	vat-ue5	fikcyjna	true	true	false	false	78	78	2952	774		layer 3: got "\"kod-formularza\">VAT-UE</span>&nbsp;<span class=\"wariant\">(5)</span></td></tr><t", oracle "\"kod-formularza\">VAT-UE</span>\u00a0<span class=\"wariant\">(5)</span></td></tr><tr><t"
-knroy/go-xml	pit-11-29	korekta-nierezydent	true	true	false	false	531	531	11658	2588		layer 3: got "\"kod-formularza\">PIT-11</span>&nbsp;<span class=\"wariant\">(29)</span></td></tr><", oracle "\"kod-formularza\">PIT-11</span>\u00a0<span class=\"wariant\">(29)</span></td></tr><tr><"
-knroy/go-xml	pit-11-29	umowa-o-prace	true	true	false	false	353	353	11658	1897		layer 3: got "\"kod-formularza\">PIT-11</span>&nbsp;<span class=\"wariant\">(29)</span></td></tr><", oracle "\"kod-formularza\">PIT-11</span>\u00a0<span class=\"wariant\">(29)</span></td></tr><tr><"
-knroy/go-xml	jpk-v7m-3	korekta-zwrot	true	true	false	false	395	395	6846	2531		layer 3: got "kod-formularza\">JPK_VAT</span>&nbsp;<span class=\"wariant\">(3)</span></td></tr><t", oracle "kod-formularza\">JPK_VAT</span>\u00a0<span class=\"wariant\">(3)</span></td></tr><tr><t"
-knroy/go-xml	jpk-v7m-3	miesiac	true	true	false	false	464	464	6846	2907		layer 3: got "kod-formularza\">JPK_VAT</span>&nbsp;<span class=\"wariant\">(3)</span></td></tr><t", oracle "kod-formularza\">JPK_VAT</span>\u00a0<span class=\"wariant\">(3)</span></td></tr><tr><t"
-knroy/go-xml	jpk-v7m-3	tylko-ewidencja	true	true	false	false	55	55	6846	812		layer 3: got "kod-formularza\">JPK_VAT</span>&nbsp;<span class=\"wariant\">(3)</span></td></tr><t", oracle "kod-formularza\">JPK_VAT</span>\u00a0<span class=\"wariant\">(3)</span></td></tr><tr><t"
-speedata/goxslt	fa3	korekta-zaliczkowej	false	false	false	false	26	163	3355	143		text: got "e-FAKTURA KSeF|()|Kod systemowy|Krajowy System|e|-Faktur (KS|e|F)", oracle "e-FAKTURA KSeF|FA|(3)|Kod systemowy|FA (3)|Krajowy System|e|-Fakt"
-speedata/goxslt	fa3	korekta	false	false	false	false	26	150	3355	126		text: got "e-FAKTURA KSeF|()|Kod systemowy|Krajowy System|e|-Faktur (KS|e|F)", oracle "e-FAKTURA KSeF|FA|(3)|Kod systemowy|FA (3)|Krajowy System|e|-Fakt"
-speedata/goxslt	fa3	np-ii	false	false	false	false	26	107	3355	110		text: got "e-FAKTURA KSeF|()|Kod systemowy|Krajowy System|e|-Faktur (KS|e|F)", oracle "e-FAKTURA KSeF|FA|(3)|Kod systemowy|FA (3)|Krajowy System|e|-Fakt"
-speedata/goxslt	fa3	pelna	false	false	false	false	26	506	3355	337		text: got "e-FAKTURA KSeF|()|Kod systemowy|Krajowy System|e|-Faktur (KS|e|F)", oracle "e-FAKTURA KSeF|FA|(3)|Kod systemowy|FA (3)|Krajowy System|e|-Fakt"
-speedata/goxslt	fa3	rozliczeniowa	false	false	false	false	26	120	3355	111		text: got "e-FAKTURA KSeF|()|Kod systemowy|Krajowy System|e|-Faktur (KS|e|F)", oracle "e-FAKTURA KSeF|FA|(3)|Kod systemowy|FA (3)|Krajowy System|e|-Fakt"
-speedata/goxslt	fa3	sprzedaz	false	false	false	false	26	128	3355	112		text: got "e-FAKTURA KSeF|()|Kod systemowy|Krajowy System|e|-Faktur (KS|e|F)", oracle "e-FAKTURA KSeF|FA|(3)|Kod systemowy|FA (3)|Krajowy System|e|-Fakt"
-speedata/goxslt	fa3	uproszczona-marza	false	false	false	false	26	95	3355	94		text: got "e-FAKTURA KSeF|()|Kod systemowy|Krajowy System|e|-Faktur (KS|e|F)", oracle "e-FAKTURA KSeF|FA|(3)|Kod systemowy|FA (3)|Krajowy System|e|-Fakt"
-speedata/goxslt	fa3	waluta-netto	false	false	false	false	26	118	3355	109		text: got "e-FAKTURA KSeF|()|Kod systemowy|Krajowy System|e|-Faktur (KS|e|F)", oracle "e-FAKTURA KSeF|FA|(3)|Kod systemowy|FA (3)|Krajowy System|e|-Fakt"
-speedata/goxslt	fa3	zaliczka	false	false	false	false	26	139	3355	131		text: got "e-FAKTURA KSeF|()|Kod systemowy|Krajowy System|e|-Faktur (KS|e|F)", oracle "e-FAKTURA KSeF|FA|(3)|Kod systemowy|FA (3)|Krajowy System|e|-Fakt"
-speedata/goxslt	fa3	zw	false	false	false	false	26	129	3355	116		text: got "e-FAKTURA KSeF|()|Kod systemowy|Krajowy System|e|-Faktur (KS|e|F)", oracle "e-FAKTURA KSeF|FA|(3)|Kod systemowy|FA (3)|Krajowy System|e|-Fakt"
-speedata/goxslt	fa2	np-ii	false	false	false	false	23	104	3213	107		text: got "e-FAKTURA KSeF|()|Kod systemowy|Krajowy System|e|-Faktur (KS|e|F)", oracle "e-FAKTURA KSeF|FA|(2)|Kod systemowy|FA (2)|Krajowy System|e|-Fakt"
-speedata/goxslt	fa2	sprzedaz	false	false	false	false	23	125	3213	112		text: got "e-FAKTURA KSeF|()|Kod systemowy|Krajowy System|e|-Faktur (KS|e|F)", oracle "e-FAKTURA KSeF|FA|(2)|Kod systemowy|FA (2)|Krajowy System|e|-Fakt"
-speedata/goxslt	fa2	waluta-netto	false	false	false	false	23	115	3213	108		text: got "e-FAKTURA KSeF|()|Kod systemowy|Krajowy System|e|-Faktur (KS|e|F)", oracle "e-FAKTURA KSeF|FA|(2)|Kod systemowy|FA (2)|Krajowy System|e|-Fakt"
-speedata/goxslt	fa2	zw	false	false	false	false	23	126	3213	113		text: got "e-FAKTURA KSeF|()|Kod systemowy|Krajowy System|e|-Faktur (KS|e|F)", oracle "e-FAKTURA KSeF|FA|(2)|Kod systemowy|FA (2)|Krajowy System|e|-Fakt"
-speedata/goxslt	vat-ue5	fikcyjna	false	false	false	false	0	78	945	0	xsl:variable name='wschema' select='document($schema)': document('../../../../../../../../../xml/schematy/dziedzinowe/mf/2020/03/11/eD/DefinicjeTypy/KodyUrzedowSkarbowych_v6-0E.xsd'): open /var/folder	
+goxsltgo	fa3	korekta-zaliczkowej	true	true	true	true	163	163	3451	619		
+goxsltgo	fa3	korekta	true	true	true	true	150	150	3451	679		
+goxsltgo	fa3	np-ii	true	true	true	true	107	107	3451	535		
+goxsltgo	fa3	pelna	true	true	true	true	506	506	3451	1454		
+goxsltgo	fa3	rozliczeniowa	true	true	true	true	120	120	3451	549		
+goxsltgo	fa3	sprzedaz	true	true	true	true	128	128	3451	555		
+goxsltgo	fa3	uproszczona-marza	true	true	true	true	95	95	3451	473		
+goxsltgo	fa3	waluta-netto	true	true	true	true	118	118	3451	543		
+goxsltgo	fa3	zaliczka	true	true	true	true	139	139	3451	583		
+goxsltgo	fa3	zw	true	true	true	true	129	129	3451	571		
+goxsltgo	fa2	np-ii	true	true	true	true	104	104	3118	538		
+goxsltgo	fa2	sprzedaz	true	true	true	true	125	125	3118	559		
+goxsltgo	fa2	waluta-netto	true	true	true	true	115	115	3118	544		
+goxsltgo	fa2	zw	true	true	true	true	126	126	3118	565		
+goxsltgo	vat-ue5	fikcyjna	true	true	true	true	78	78	1069	622		
+goxsltgo	pit-11-29	korekta-nierezydent	true	true	false	false	531	531	2759	1402		layer 3: got "lass=\"okres\"></div></div><div xmlns:tns=\"http://crd.gov.pl/wzor/2022/11/09/11890", oracle "lass=\"okres\"></div></div><div class=\"prawne\"><table><tr><td class=\"etykieta\" sty"
+goxsltgo	pit-11-29	umowa-o-prace	true	true	true	true	353	353	2759	1144		
+goxsltgo	jpk-v7m-3	korekta-zwrot	true	true	true	true	395	395	2447	1195		
+goxsltgo	jpk-v7m-3	miesiac	true	true	true	true	464	464	2447	1338		
+goxsltgo	jpk-v7m-3	tylko-ewidencja	true	true	true	true	55	55	2447	641		
+go-xslt/xslt	fa3	korekta-zaliczkowej	false	false	false	false	163	163	2042	17762		text: got "|Adres nabywcy|Kod kraju: PL|()|Kod kraju: PL|()|Adres: ul. Wzorcowa 3 00-003 Wa", oracle "|Adres nabywcy|Kod kraju: PL|(POLSKA)|Kod kraju: PL|(POLSKA)|Adres: ul. Wzorcowa"
+go-xslt/xslt	fa3	korekta	false	false	false	false	150	150	2042	23113		text: got "|Adres nabywcy|Kod kraju: PL|()|Kod kraju: PL|()|Adres: ul. Wzorcowa 3 00-003 Wa", oracle "|Adres nabywcy|Kod kraju: PL|(POLSKA)|Kod kraju: PL|(POLSKA)|Adres: ul. Wzorcowa"
+go-xslt/xslt	fa3	np-ii	false	false	false	false	107	107	2042	10152		text: got "|Adres nabywcy|Kod kraju: PL|()|Kod kraju: DE|()|Adres: ul. Przykładowa 1 00-00", oracle "|Adres nabywcy|Kod kraju: PL|(POLSKA)|Kod kraju: DE|(NIEMCY)|Adres: ul. Przykła"
+go-xslt/xslt	fa3	pelna	false	false	false	false	506	506	2042	226326		text: got "|Adres nabywcy|Kod kraju: PL|()|Kod kraju: DE|()|Adres: ul. Wzorcowa 3 00-003 Wa", oracle "|Adres nabywcy|Kod kraju: PL|(POLSKA)|Kod kraju: DE|(NIEMCY)|Adres: ul. Wzorcowa"
+go-xslt/xslt	fa3	rozliczeniowa	false	false	false	false	120	120	2042	10899		text: got "|Adres nabywcy|Kod kraju: PL|()|Kod kraju: PL|()|Adres: ul. Wzorcowa 3 00-003 Wa", oracle "|Adres nabywcy|Kod kraju: PL|(POLSKA)|Kod kraju: PL|(POLSKA)|Adres: ul. Wzorcowa"
+go-xslt/xslt	fa3	sprzedaz	false	false	false	false	128	128	2042	13830		text: got "|Adres nabywcy|Kod kraju: PL|()|Kod kraju: PL|()|Adres: ul. Wzorcowa 3 00-003 Wa", oracle "|Adres nabywcy|Kod kraju: PL|(POLSKA)|Kod kraju: PL|(POLSKA)|Adres: ul. Wzorcowa"
+go-xslt/xslt	fa3	uproszczona-marza	false	false	false	false	95	95	2042	5932		text: got "|Adres nabywcy|Kod kraju: PL|()|Kod kraju:|Adres: ul. Wzorcowa 3 00-003 Warszawa", oracle "|Adres nabywcy|Kod kraju: PL|(POLSKA)|Kod kraju:|Adres: ul. Wzorcowa 3 00-003 Wa"
+go-xslt/xslt	fa3	waluta-netto	false	false	false	false	118	118	2042	10546		text: got "|Adres nabywcy|Kod kraju: PL|()|Kod kraju: PL|()|Adres: ul. Przykładowa 1 00-00", oracle "|Adres nabywcy|Kod kraju: PL|(POLSKA)|Kod kraju: PL|(POLSKA)|Adres: ul. Przykła"
+go-xslt/xslt	fa3	zaliczka	false	false	false	false	139	139	2042	16539		text: got "|Adres nabywcy|Kod kraju: PL|()|Kod kraju: PL|()|Adres: ul. Wzorcowa 3 00-003 Wa", oracle "|Adres nabywcy|Kod kraju: PL|(POLSKA)|Kod kraju: PL|(POLSKA)|Adres: ul. Wzorcowa"
+go-xslt/xslt	fa3	zw	false	false	false	false	129	129	2042	14127		text: got "|Adres nabywcy|Kod kraju: PL|()|Kod kraju: PL|()|Adres: ul. Wzorcowa 3 00-003 Wa", oracle "|Adres nabywcy|Kod kraju: PL|(POLSKA)|Kod kraju: PL|(POLSKA)|Adres: ul. Wzorcowa"
+go-xslt/xslt	fa2	np-ii	false	false	false	false	104	104	1921	10133		text: got "|Adres nabywcy|Kod kraju: PL|()|Kod kraju: DE|()|Adres: ul. Przykładowa 1 00-00", oracle "|Adres nabywcy|Kod kraju: PL|(POLSKA)|Kod kraju: DE|(NIEMCY)|Adres: ul. Przykła"
+go-xslt/xslt	fa2	sprzedaz	false	false	false	false	125	125	1921	10722		text: got "|Adres nabywcy|Kod kraju: PL|()|Kod kraju: PL|()|Adres: ul. Wzorcowa 3 00-003 Wa", oracle "|Adres nabywcy|Kod kraju: PL|(POLSKA)|Kod kraju: PL|(POLSKA)|Adres: ul. Wzorcowa"
+go-xslt/xslt	fa2	waluta-netto	false	false	false	false	115	115	1921	10144		text: got "|Adres nabywcy|Kod kraju: PL|()|Kod kraju: PL|()|Adres: ul. Przykładowa 1 00-00", oracle "|Adres nabywcy|Kod kraju: PL|(POLSKA)|Kod kraju: PL|(POLSKA)|Adres: ul. Przykła"
+go-xslt/xslt	fa2	zw	false	false	false	false	126	126	1921	10980		text: got "|Adres nabywcy|Kod kraju: PL|()|Kod kraju: PL|()|Adres: ul. Wzorcowa 3 00-003 Wa", oracle "|Adres nabywcy|Kod kraju: PL|(POLSKA)|Kod kraju: PL|(POLSKA)|Adres: ul. Wzorcowa"
+go-xslt/xslt	vat-ue5	fikcyjna	false	false	false	false	77	78	559	5113		text: got "adresowana informacja|1)|1471|B. DANE PODATNIKA|Dane Identyfikacyjne|Identyfikat", oracle "adresowana informacja|1)|1471|PIERWSZY MAZOWIECKI URZĄD SKARBOWY W WARSZAWIE|B."
+go-xslt/xslt	pit-11-29	korekta-nierezydent	false	false	false	false	530	531	2582	137014		text: got "owana jest informacja|7)|1228|Cel złożenia formularza:|2. korekta informacji|8", oracle "owana jest informacja|7)|1228|DRUGI URZĄD SKARBOWY KRAKÓW|Cel złożenia formu"
+go-xslt/xslt	pit-11-29	umowa-o-prace	false	false	false	false	352	353	2582	23424		text: got "owana jest informacja|7)|1435|Cel złożenia formularza:|1. złożenie informacj", oracle "owana jest informacja|7)|1435|PIERWSZY URZĄD SKARBOWY WARSZAWA-ŚRÓDMIEŚCIE|C"
+go-xslt/xslt	jpk-v7m-3	korekta-zwrot	false	false	false	false	394	395	1809	63902		text: got "adresowany jest dokument|1228|Cel złożenia formularza|2. korekta|B. DANE PODAT", oracle "adresowany jest dokument|1228|DRUGI URZĄD SKARBOWY KRAKÓW|Cel złożenia formu"
+go-xslt/xslt	jpk-v7m-3	miesiac	false	false	false	false	463	464	1809	74685		text: got "adresowany jest dokument|1435|Cel złożenia formularza|1. złożenie|B. DANE PO", oracle "adresowany jest dokument|1435|PIERWSZY URZĄD SKARBOWY WARSZAWA-ŚRÓDMIEŚCIE|C"
+go-xslt/xslt	jpk-v7m-3	tylko-ewidencja	false	false	false	false	54	55	1809	8794		text: got "adresowany jest dokument|0202|Cel złożenia formularza|1. złożenie|B. DANE PO", oracle "adresowany jest dokument|0202|URZĄD SKARBOWY W BOLESŁAWCU|Cel złożenia formu"
+knroy/go-xml	fa3	korekta-zaliczkowej	true	true	false	false	163	163	7579	1182		layer 3: got "ass=\"kod-formularza\">FA</span>&nbsp;<span class=\"wariant\">(3)</span></td></tr><t", oracle "ass=\"kod-formularza\">FA</span>\u00a0<span class=\"wariant\">(3)</span></td></tr><tr><t"
+knroy/go-xml	fa3	korekta	true	true	false	false	150	150	7579	1912		layer 3: got "ass=\"kod-formularza\">FA</span>&nbsp;<span class=\"wariant\">(3)</span></td></tr><t", oracle "ass=\"kod-formularza\">FA</span>\u00a0<span class=\"wariant\">(3)</span></td></tr><tr><t"
+knroy/go-xml	fa3	np-ii	true	true	false	false	107	107	7579	1026		layer 3: got "ass=\"kod-formularza\">FA</span>&nbsp;<span class=\"wariant\">(3)</span></td></tr><t", oracle "ass=\"kod-formularza\">FA</span>\u00a0<span class=\"wariant\">(3)</span></td></tr><tr><t"
+knroy/go-xml	fa3	pelna	true	true	false	false	506	506	7579	5740		layer 3: got "ass=\"kod-formularza\">FA</span>&nbsp;<span class=\"wariant\">(3)</span></td></tr><t", oracle "ass=\"kod-formularza\">FA</span>\u00a0<span class=\"wariant\">(3)</span></td></tr><tr><t"
+knroy/go-xml	fa3	rozliczeniowa	true	true	false	false	120	120	7579	1041		layer 3: got "ass=\"kod-formularza\">FA</span>&nbsp;<span class=\"wariant\">(3)</span></td></tr><t", oracle "ass=\"kod-formularza\">FA</span>\u00a0<span class=\"wariant\">(3)</span></td></tr><tr><t"
+knroy/go-xml	fa3	sprzedaz	true	true	false	false	128	128	7579	1066		layer 3: got "ass=\"kod-formularza\">FA</span>&nbsp;<span class=\"wariant\">(3)</span></td></tr><t", oracle "ass=\"kod-formularza\">FA</span>\u00a0<span class=\"wariant\">(3)</span></td></tr><tr><t"
+knroy/go-xml	fa3	uproszczona-marza	true	true	false	false	95	95	7579	641		layer 3: got "ass=\"kod-formularza\">FA</span>&nbsp;<span class=\"wariant\">(3)</span></td></tr><t", oracle "ass=\"kod-formularza\">FA</span>\u00a0<span class=\"wariant\">(3)</span></td></tr><tr><t"
+knroy/go-xml	fa3	waluta-netto	true	true	false	false	118	118	7579	1040		layer 3: got "ass=\"kod-formularza\">FA</span>&nbsp;<span class=\"wariant\">(3)</span></td></tr><t", oracle "ass=\"kod-formularza\">FA</span>\u00a0<span class=\"wariant\">(3)</span></td></tr><tr><t"
+knroy/go-xml	fa3	zaliczka	true	true	false	false	139	139	7579	1112		layer 3: got "ass=\"kod-formularza\">FA</span>&nbsp;<span class=\"wariant\">(3)</span></td></tr><t", oracle "ass=\"kod-formularza\">FA</span>\u00a0<span class=\"wariant\">(3)</span></td></tr><tr><t"
+knroy/go-xml	fa3	zw	true	true	false	false	129	129	7579	1153		layer 3: got "ass=\"kod-formularza\">FA</span>&nbsp;<span class=\"wariant\">(3)</span></td></tr><t", oracle "ass=\"kod-formularza\">FA</span>\u00a0<span class=\"wariant\">(3)</span></td></tr><tr><t"
+knroy/go-xml	fa2	np-ii	true	true	false	false	104	104	7207	1156		layer 3: got "ass=\"kod-formularza\">FA</span>&nbsp;<span class=\"wariant\">(2)</span></td></tr><t", oracle "ass=\"kod-formularza\">FA</span>\u00a0<span class=\"wariant\">(2)</span></td></tr><tr><t"
+knroy/go-xml	fa2	sprzedaz	true	true	false	false	125	125	7207	1063		layer 3: got "ass=\"kod-formularza\">FA</span>&nbsp;<span class=\"wariant\">(2)</span></td></tr><t", oracle "ass=\"kod-formularza\">FA</span>\u00a0<span class=\"wariant\">(2)</span></td></tr><tr><t"
+knroy/go-xml	fa2	waluta-netto	true	true	false	false	115	115	7207	1065		layer 3: got "ass=\"kod-formularza\">FA</span>&nbsp;<span class=\"wariant\">(2)</span></td></tr><t", oracle "ass=\"kod-formularza\">FA</span>\u00a0<span class=\"wariant\">(2)</span></td></tr><tr><t"
+knroy/go-xml	fa2	zw	true	true	false	false	126	126	7207	1103		layer 3: got "ass=\"kod-formularza\">FA</span>&nbsp;<span class=\"wariant\">(2)</span></td></tr><t", oracle "ass=\"kod-formularza\">FA</span>\u00a0<span class=\"wariant\">(2)</span></td></tr><tr><t"
+knroy/go-xml	vat-ue5	fikcyjna	true	true	false	false	78	78	2888	778		layer 3: got "\"kod-formularza\">VAT-UE</span>&nbsp;<span class=\"wariant\">(5)</span></td></tr><t", oracle "\"kod-formularza\">VAT-UE</span>\u00a0<span class=\"wariant\">(5)</span></td></tr><tr><t"
+knroy/go-xml	pit-11-29	korekta-nierezydent	true	true	false	false	531	531	11580	2608		layer 3: got "\"kod-formularza\">PIT-11</span>&nbsp;<span class=\"wariant\">(29)</span></td></tr><", oracle "\"kod-formularza\">PIT-11</span>\u00a0<span class=\"wariant\">(29)</span></td></tr><tr><"
+knroy/go-xml	pit-11-29	umowa-o-prace	true	true	false	false	353	353	11580	1887		layer 3: got "\"kod-formularza\">PIT-11</span>&nbsp;<span class=\"wariant\">(29)</span></td></tr><", oracle "\"kod-formularza\">PIT-11</span>\u00a0<span class=\"wariant\">(29)</span></td></tr><tr><"
+knroy/go-xml	jpk-v7m-3	korekta-zwrot	true	true	false	false	395	395	6878	2520		layer 3: got "kod-formularza\">JPK_VAT</span>&nbsp;<span class=\"wariant\">(3)</span></td></tr><t", oracle "kod-formularza\">JPK_VAT</span>\u00a0<span class=\"wariant\">(3)</span></td></tr><tr><t"
+knroy/go-xml	jpk-v7m-3	miesiac	true	true	false	false	464	464	6878	2892		layer 3: got "kod-formularza\">JPK_VAT</span>&nbsp;<span class=\"wariant\">(3)</span></td></tr><t", oracle "kod-formularza\">JPK_VAT</span>\u00a0<span class=\"wariant\">(3)</span></td></tr><tr><t"
+knroy/go-xml	jpk-v7m-3	tylko-ewidencja	true	true	false	false	55	55	6878	804		layer 3: got "kod-formularza\">JPK_VAT</span>&nbsp;<span class=\"wariant\">(3)</span></td></tr><t", oracle "kod-formularza\">JPK_VAT</span>\u00a0<span class=\"wariant\">(3)</span></td></tr><tr><t"
+speedata/goxslt	fa3	korekta-zaliczkowej	false	false	false	false	26	163	3363	143		text: got "e-FAKTURA KSeF|()|Kod systemowy|Krajowy System|e|-Faktur (KS|e|F)", oracle "e-FAKTURA KSeF|FA|(3)|Kod systemowy|FA (3)|Krajowy System|e|-Fakt"
+speedata/goxslt	fa3	korekta	false	false	false	false	26	150	3363	130		text: got "e-FAKTURA KSeF|()|Kod systemowy|Krajowy System|e|-Faktur (KS|e|F)", oracle "e-FAKTURA KSeF|FA|(3)|Kod systemowy|FA (3)|Krajowy System|e|-Fakt"
+speedata/goxslt	fa3	np-ii	false	false	false	false	26	107	3363	112		text: got "e-FAKTURA KSeF|()|Kod systemowy|Krajowy System|e|-Faktur (KS|e|F)", oracle "e-FAKTURA KSeF|FA|(3)|Kod systemowy|FA (3)|Krajowy System|e|-Fakt"
+speedata/goxslt	fa3	pelna	false	false	false	false	26	506	3363	342		text: got "e-FAKTURA KSeF|()|Kod systemowy|Krajowy System|e|-Faktur (KS|e|F)", oracle "e-FAKTURA KSeF|FA|(3)|Kod systemowy|FA (3)|Krajowy System|e|-Fakt"
+speedata/goxslt	fa3	rozliczeniowa	false	false	false	false	26	120	3363	110		text: got "e-FAKTURA KSeF|()|Kod systemowy|Krajowy System|e|-Faktur (KS|e|F)", oracle "e-FAKTURA KSeF|FA|(3)|Kod systemowy|FA (3)|Krajowy System|e|-Fakt"
+speedata/goxslt	fa3	sprzedaz	false	false	false	false	26	128	3363	114		text: got "e-FAKTURA KSeF|()|Kod systemowy|Krajowy System|e|-Faktur (KS|e|F)", oracle "e-FAKTURA KSeF|FA|(3)|Kod systemowy|FA (3)|Krajowy System|e|-Fakt"
+speedata/goxslt	fa3	uproszczona-marza	false	false	false	false	26	95	3363	102		text: got "e-FAKTURA KSeF|()|Kod systemowy|Krajowy System|e|-Faktur (KS|e|F)", oracle "e-FAKTURA KSeF|FA|(3)|Kod systemowy|FA (3)|Krajowy System|e|-Fakt"
+speedata/goxslt	fa3	waluta-netto	false	false	false	false	26	118	3363	112		text: got "e-FAKTURA KSeF|()|Kod systemowy|Krajowy System|e|-Faktur (KS|e|F)", oracle "e-FAKTURA KSeF|FA|(3)|Kod systemowy|FA (3)|Krajowy System|e|-Fakt"
+speedata/goxslt	fa3	zaliczka	false	false	false	false	26	139	3363	127		text: got "e-FAKTURA KSeF|()|Kod systemowy|Krajowy System|e|-Faktur (KS|e|F)", oracle "e-FAKTURA KSeF|FA|(3)|Kod systemowy|FA (3)|Krajowy System|e|-Fakt"
+speedata/goxslt	fa3	zw	false	false	false	false	26	129	3363	110		text: got "e-FAKTURA KSeF|()|Kod systemowy|Krajowy System|e|-Faktur (KS|e|F)", oracle "e-FAKTURA KSeF|FA|(3)|Kod systemowy|FA (3)|Krajowy System|e|-Fakt"
+speedata/goxslt	fa2	np-ii	false	false	false	false	23	104	3224	103		text: got "e-FAKTURA KSeF|()|Kod systemowy|Krajowy System|e|-Faktur (KS|e|F)", oracle "e-FAKTURA KSeF|FA|(2)|Kod systemowy|FA (2)|Krajowy System|e|-Fakt"
+speedata/goxslt	fa2	sprzedaz	false	false	false	false	23	125	3224	105		text: got "e-FAKTURA KSeF|()|Kod systemowy|Krajowy System|e|-Faktur (KS|e|F)", oracle "e-FAKTURA KSeF|FA|(2)|Kod systemowy|FA (2)|Krajowy System|e|-Fakt"
+speedata/goxslt	fa2	waluta-netto	false	false	false	false	23	115	3224	106		text: got "e-FAKTURA KSeF|()|Kod systemowy|Krajowy System|e|-Faktur (KS|e|F)", oracle "e-FAKTURA KSeF|FA|(2)|Kod systemowy|FA (2)|Krajowy System|e|-Fakt"
+speedata/goxslt	fa2	zw	false	false	false	false	23	126	3224	111		text: got "e-FAKTURA KSeF|()|Kod systemowy|Krajowy System|e|-Faktur (KS|e|F)", oracle "e-FAKTURA KSeF|FA|(2)|Kod systemowy|FA (2)|Krajowy System|e|-Fakt"
+speedata/goxslt	vat-ue5	fikcyjna	false	false	false	false	0	78	955	0	xsl:variable name='wschema' select='document($schema)': document('../../../../../../../../../xml/schematy/dziedzinowe/mf/2020/03/11/eD/DefinicjeTypy/KodyUrzedowSkarbowych_v6-0E.xsd'): open /var/folder	
 speedata/goxslt	pit-11-29	korekta-nierezydent	false	false	false	false	0	531	0	0	XSLT: in imported ../../../../../xml/schematy/dziedzinowe/mf/2022/03/15/eD/PITR/PIT-R(21)_Z_v1-0E.xsl: XSLT: circular import/include detected: /var/folders/xt/9my6lc6n5dzdlftzxt63mys00000gn/T/goxsltgo	
 speedata/goxslt	pit-11-29	umowa-o-prace	false	false	false	false	0	353	0	0	XSLT: in imported ../../../../../xml/schematy/dziedzinowe/mf/2022/03/15/eD/PITR/PIT-R(21)_Z_v1-0E.xsl: XSLT: circular import/include detected: /var/folders/xt/9my6lc6n5dzdlftzxt63mys00000gn/T/goxsltgo	
-speedata/goxslt	jpk-v7m-3	korekta-zwrot	false	false	false	false	0	395	2899	0	xsl:variable name='wschema' select='document($schema)': document('../../../../../../../../../xml/schematy/dziedzinowe/mf/2022/01/05/eD/KodyUrzedowSkarbowych/KodyUrzedowSkarbowych_v8-0E.xsd'): open /va	
-speedata/goxslt	jpk-v7m-3	miesiac	false	false	false	false	0	464	2899	0	xsl:variable name='wschema' select='document($schema)': document('../../../../../../../../../xml/schematy/dziedzinowe/mf/2022/01/05/eD/KodyUrzedowSkarbowych/KodyUrzedowSkarbowych_v8-0E.xsd'): open /va	
-speedata/goxslt	jpk-v7m-3	tylko-ewidencja	false	false	false	false	0	55	2899	0	xsl:variable name='wschema' select='document($schema)': document('../../../../../../../../../xml/schematy/dziedzinowe/mf/2022/01/05/eD/KodyUrzedowSkarbowych/KodyUrzedowSkarbowych_v8-0E.xsd'): open /va	
+speedata/goxslt	jpk-v7m-3	korekta-zwrot	false	false	false	false	0	395	2879	0	xsl:variable name='wschema' select='document($schema)': document('../../../../../../../../../xml/schematy/dziedzinowe/mf/2022/01/05/eD/KodyUrzedowSkarbowych/KodyUrzedowSkarbowych_v8-0E.xsd'): open /va	
+speedata/goxslt	jpk-v7m-3	miesiac	false	false	false	false	0	464	2879	0	xsl:variable name='wschema' select='document($schema)': document('../../../../../../../../../xml/schematy/dziedzinowe/mf/2022/01/05/eD/KodyUrzedowSkarbowych/KodyUrzedowSkarbowych_v8-0E.xsd'): open /va	
+speedata/goxslt	jpk-v7m-3	tylko-ewidencja	false	false	false	false	0	55	2879	0	xsl:variable name='wschema' select='document($schema)': document('../../../../../../../../../xml/schematy/dziedzinowe/mf/2022/01/05/eD/KodyUrzedowSkarbowych/KodyUrzedowSkarbowych_v8-0E.xsd'): open /va	

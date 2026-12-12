@@ -153,4 +153,5 @@ packages.
 | Date | goxsltgo commit | Machine | Raw result |
 |---|---|---|---|
 | 2026-12-07 | `d25f936` (library code as committed) | Apple M4, macOS 27.0.1, Go 1.26.6, darwin/arm64, mains power | replaced by the next run; in the history of `docs/results/` at commit `e91b752` |
-| 2026-12-07 | `d582e15` (clean tree; 20 samples, goxsltgo on goxpathgo `842f29c`) | Apple M4, macOS 27.0.1, Go 1.26.6, darwin/arm64, mains power; other sessions running (load average about 7 at the start) | [results/compare.md](results/compare.md), [compare.tsv](results/compare.tsv), [compare-size.tsv](results/compare-size.tsv) |
+| 2026-12-07 | `d582e15` (clean tree; 20 samples, goxsltgo on goxpathgo `842f29c`) | Apple M4, macOS 27.0.1, Go 1.26.6, darwin/arm64, mains power; other sessions running (load average about 7 at the start) | replaced by the next run; in the history of `docs/results/` at commit `d12c3e0` |
+| 2026-12-11 | `638179e` (clean library code; stage B steps 1–5, goxpathgo v0.1.0) | Apple M4, macOS 27.0.1, Go 1.26.6, darwin/arm64, mains power; other sessions running (load average about 2) | [results/compare.md](results/compare.md), [compare.tsv](results/compare.tsv), [compare-size.tsv](results/compare-size.tsv) |

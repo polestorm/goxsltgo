@@ -99,3 +99,33 @@ ended with `PASS`. The fuzz cache was removed after the run.
 | Fuzzer | Station | Date | Wall clock | Processes | Core hours | Execs | New inputs | Failures |
 |---|---|---|---|---|---|---|---|---|
 | `FuzzCompile` (`./xslt`) | M6 (darwin/arm64) | 2026-12-11 12:00–16:00 | 4 h | 6 | 24.0 | 2 871 875 322 | 569 | 0 |
+
+### Comparison runs
+
+| Date | Commit | Corpus | Result | Raw output |
+|---|---|---|---|---|
+| 2026-12-11 | `638179e` (goxpathgo v0.1.0) | CRD samples (20, five families; PIT-11 and JPK_V7M with the fictitious tax numbers of `029ba62`) with go-xslt/xslt 0.1.0, knroy/go-xml 2.3.1, speedata/goxslt 0.0.6 | the same as at `d582e15`: same visible text and HTML tree as xsltproc: goxsltgo 20, knroy/go-xml 20, others 0; same bytes (layers 2 and 3): goxsltgo 19 (the ADR 0003 difference in `differences.tsv`), others 0; speedata/goxslt errors on 6 | `docs/results/compare.md`, method `docs/methodology.md` |
+
+### Fuzzing after the change to `strconv`
+
+Campaign on commit `638179e`, which changed only `format-number()` (`xslt/decimal.go`, exact decimal from `strconv`
+instead of `math/big`) since `5654cfa`. Queued on M5 Pro and moved to pgx1 before it started, run outside pgx1's
+night window at the owner's request (2026-12-11). 18 processes; on pgx1 only the 10 fast cores count, so core hours
+are wall clock × 10. Test binary built with `-fuzz` (the log starts with `gathering baseline coverage`), Go 1.26.6;
+the run ended with `PASS`. The fuzz cache was removed; no failing input, so nothing was added to `testdata/fuzz`.
+
+| Fuzzer | Station | Date | Wall clock | Processes | Core hours | Execs | New inputs | Failures |
+|---|---|---|---|---|---|---|---|---|
+| `FuzzFormatNumber` (`./xslt`) | pgx1 (linux/arm64, GB10) | 2026-12-11 21:07–23:31 | 2 h 24 min | 18 | 24.0 | 4 713 128 772 | 146 | 0 |
+
+## v0.2.0 (2026-12-12)
+
+Released from the commit tagged `v0.2.0` (signed tag), with goxpathgo v0.1.0 and goxmlgo v0.5.0. The library code is
+that of `638179e`. Fuzzing of that code: the campaign on `5654cfa` above (four fuzzers, 24 core hours each, and
+`FuzzCompile` again on M6, 24 core hours), whose code differs from `638179e` only in `xslt/decimal.go`, and the
+campaign on `638179e` for `FuzzFormatNumber` (24 core hours); no failure. The comparison in the README was
+measured at `638179e`.
+
+| Date | Commit | What | Result | How |
+|---|---|---|---|---|
+| 2026-12-11 | `638179e` + release documents | unit tests with the race detector, the CRD corpus in three layers, the tests of the four tools, the CRD manifest, a build without cgo | pass; 43 files match the manifest | `go test -race ./...`, `go -C tools/<tool> test ./...`, `go -C tools/crdfetch run . verify -root ../../testdata/crd`, `CGO_ENABLED=0 go build ./...` |
