@@ -94,7 +94,7 @@ For every sample, layers 2 and 3 are equal after normalization (checked by the t
 | `document.xsl` | `input.xml` | exact | 0 | 118 | `8971857e353f20f3` |  |
 | `html.xsl` | `input.xml` | exact | 0 | 568 | `97622f6073bbddc2` |  |
 | `xmlns.xsl` | `input.xml` | exact | 0 | 295 | `535b226ca4133ee7` |  |
-| `defaultmethod.xsl` | `input.xml` | normalized | 0 | 36 | `fecbad81d32ed2de` |  |
+| `defaultmethod.xsl` | `input.xml` | exact | 0 | 36 | `fecbad81d32ed2de` |  |
 | `text.xsl` | `input.xml` | exact | 0 | 16 | `8cf97cd2d0fbbbc4` |  |
 | `builtin.xsl` | `input.xml` | exact | 0 | 92 | `7e72b35a81a1a688` |  |
 | `html-attrs.xsl` | `input.xml` | exact | 0 | 1619 | `1cd49ad8820d7e69` |  |
@@ -114,6 +114,11 @@ For every sample, layers 2 and 3 are equal after normalization (checked by the t
 | `encoding-ascii.xsl` | `input.xml` | exact | 0 | 241 | `d178326ff0d5b05c` |  |
 | `encoding-latin1.xsl` | `input.xml` | exact | 0 | 304 | `ae051cbcba7f4a8f` |  |
 | `encoding-latin1-xml.xsl` | `input.xml` | exact | 0 | 270 | `7dc6459c2400ba92` |  |
+| `indent-xml.xsl` | `input.xml` | exact | 0 | 3157 | `e1ed21c622bed54f` |  |
+| `indent-default.xsl` | `input.xml` | exact | 0 | 140 | `6ecec6ce0091d880` |  |
+| `indent-no.xsl` | `input.xml` | exact | 0 | 67 | `d60f65dcc4e2ef87` |  |
+| `indent-html.xsl` | `input.xml` | exact | 0 | 8267 | `df61ba340473cd89` |  |
+| `indent-html-head.xsl` | `input.xml` | exact | 0 | 200 | `003e0ce564eab3f8` |  |
 
 ## Error cases (testdata/cases/errors)
 

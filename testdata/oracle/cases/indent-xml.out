@@ -1,0 +1,92 @@
+<?xml version="1.0"?>
+<!DOCTYPE out SYSTEM "out.dtd">
+<!--top-->
+<?pi top?><out a="1">
+  <empty/>
+  <text>x</text>
+  <mixed><d><e/></d>t<f><g/></f></mixed>
+  <ws><o/> <o/></ws>
+  <raw><o/><r/></raw>
+  <nested>
+    <!--k-->
+    <?p q?>
+    <h>
+      <i>z</i>
+      <j/>
+    </h>
+  </nested>
+  <c><![CDATA[cdata]]></c>
+  <c>
+    <o/>
+  </c>
+  <item n="1">Trzy &amp; &lt;trzy&gt;</item>
+  <item n="2">Jeden</item>
+  <item n="3">Dwa i pół</item>
+  <d1>
+    <d2>
+      <d3>
+        <d4>
+          <d5>
+            <d6>
+              <d7>
+                <d8>
+                  <d9>
+                    <d10>
+                      <d11>
+                        <d12>
+                          <d13>
+                            <d14>
+                              <d15>
+                                <d16>
+                                  <d17>
+                                    <d18>
+                                      <d19>
+                                        <d20>
+                                          <d21>
+                                            <d22>
+                                              <d23>
+                                                <d24>
+                                                  <d25>
+                                                    <d26>
+                                                      <d27>
+                                                        <d28>
+                                                          <d29>
+                                                            <d30>
+                                                            <d31>
+                                                            <d32>
+                                                            <d33>
+                                                            <x/>
+                                                            </d33>
+                                                            </d32>
+                                                            </d31>
+                                                            </d30>
+                                                          </d29>
+                                                        </d28>
+                                                      </d27>
+                                                    </d26>
+                                                  </d25>
+                                                </d24>
+                                              </d23>
+                                            </d22>
+                                          </d21>
+                                        </d20>
+                                      </d19>
+                                    </d18>
+                                  </d17>
+                                </d16>
+                              </d15>
+                            </d14>
+                          </d13>
+                        </d12>
+                      </d11>
+                    </d10>
+                  </d9>
+                </d8>
+              </d7>
+            </d6>
+          </d5>
+        </d4>
+      </d3>
+    </d2>
+  </d1>
+</out><!--end-->

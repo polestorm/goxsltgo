@@ -126,8 +126,9 @@ func corpusSamples(t *testing.T) []corpusSample {
 	return out
 }
 
-// TestCorpusOracle porównuje wynik z wyrocznią xsltproc w trzech warstwach (ADR 0002).
-// REQ: OUT-005, OUT-003, OUT-002, OUT-001, XSL-001, XSL-002, XSL-005, XSL-006
+// TestCorpusOracle porównuje wynik z wyrocznią xsltproc w trzech warstwach (ADR 0002), od 2026-12-12 wszystkie
+// co do bajtu (OUT-009).
+// REQ: OUT-005, OUT-009, OUT-003, OUT-002, OUT-001, XSL-001, XSL-002, XSL-005, XSL-006
 func TestCorpusOracle(t *testing.T) {
 	diffs := knownDifferences(t)
 	for _, cs := range corpusSamples(t) {
@@ -166,22 +167,10 @@ func TestCorpusOracle(t *testing.T) {
 				if err != nil {
 					t.Fatal(err)
 				}
-				rawEqual := bytes.Equal(got, want)
-				if layer.method == "" {
-					got, want = normalize(got), normalize(want)
-				}
 				if hasDiff {
 					if n, ok := equalWithInserts(got, want, kd.insert); !ok || n != kd.count {
 						t.Errorf("known difference (differences.tsv): %d inserts of %q, want %d; equal otherwise: %v\n%s",
 							n, kd.insert, kd.count, ok, firstDiff(got, want))
-					}
-					return
-				}
-				if layer.method == "" {
-					if !bytes.Equal(got, want) {
-						t.Errorf("layer 3 (after normalization): %s", firstDiff(got, want))
-					} else if !rawEqual {
-						t.Logf("layer 3 equal after normalization, not byte for byte")
 					}
 					return
 				}

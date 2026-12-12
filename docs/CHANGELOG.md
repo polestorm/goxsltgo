@@ -18,6 +18,11 @@ the API (with an ADR).
   comment, a processing instruction, `script` or `style` content or the `text` method it is an error
   `xslt-result-tree` (XSLT 1.0 section 16; xsltproc writes a reference there, ADR 0003). Other encodings are
   refused with `xslt-unsupported`.
+- Indentation and line breaks as xsltproc writes them, byte for byte: the `xml` method ends a non-empty result
+  with a newline and, with `indent="yes"`, indents element-only content by two spaces a level; the `html` method
+  breaks lines around block elements. The CRD corpus now matches xsltproc byte for byte in all three layers
+  (layer 3 was compared after whitespace normalization). Content of an empty HTML element (`br`, `img`, …) is
+  not written, as xsltproc does. Use `indent="no"` for output without added whitespace.
 
 ## v0.2.0 (2026-12-12)
 

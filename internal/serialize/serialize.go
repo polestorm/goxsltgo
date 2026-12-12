@@ -20,7 +20,10 @@ type Settings struct {
 	Standalone                   string
 	DoctypePublic, DoctypeSystem string
 	Indent                       bool
-	MediaType                    string
+	// IndentNo: indent="no" wprost; xsltproc pisze wtedy w metodzie xml wynik bez nowych wierszy po węzłach
+	// najwyższego poziomu i bez nowego wiersza na końcu
+	IndentNo  bool
+	MediaType string
 	// CDATA: elementy z cdata-section-elements (przestrzeń, nazwa lokalna); ich dzieci tekstowe metoda xml
 	// zapisuje jako sekcje CDATA
 	CDATA map[[2]string]bool
@@ -230,11 +233,44 @@ func writeXML(w *writer, root *xpath.Node, s Settings) {
 		}
 		w.put("?>\n")
 	}
+	// nowe wiersze między węzłami najwyższego poziomu według xsltproc (czarna skrzynka, testdata/cases/indent*.xsl):
+	// po DOCTYPE, po komentarzu, za którym coś jest, i na końcu, gdy indent nie jest "no"
+	lines := !s.IndentNo
 	writeDoctype(w, root, s, false)
+	if lines && documentElementName(root) != "" && s.DoctypeSystem != "" {
+		w.putByte('\n')
+	}
 	x := &xmlWriter{w: w, indent: s.Indent, cdata: s.CDATA}
 	for c := root.FirstChild(); c != nil; c = c.NextSibling() {
-		x.node(c, scope{}, 0)
+		x.node(c, scope{}, 0, x.indent)
+		if lines && c.Kind() == xpath.KindComment && c.NextSibling() != nil {
+			w.putByte('\n')
+		}
 	}
+	if lines && root.FirstChild() != nil {
+		w.putByte('\n')
+	}
+}
+
+// maxIndent: wcięcie rośnie o dwie spacje na poziom do 60, jak w xsltproc.
+const maxIndent = 60
+
+func indentLine(w *writer, depth int) {
+	w.putByte('\n')
+	for range min(2*depth, maxIndent) {
+		w.putByte(' ')
+	}
+}
+
+// hasText: element ma dziecko tekstowe (także tekst bez escapowania); wtedy xsltproc nie wcina nic w jego
+// poddrzewie.
+func hasText(n *xpath.Node) bool {
+	for c := n.FirstChild(); c != nil; c = c.NextSibling() {
+		if c.Kind() == xpath.KindText || isRawMarker(c) {
+			return true
+		}
+	}
+	return false
 }
 
 type xmlWriter struct {
@@ -244,7 +280,8 @@ type xmlWriter struct {
 	cdata  map[[2]string]bool
 }
 
-func (x *xmlWriter) node(n *xpath.Node, sc scope, depth int) {
+// node zapisuje węzeł; format: wcięcia w tym poddrzewie (indent="yes" i brak tekstu wyżej).
+func (x *xmlWriter) node(n *xpath.Node, sc scope, depth int, format bool) {
 	w := x.w
 	switch n.Kind() {
 	case xpath.KindText:
@@ -286,11 +323,19 @@ func (x *xmlWriter) node(n *xpath.Node, sc scope, depth int) {
 			return
 		}
 		w.putByte('>')
-		if x.cdata[[2]string{n.Space(), n.Local()}] {
-			x.cdataChildren(n, inner, depth)
-		} else {
+		format = format && !hasText(n)
+		switch {
+		case x.cdata[[2]string{n.Space(), n.Local()}]:
+			x.cdataChildren(n, inner, depth, format)
+		case format:
 			for c := n.FirstChild(); c != nil; c = c.NextSibling() {
-				x.node(c, inner, depth+1)
+				indentLine(w, depth+1)
+				x.node(c, inner, depth+1, true)
+			}
+			indentLine(w, depth)
+		default:
+			for c := n.FirstChild(); c != nil; c = c.NextSibling() {
+				x.node(c, inner, depth+1, false)
 			}
 		}
 		w.put("</")
@@ -301,7 +346,7 @@ func (x *xmlWriter) node(n *xpath.Node, sc scope, depth int) {
 
 // cdataChildren zapisuje dzieci elementu z cdata-section-elements (16.1): kolejne węzły tekstu, także tekst bez
 // escapowania, razem jako jedna sekcja CDATA, a "]]>" rozdzielone między dwie sekcje.
-func (x *xmlWriter) cdataChildren(n *xpath.Node, sc scope, depth int) {
+func (x *xmlWriter) cdataChildren(n *xpath.Node, sc scope, depth int, format bool) {
 	var run strings.Builder
 	flush := func() {
 		if run.Len() > 0 {
@@ -317,10 +362,16 @@ func (x *xmlWriter) cdataChildren(n *xpath.Node, sc scope, depth int) {
 			x.raw = !x.raw
 		default:
 			flush()
-			x.node(c, sc, depth+1)
+			if format {
+				indentLine(x.w, depth+1)
+			}
+			x.node(c, sc, depth+1, format)
 		}
 	}
 	flush()
+	if format && n.FirstChild() != nil {
+		indentLine(x.w, depth)
+	}
 }
 
 // --- html ---
@@ -407,23 +458,94 @@ func (h *htmlWriter) node(n *xpath.Node, sc scope, raw bool) {
 			writeHTMLAttrValue(w, v)
 		}
 		w.putByte('>')
-		if isHTML(n) && lname == "head" {
+		head := isHTML(n) && lname == "head"
+		if isHTML(n) && htmlEmpty[lname] {
+			return // element pusty: bez znacznika końcowego i, jak w xsltproc, bez treści
+		}
+		// dzieci widziane przez wcięcia: bez znaczników RawMarker i bez meta Content-Type, który zastępujemy;
+		// w head pierwszym dzieckiem jest wstawiany meta (element)
+		block := h.s.Indent && isHTML(n) && htmlBlock[lname]
+		var lastText bool
+		if block {
+			kids, firstText := 0, false
+			if head {
+				kids = 1
+			}
+			for c := n.FirstChild(); c != nil; c = c.NextSibling() {
+				if isRawMarker(c) || head && isMeta(c) {
+					continue
+				}
+				if kids == 0 {
+					firstText = c.Kind() == xpath.KindText
+				}
+				kids++
+				lastText = c.Kind() == xpath.KindText
+			}
+			block = kids >= 2
+			if block && !firstText {
+				w.putByte('\n')
+			}
+		}
+		if head {
 			w.strict(`<meta http-equiv="Content-Type" content="`+h.contentType()+`">`, "the content type")
 		}
-		if isHTML(n) && htmlEmpty[lname] && n.NumChildren() == 0 {
-			return
-		}
+		// nowy wiersz między dziećmi (nie w p, pre i nie na najwyższym poziomie)
+		between := h.s.Indent && !(isHTML(n) && (lname == "p" || lname == "pre"))
 		childRaw := isHTML(n) && htmlRaw[lname]
+		var prev *xpath.Node
+		first := true
+		if head {
+			first = false // prev = wstawiony meta
+		}
 		for c := n.FirstChild(); c != nil; c = c.NextSibling() {
-			if isHTML(n) && lname == "head" && isMeta(c) {
+			if head && isMeta(c) {
 				continue // xsltproc zastępuje własny meta Content-Type
 			}
+			if !isRawMarker(c) {
+				if between && !first && lineAfter(prev, head) && c.Kind() != xpath.KindText {
+					w.putByte('\n')
+				}
+				prev, first = c, false
+			}
 			h.node(c, inner, childRaw)
+		}
+		if block && !lastText {
+			w.putByte('\n')
 		}
 		w.put("</")
 		w.strict(qname(n), "an element name")
 		w.put(">")
 	}
+}
+
+// Wcięcia metody html według xsltproc (czarna skrzynka, testdata/cases/indent-html*.xsl): bez spacji, tylko
+// nowe wiersze. htmlBlock: elementy z nowym wierszem po znaczniku początkowym i przed końcowym, gdy mają co
+// najmniej dwoje dzieci i dziecko z brzegu nie jest tekstem. htmlLineAfter: elementy, po których następne
+// rodzeństwo (nie tekst) zaczyna się od nowego wiersza.
+var htmlBlock = map[string]bool{
+	"address": true, "blockquote": true, "body": true, "caption": true, "center": true, "colgroup": true,
+	"dd": true, "dir": true, "div": true, "dl": true, "dt": true, "fieldset": true, "form": true,
+	"frameset": true, "h1": true, "h2": true, "h3": true, "h4": true, "h5": true, "h6": true, "head": true,
+	"html": true, "legend": true, "li": true, "menu": true, "noframes": true, "noscript": true, "ol": true,
+	"optgroup": true, "option": true, "style": true, "table": true, "tbody": true, "td": true, "tfoot": true,
+	"th": true, "thead": true, "title": true, "tr": true, "ul": true,
+}
+
+var htmlLineAfter = func() map[string]bool {
+	m := map[string]bool{"p": true, "pre": true, "area": true, "base": true, "col": true, "frame": true,
+		"hr": true, "isindex": true, "link": true, "meta": true, "param": true}
+	for k := range htmlBlock {
+		m[k] = true
+	}
+	return m
+}()
+
+// lineAfter: po dziecku prev zaczyna się nowy wiersz; prev nil przy head to wstawiany meta.
+func lineAfter(prev *xpath.Node, head bool) bool {
+	if prev == nil {
+		return head
+	}
+	return isHTML(prev) && htmlLineAfter[strings.ToLower(prev.Local())]
 }
 
 func (h *htmlWriter) contentType() string {

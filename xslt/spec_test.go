@@ -44,7 +44,7 @@ func TestSpecWhereXsltprocDiffers(t *testing.T) {
 	}
 	// XSLT 7.5: xsl:copy kopiuje węzły przestrzeni nazw elementu, także dziedziczone; xsltproc kopiuje tylko
 	// deklaracje z samego elementu
-	got, err := run(t, `<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform"><xsl:output method="xml" omit-xml-declaration="yes"/>`+
+	got, err := run(t, `<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform"><xsl:output method="xml" omit-xml-declaration="yes" indent="no"/>`+
 		`<xsl:template match="/"><r><xsl:for-each select="*/item"><xsl:copy/></xsl:for-each></r></xsl:template></xsl:stylesheet>`,
 		`<root xmlns:p="urn:p"><item/></root>`, Options{})
 	if err != nil {
@@ -55,7 +55,7 @@ func TestSpecWhereXsltprocDiffers(t *testing.T) {
 	}
 	// XSLT 7.1.1: element wynikowy dostaje węzły przestrzeni nazw elementu z arkusza, także wewnątrz instrukcji;
 	// xsltproc zostawia je tylko elementom stojącym wprost w xsl:template (tu pomija xmlns:t na z i w)
-	got, err = run(t, `<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:t="urn:t"><xsl:output method="xml" omit-xml-declaration="yes"/>`+
+	got, err = run(t, `<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:t="urn:t"><xsl:output method="xml" omit-xml-declaration="yes" indent="no"/>`+
 		`<xsl:template match="/"><xsl:element name="r"><xsl:if test="true()"><z/></xsl:if><xsl:for-each select="*"><w/></xsl:for-each></xsl:element></xsl:template></xsl:stylesheet>`,
 		`<a/>`, Options{})
 	if err != nil {
@@ -63,6 +63,25 @@ func TestSpecWhereXsltprocDiffers(t *testing.T) {
 	}
 	if want := `<r><z xmlns:t="urn:t"/><w xmlns:t="urn:t"/></r>`; got != want {
 		t.Errorf("literal result element: got %q, want %q", got, want)
+	}
+	// XSLT 16.1: doctype-public bez doctype-system nie daje deklaracji typu; xsltproc pisze PUBLIC "x" ""
+	got, err = run(t, `<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform"><xsl:output doctype-public="x"/>`+
+		`<xsl:template match="/"><a/></xsl:template></xsl:stylesheet>`, `<a/>`, Options{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if want := "<?xml version=\"1.0\"?>\n<a/>\n"; got != want {
+		t.Errorf("doctype-public alone: got %q, want %q", got, want)
+	}
+	// XSLT 16.1: metoda xml zawsze pisze deklarację XML, gdy omit-xml-declaration nie jest yes; xsltproc przy
+	// pustym wyniku nie pisze nic
+	got, err = run(t, `<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">`+
+		`<xsl:template match="/"/></xsl:stylesheet>`, `<a/>`, Options{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if want := "<?xml version=\"1.0\"?>\n"; got != want {
+		t.Errorf("empty result: got %q, want %q", got, want)
 	}
 }
 

@@ -37,5 +37,7 @@ nakładka skompilowana przez nasz procesor; oba sposoby dają porównywalne wyni
 - Kryterium blokujące v0.1 (ADR 0001): warstwy 1 i 2 równe co do bajtu, warstwa 3 równa po `Normalize`, dla
   wszystkich próbek FA(3) i FA(2).
 - Odtworzenie heurystyki wcięć libxslt nie jest warunkiem wydania; zgodność warstwy 3 co do bajtu raportujemy
-  i możemy do niej dojść później.
+  i możemy do niej dojść później. *(2026-12-12)* Doszliśmy: wcięcia odtworzone z obserwacji czarnej skrzynki
+  (ADR 0005 pkt 12, OUT-009), `TestCorpusOracle` porównuje warstwę 3 co do bajtu. `Normalize` zostaje
+  w `tools/oracle` i `tools/compare`, gdzie porównujemy kandydatów, którzy wcięć `xsltproc` nie odtwarzają.
 - Trzy zestawy oczekiwanych wyników zamiast jednego (ok. 40 KB na próbkę).

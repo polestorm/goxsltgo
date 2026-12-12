@@ -10,7 +10,7 @@ xpath.xsl	input.xml	exact
 document.xsl	input.xml	exact
 html.xsl	input.xml	exact
 xmlns.xsl	input.xml	exact
-defaultmethod.xsl	input.xml	normalized
+defaultmethod.xsl	input.xml	exact
 text.xsl	input.xml	exact
 builtin.xsl	input.xml	exact
 html-attrs.xsl	input.xml	exact
@@ -30,3 +30,8 @@ cdata-html.xsl	input.xml	exact
 encoding-ascii.xsl	input.xml	exact
 encoding-latin1.xsl	input.xml	exact
 encoding-latin1-xml.xsl	input.xml	exact
+indent-xml.xsl	input.xml	exact
+indent-default.xsl	input.xml	exact
+indent-no.xsl	input.xml	exact
+indent-html.xsl	input.xml	exact
+indent-html-head.xsl	input.xml	exact

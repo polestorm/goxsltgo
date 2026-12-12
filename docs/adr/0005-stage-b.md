@@ -32,7 +32,7 @@ Brakuje, według kodu v0.1.0:
       2026-12-10**, XSL-014, XSL-015, XSL-016);
    6. pełne `xsl:number` (**zrobione 2026-12-12**, XSL-017);
    7. `disable-output-escaping`, `cdata-section-elements`, kodowania (**zrobione 2026-12-12**, OUT-010, OUT-011,
-      OUT-012), `doctype-*` dla `xml`, wcięcia;
+      OUT-012), `doctype-*` dla `xml`, wcięcia (**zrobione 2026-12-12**, OUT-009);
    8. funkcje `*-available`, `system-property`, `unparsed-entity-uri`, arkusz uproszczony, tryb zgodności w przód.
 
    Każdy krok: najpierw przypadek w `testdata/cases` z wynikiem `xsltproc` (`tools/oracle`), testy błędów
@@ -124,6 +124,22 @@ Brakuje, według kodu v0.1.0:
     kodowania według 16.1–16.3: odwołanie znakowe w tekście i atrybutach, podział sekcji CDATA, błąd tam, gdzie
     odwołań nie ma. Wyrocznia sprawdza tylko US-ASCII i ISO-8859-1, bo `xsltproc` z macOS psuje wynik w innych
     kodowaniach jednobajtowych (ADR 0003); reszta ma testy jednostkowe.
+12. **Wcięcia i nowe wiersze** *(dopisane 2026-12-12, krok 7)*. 16.1 i 16.2 pozwalają procesorowi dodać białe
+    znaki przy `indent="yes"`, nie mówią jak. Odtwarzamy `xsltproc` co do bajtu z obserwacji czarnej skrzynki
+    (przypadki `indent-*.xsl` z wyrocznią), więc warstwa 3 korpusu CRD przechodzi bez normalizacji:
+    - `xml`: nowy wiersz po deklaracji zawsze; przy `indent` innym niż `no` także po DOCTYPE, po komentarzu
+      najwyższego poziomu z następnym rodzeństwem i na końcu niepustego wyniku. `indent="yes"`: każde dziecko
+      elementu w nowym wierszu, wcięte o 2 spacje na poziom (najwyżej 60), znacznik końcowy w nowym wierszu;
+      element z choćby jednym dzieckiem tekstowym (także białym albo bez escapowania) pisany jest w całości bez
+      wcięć;
+    - `html`: tylko nowe wiersze, bez spacji. Elementy blokowe (`div`, `table`, `tr`, `td`, `head`, `body`, …;
+      tabela `htmlBlock`) z co najmniej dwojgiem dzieci dostają nowy wiersz po znaczniku początkowym i przed
+      końcowym, o ile dziecko z brzegu nie jest tekstem; po elemencie blokowym, `p`, `pre` i pustym elemencie
+      blokowym (`hr`, `link`, `meta`, …) następne rodzeństwo, które nie jest tekstem, zaczyna nowy wiersz, poza
+      wnętrzem `p` i `pre`. Elementy w przestrzeni nazw i najwyższy poziom bez zmian. Pusty element HTML nie
+      ma treści ani znacznika końcowego, nawet gdy w drzewie ma dzieci (jak `xsltproc`).
+    Reguły są heurystyką `xsltproc`, nie specyfikacji; arkusz, który zależy od białych znaków, powinien ustawić
+    `indent="no"`. Koszt: bez nowych alokacji (`BenchmarkTransformFA3` bez zmian, `docs/testing.md`).
 
 ## Skutki
 

@@ -5,7 +5,7 @@ import (
 	"testing"
 )
 
-const xmlHead = `<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform"><xsl:output method="xml" omit-xml-declaration="yes"/>`
+const xmlHead = `<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform"><xsl:output method="xml" omit-xml-declaration="yes" indent="no"/>`
 
 // TestAttributeSetMerge: deklaracje zbioru o tej samej nazwie łączą się od najniższego pierwszeństwa,
 // w kolejności arkusza; każda dodaje najpierw atrybuty używanych zbiorów (w kolejności listy), potem własne,
@@ -19,7 +19,7 @@ func TestAttributeSetMerge(t *testing.T) {
 		`<xsl:attribute-set name="s"><xsl:attribute name="a">imp-a</xsl:attribute><xsl:attribute name="e">imp-e</xsl:attribute></xsl:attribute-set>` +
 		`</xsl:stylesheet>`
 	main := `<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform"><xsl:import href="imp.xsl"/>` +
-		`<xsl:output method="xml" omit-xml-declaration="yes"/>` +
+		`<xsl:output method="xml" omit-xml-declaration="yes" indent="no"/>` +
 		`<xsl:attribute-set name="s" use-attribute-sets="u"><xsl:attribute name="x">s1</xsl:attribute><xsl:attribute name="p">s1</xsl:attribute></xsl:attribute-set>` +
 		`<xsl:attribute-set name="s" use-attribute-sets="t"><xsl:attribute name="x">s2</xsl:attribute><xsl:attribute name="q">s2</xsl:attribute></xsl:attribute-set>` +
 		`<xsl:attribute-set name="t"><xsl:attribute name="t1">t</xsl:attribute><xsl:attribute name="p">t</xsl:attribute></xsl:attribute-set>` +
@@ -105,13 +105,13 @@ func TestApplyImports(t *testing.T) {
 // REQ: XSL-016
 func TestNamespaceAlias(t *testing.T) {
 	got, err := run(t, `<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:o="urn:old">`+
-		`<xsl:output method="xml" omit-xml-declaration="yes"/><xsl:namespace-alias stylesheet-prefix="o" result-prefix="#default"/>`+
+		`<xsl:output method="xml" omit-xml-declaration="yes" indent="no"/><xsl:namespace-alias stylesheet-prefix="o" result-prefix="#default"/>`+
 		`<xsl:template match="/"><o:e o:a="1"><x/></o:e></xsl:template></xsl:stylesheet>`, `<a/>`, Options{})
 	if want := `<e a="1"><x/></e>`; err != nil || got != want {
 		t.Errorf("to null namespace: got %q, %v, want %q", got, err, want)
 	}
 	got, err = run(t, `<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:n="urn:new" exclude-result-prefixes="n">`+
-		`<xsl:output method="xml" omit-xml-declaration="yes"/><xsl:namespace-alias stylesheet-prefix="#default" result-prefix="n"/>`+
+		`<xsl:output method="xml" omit-xml-declaration="yes" indent="no"/><xsl:namespace-alias stylesheet-prefix="#default" result-prefix="n"/>`+
 		`<xsl:template match="/"><e a="1"/></xsl:template></xsl:stylesheet>`, `<a/>`, Options{})
 	if want := `<e xmlns="urn:new" a="1"/>`; err != nil || got != want {
 		t.Errorf("from null namespace: got %q, %v, want %q", got, err, want)

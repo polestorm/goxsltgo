@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<!DOCTYPE out PUBLIC "-//X//DTD x//EN" "x.dtd">
+<!--a-->
+<!--b-->
+<?p q?><out><a><b/></a><!--in--></out><!--c-->
+tail

@@ -37,6 +37,8 @@ FA(3), FA(2) i VAT-UE(5) dają wynik równy wyroczni we wszystkich trzech warstw
 | znak spoza kodowania wyniku w nazwie, komentarzu, instrukcji przetwarzania, treści `script`/`style` albo w metodzie `text` *(dopisane 2026-12-12, ADR 0005)* | XSLT 16.1–16.3: tam, gdzie nie ma odwołań znakowych, procesor powinien zgłosić błąd | wstawia odwołanie znakowe (nazwa `<&#380;>` nie jest już poprawnym XML) | błąd `xslt-result-tree` |
 | `encoding` ISO-8859-2, windows-1250 albo alias (np. `latin1`) w metodzie `xml` *(dopisane 2026-12-12, ADR 0005)* | XSLT 16.1: zapis w podanym kodowaniu | wynik zepsuty (zgubione znaki i znaczniki, np. `&#60;/script>`); poprawnie tylko UTF-8, UTF-16, US-ASCII i ISO-8859-1 | zapis w podanym kodowaniu (tablice z `iconv`) |
 | kodowanie, którego procesor nie zna (`encoding="bogus"`) *(dopisane 2026-12-12, ADR 0005)* | XSLT 16.1: procesor może zgłosić błąd, a jeśli nie, powinien użyć UTF-8 albo UTF-16 | pisze UTF-8, ale w deklaracji zostawia `encoding="bogus"` | błąd `xslt-unsupported` |
+| `doctype-public` bez `doctype-system` w metodzie `xml` *(dopisane 2026-12-12, ADR 0005)* | XSLT 16.1: deklarację typu dokumentu pisze się, gdy jest `doctype-system`; samo `doctype-public` jest bez znaczenia | `<!DOCTYPE a PUBLIC "x" "">` (pusty identyfikator systemowy) | bez deklaracji typu dokumentu |
+| pusty wynik w metodzie `xml` *(dopisane 2026-12-12, ADR 0005)* | XSLT 16.1: deklaracja XML, o ile `omit-xml-declaration` nie jest `yes` | nic (zero bajtów) | `<?xml version="1.0"?>` i nowy wiersz |
 
 Dodatkowo goxsltgo jest surowszy w jednym miejscu: nieznany element w przestrzeni nazw XSLT w treści szablonu
 (`<xsl:frobnicate/>`) to błąd kompilacji `xslt-stylesheet`, a `xsltproc` wypisuje komunikat i kończy z kodem 0

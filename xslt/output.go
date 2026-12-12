@@ -104,6 +104,7 @@ func (o *outputSpec) settings(root *xpath.Node) serialize.Settings {
 	if s.Encoding == "" {
 		s.Encoding = "UTF-8"
 	}
+	s.IndentNo = v["indent"] == "no"
 	switch ind := v["indent"]; {
 	case ind == "yes":
 		s.Indent = true
