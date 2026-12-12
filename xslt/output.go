@@ -11,6 +11,8 @@ import (
 type outputSpec struct {
 	vals map[string]string
 	prec map[string]int
+	// cdata: suma cdata-section-elements ze wszystkich xsl:output, bez względu na pierwszeństwo (16)
+	cdata map[[2]string]bool
 }
 
 var outputAttrs = map[string]bool{
@@ -33,7 +35,22 @@ func (o *outputSpec) merge(el *xpath.Node, prec int) error {
 		}
 		switch a.Local() {
 		case "cdata-section-elements":
-			return &Error{Code: CodeUnsupported, Message: "cdata-section-elements is not supported yet"}
+			// nazwy QName rozwijane deklaracjami z xsl:output, z przestrzenią domyślną dla nazw bez prefiksu
+			for _, q := range strings.Fields(a.Value()) {
+				prefix, local, ok := strings.Cut(q, ":")
+				if !ok {
+					prefix, local = "", q
+				}
+				space, found := el.LookupNamespace(prefix)
+				if !isNCName(local) || prefix != "" && (!isNCName(prefix) || !found) {
+					return &Error{Code: CodeStylesheet, Message: "cdata-section-elements: " + q + " is not a QName in scope"}
+				}
+				if o.cdata == nil {
+					o.cdata = map[[2]string]bool{}
+				}
+				o.cdata[[2]string{space, local}] = true
+			}
+			continue
 		case "method":
 			switch a.Value() {
 			case "xml", "html", "text":
@@ -41,8 +58,10 @@ func (o *outputSpec) merge(el *xpath.Node, prec int) error {
 				return &Error{Code: CodeUnsupported, Message: "output method " + a.Value() + " is not supported"}
 			}
 		case "encoding":
-			if !strings.EqualFold(a.Value(), "UTF-8") {
-				return &Error{Code: CodeUnsupported, Message: "output encoding " + a.Value() + " is not supported (only UTF-8)"}
+			// 16.1 pozwala zgłosić błąd dla kodowania, którego procesor nie obsługuje
+			if _, ok := serialize.LookupEncoding(a.Value()); !ok {
+				return &Error{Code: CodeUnsupported, Message: "output encoding " + a.Value() + " is not supported " +
+					"(UTF-8, UTF-16, US-ASCII, ISO-8859-1, ISO-8859-2 and windows-1250 are)"}
 			}
 		}
 		// moduły idą od najniższego pierwszeństwa, więc późniejszy (wyższy albo równy) wygrywa
@@ -66,11 +85,13 @@ func (o *outputSpec) settings(root *xpath.Node) serialize.Settings {
 		DoctypePublic: v["doctype-public"],
 		DoctypeSystem: v["doctype-system"],
 		MediaType:     v["media-type"],
+		CDATA:         o.cdata,
 	}
 	if s.Method == "" {
 		s.Method = "xml"
 		for c := root.FirstChild(); c != nil; c = c.NextSibling() {
-			if c.Kind() == xpath.KindText && strings.Trim(c.Value(), " \t\r\n") == "" {
+			if c.Kind() == xpath.KindText && strings.Trim(c.Value(), " \t\r\n") == "" ||
+				c.Kind() == xpath.KindProcInst && c.Local() == serialize.RawMarker {
 				continue
 			}
 			if c.Kind() == xpath.KindElement && c.Space() == "" && strings.EqualFold(c.Local(), "html") {

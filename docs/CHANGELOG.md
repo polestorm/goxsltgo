@@ -9,6 +9,15 @@ the API (with an ADR).
   tokens and separators, decimal digits of every Unicode digit family, `grouping-separator` and `grouping-size`
   as attribute value templates; `lang` and `letter-value` are accepted. Where xsltproc departs from the
   recommendation and its errata E23 and E24, goxsltgo follows them (ADR 0003, ADR 0005). New fuzzer `FuzzNumber`.
+- `disable-output-escaping` on `xsl:text` and `xsl:value-of`, kept through result tree fragments copied with
+  `xsl:copy-of`, as xsltproc does.
+- `cdata-section-elements`: text in the listed elements is written as CDATA sections by the `xml` method. The
+  names of every `xsl:output` count, imported ones too, which xsltproc ignores (ADR 0003).
+- Output encodings UTF-16, US-ASCII, ISO-8859-1, ISO-8859-2 and windows-1250, besides UTF-8. A character the
+  encoding lacks becomes a character reference in text and attributes and splits a CDATA section; in a name, a
+  comment, a processing instruction, `script` or `style` content or the `text` method it is an error
+  `xslt-result-tree` (XSLT 1.0 section 16; xsltproc writes a reference there, ADR 0003). Other encodings are
+  refused with `xslt-unsupported`.
 
 ## v0.2.0 (2026-12-12)
 

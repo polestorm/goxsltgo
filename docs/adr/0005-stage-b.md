@@ -31,7 +31,8 @@ Brakuje, według kodu v0.1.0:
    5. `xsl:apply-imports`, `xsl:attribute-set` z `use-attribute-sets`, `xsl:namespace-alias` (**zrobione
       2026-12-10**, XSL-014, XSL-015, XSL-016);
    6. pełne `xsl:number` (**zrobione 2026-12-12**, XSL-017);
-   7. `disable-output-escaping`, `cdata-section-elements`, kodowania, `doctype-*` dla `xml`, wcięcia;
+   7. `disable-output-escaping`, `cdata-section-elements`, kodowania (**zrobione 2026-12-12**, OUT-010, OUT-011,
+      OUT-012), `doctype-*` dla `xml`, wcięcia;
    8. funkcje `*-available`, `system-property`, `unparsed-entity-uri`, arkusz uproszczony, tryb zgodności w przód.
 
    Każdy krok: najpierw przypadek w `testdata/cases` z wynikiem `xsltproc` (`tools/oracle`), testy błędów
@@ -106,6 +107,23 @@ Brakuje, według kodu v0.1.0:
      dodatnią liczbą całkowitą, wyłącza grupowanie; grupowanie obejmuje zera dopełnienia (`0001` → `00.12`).
    `level="any"` przechodzi wstecz cały dokument przed węzłem, więc numerowanie każdego węzła dużego dokumentu
    ma koszt kwadratowy; przerywa je `context.Context`, a pamięci nie zajmuje. Nowy fuzzer `FuzzNumber`.
+10. **Tekst bez escapowania w drzewie wyniku** *(dopisane 2026-12-12, krok 7)*. Model danych XPath nie ma
+    znacznika „bez escapowania” na węźle tekstu, a goxpathgo skleja sąsiednie węzły tekstu. Tekst z
+    `disable-output-escaping="yes"` otaczamy więc dwiema instrukcjami przetwarzania o pustym celu
+    (`serialize.RawMarker`), których arkusz nie może utworzyć (pusta nazwa to błąd) i których parser nie przepuści.
+    Serializer przełącza na nich escapowanie, a wartość tekstowa fragmentu drzewa wyniku je pomija. Daje to
+    zachowanie `xsltproc`: `xsl:copy-of` fragmentu zachowuje tekst bez escapowania, a napis z fragmentu,
+    wartość atrybutu i komentarza mają tekst zwykły (naprawa, na którą 16.4 pozwala). Bez zmian w goxpathgo.
+    Przy okazji wyszło, że `xsltproc` w metodzie `xml` kończy wynik znakiem nowego wiersza, gdy `indent` nie jest
+    ustawione na `no`; to część wcięć (OUT-009), dalej w kroku 7.
+11. **Kodowania wyniku** *(dopisane 2026-12-12, krok 7)*. Obsługujemy UTF-8 i UTF-16 (16.1 ich wymaga; UTF-16
+    little-endian ze znacznikiem kolejności bajtów, jak `xsltproc`), US-ASCII, ISO-8859-1 oraz ISO-8859-2
+    i windows-1250, potrzebne polskim dokumentom. Bez zależności: kodowania jednobajtowe to tablice górnej
+    połowy bajtów, odczytane z `iconv` uruchamianego jako czarna skrzynka i sprawdzane z nim w teście, gdy jest
+    w systemie. Inne kodowanie to `xslt-unsupported` (16.1 na to pozwala), zamiast cichego UTF-8. Znak spoza
+    kodowania według 16.1–16.3: odwołanie znakowe w tekście i atrybutach, podział sekcji CDATA, błąd tam, gdzie
+    odwołań nie ma. Wyrocznia sprawdza tylko US-ASCII i ISO-8859-1, bo `xsltproc` z macOS psuje wynik w innych
+    kodowaniach jednobajtowych (ADR 0003); reszta ma testy jednostkowe.
 
 ## Skutki
 

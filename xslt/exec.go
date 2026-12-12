@@ -101,7 +101,12 @@ func (s *Stylesheet) transform(ctx context.Context, src *xpath.Document, params 
 	if err != nil {
 		return err
 	}
-	return serialize.Write(w, doc.Root(), s.output.settings(doc.Root()))
+	err = serialize.Write(w, doc.Root(), s.output.settings(doc.Root()))
+	var ce *serialize.CharError
+	if errors.As(err, &ce) {
+		return &Error{Code: CodeResultTree, Message: ce.Error()}
+	}
+	return err
 }
 
 func (t *transform) newSeq() int {
@@ -335,9 +340,18 @@ func (f *frame) evalParams(ds []*varDecl) ([]*binding, error) {
 
 // --- instrukcje ---
 
-type textInstr struct{ s string }
+// textInstr to xsl:text; raw: disable-output-escaping="yes".
+type textInstr struct {
+	s   string
+	raw bool
+}
 
-func (in *textInstr) exec(_ *frame, out *builder) error { return out.text(in.s) }
+func (in *textInstr) exec(_ *frame, out *builder) error {
+	if in.raw {
+		return out.rawText(in.s)
+	}
+	return out.text(in.s)
+}
 
 type literalAttr struct {
 	space, local, prefix string
@@ -497,12 +511,18 @@ func (in *chooseInstr) exec(f *frame, out *builder) error {
 	return execSeq(in.otherwise, f, out)
 }
 
-type valueOfInstr struct{ sel *xpath.Expr }
+type valueOfInstr struct {
+	sel *xpath.Expr
+	raw bool
+}
 
 func (in *valueOfInstr) exec(f *frame, out *builder) error {
 	v, err := f.eval(in.sel)
 	if err != nil {
 		return err
+	}
+	if in.raw {
+		return out.rawText(xpath.ToString(v))
 	}
 	return out.text(xpath.ToString(v))
 }
@@ -779,6 +799,27 @@ func (b *builder) text(s string) error {
 		b.lastText = true
 	}
 	return buildErr(b.b.Text(s))
+}
+
+// rawText dodaje tekst bez escapowania (disable-output-escaping, 16.4): węzeł tekstu między dwoma znacznikami,
+// instrukcjami przetwarzania o pustym celu, których arkusz nie może utworzyć. Serializer przełącza na nich
+// escapowanie; wartość tekstowa fragmentu drzewa wyniku znaczniki pomija, więc w napisie, atrybucie
+// i komentarzu tekst jest zwykły (naprawa, na którą 16.4 pozwala), a xsl:copy-of fragmentu niesie je dalej.
+func (b *builder) rawText(s string) error {
+	if s == "" {
+		return nil
+	}
+	if err := b.count(1); err != nil {
+		return err
+	}
+	b.lastText = false
+	if err := b.b.ProcInst(serialize.RawMarker, ""); err != nil {
+		return buildErr(err)
+	}
+	if err := b.b.Text(s); err != nil {
+		return buildErr(err)
+	}
+	return buildErr(b.b.ProcInst(serialize.RawMarker, ""))
 }
 
 func (b *builder) comment(s string) error {

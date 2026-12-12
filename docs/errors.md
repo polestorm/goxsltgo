@@ -13,7 +13,7 @@ the underlying error (an XPath error, a Resolver error, a parse error).
 | `xslt-resolve` | `CodeResolve` | `xsl:import`, `xsl:include` or `document()` could not load a resource: no `Resolver`, or the `Resolver` failed |
 | `xslt-unknown-template` | `CodeUnknownTemplate` | `xsl:call-template` names a template that does not exist (found at compile time) |
 | `xslt-circular` | `CodeCircular` | a global variable depends on itself, or modules import or include each other in a cycle |
-| `xslt-result-tree` | `CodeResultTree` | the transformation built a result XSLT 1.0 forbids: an attribute after children or outside an element, `--` or a final `-` in a comment, `?>` in a processing instruction, an invalid name |
+| `xslt-result-tree` | `CodeResultTree` | the transformation built a result XSLT 1.0 forbids: an attribute after children or outside an element, `--` or a final `-` in a comment, `?>` in a processing instruction, an invalid name, a character the output encoding cannot write where a character reference is not allowed (a name, a comment, a processing instruction, `script` or `style` content, the `text` method) |
 | `xslt-terminated` | `CodeTerminated` | `xsl:message terminate="yes"` stopped the transformation |
 | `xpath-syntax` | `CodeXPathSyntax` | an expression or pattern is not valid XPath 1.0 |
 | `xpath-unknown-function` | `CodeXPathUnknownFunction` | an expression calls a function that does not exist |

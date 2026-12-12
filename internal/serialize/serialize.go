@@ -21,22 +21,43 @@ type Settings struct {
 	DoctypePublic, DoctypeSystem string
 	Indent                       bool
 	MediaType                    string
+	// CDATA: elementy z cdata-section-elements (przestrzeń, nazwa lokalna); ich dzieci tekstowe metoda xml
+	// zapisuje jako sekcje CDATA
+	CDATA map[[2]string]bool
 }
+
+// RawMarker to cel instrukcji przetwarzania, która otacza tekst z disable-output-escaping (16.4). Pusty cel nie
+// jest nazwą, więc arkusz ani dokument takiej instrukcji nie utworzy; zapis jej nie wypisuje, tylko przełącza
+// escapowanie tekstu.
+const RawMarker = ""
+
+func isRawMarker(n *xpath.Node) bool { return n.Kind() == xpath.KindProcInst && n.Local() == RawMarker }
 
 // Write zapisuje dzieci korzenia drzewa wyniku.
 func Write(w io.Writer, root *xpath.Node, s Settings) error {
-	bw := bufio.NewWriter(w)
+	enc, ok := LookupEncoding(s.Encoding)
+	if !ok {
+		enc = nil // kodowanie sprawdza kompilacja arkusza; tu UTF-8 jak w 16.1
+	}
+	bw := &writer{b: bufio.NewWriter(w), enc: enc}
+	if enc != nil && enc.utf16 {
+		bw.b.WriteString("\xFF\xFE") // znacznik kolejności bajtów, little-endian jak xsltproc
+	}
 	switch s.Method {
 	case "html":
 		writeHTML(bw, root, s)
 	case "text":
+		// 16.3: znak spoza kodowania w metodzie text to błąd
 		for n := root.FirstChild(); n != nil; n = n.NextSibling() {
-			bw.WriteString(n.StringValue())
+			bw.strict(n.StringValue(), "text output")
 		}
 	default:
 		writeXML(bw, root, s)
 	}
-	return bw.Flush()
+	if bw.err != nil {
+		return bw.err
+	}
+	return bw.b.Flush()
 }
 
 // scope to przestrzenie nazw zadeklarowane w zapisanym już wyniku (prefiks → URI), dla bieżącego elementu.
@@ -85,14 +106,14 @@ func declarations(n *xpath.Node, parent scope) ([][2]string, scope) {
 	return out, sc
 }
 
-func writeDecl(w *bufio.Writer, d [2]string) {
+func writeDecl(w *writer, d [2]string) {
 	if d[0] == "" {
-		w.WriteString(` xmlns="`)
+		w.put(` xmlns="`)
 	} else {
-		w.WriteString(" xmlns:" + d[0] + `="`)
+		w.strict(" xmlns:"+d[0]+`="`, "a namespace prefix")
 	}
 	escapeAttr(w, d[1])
-	w.WriteByte('"')
+	w.putByte('"')
 }
 
 func qname(n *xpath.Node) string {
@@ -112,7 +133,7 @@ func documentElementName(root *xpath.Node) string {
 	return ""
 }
 
-func writeDoctype(w *bufio.Writer, root *xpath.Node, s Settings, html bool) {
+func writeDoctype(w *writer, root *xpath.Node, s Settings, html bool) {
 	name := documentElementName(root)
 	if html && name == "" {
 		name = "html"
@@ -123,23 +144,24 @@ func writeDoctype(w *bufio.Writer, root *xpath.Node, s Settings, html bool) {
 	if name == "" {
 		return
 	}
-	w.WriteString("<!DOCTYPE " + name)
+	w.put("<!DOCTYPE ")
+	w.strict(name, "the document type declaration")
 	switch {
 	case s.DoctypePublic != "":
-		w.WriteString(` PUBLIC "` + s.DoctypePublic + `"`)
+		w.strict(` PUBLIC "`+s.DoctypePublic+`"`, "the document type declaration")
 		if s.DoctypeSystem != "" {
-			w.WriteString(` "` + s.DoctypeSystem + `"`)
+			w.strict(` "`+s.DoctypeSystem+`"`, "the document type declaration")
 		}
 	default:
-		w.WriteString(` SYSTEM "` + s.DoctypeSystem + `"`)
+		w.strict(` SYSTEM "`+s.DoctypeSystem+`"`, "the document type declaration")
 	}
-	w.WriteString(">")
+	w.put(">")
 	if html {
-		w.WriteByte('\n') // xsltproc: po DOCTYPE nowy wiersz w html, w xml nie
+		w.putByte('\n') // xsltproc: po DOCTYPE nowy wiersz w html, w xml nie
 	}
 }
 
-func escapeText(w *bufio.Writer, s string) {
+func escapeText(w *writer, s string) {
 	last := 0
 	for i := 0; i < len(s); i++ {
 		var rep string
@@ -155,14 +177,14 @@ func escapeText(w *bufio.Writer, s string) {
 		default:
 			continue
 		}
-		w.WriteString(s[last:i])
-		w.WriteString(rep)
+		w.text(s[last:i])
+		w.put(rep)
 		last = i + 1
 	}
-	w.WriteString(s[last:])
+	w.text(s[last:])
 }
 
-func escapeAttr(w *bufio.Writer, s string) {
+func escapeAttr(w *writer, s string) {
 	last := 0
 	for i := 0; i < len(s); i++ {
 		var rep string
@@ -184,77 +206,121 @@ func escapeAttr(w *bufio.Writer, s string) {
 		default:
 			continue
 		}
-		w.WriteString(s[last:i])
-		w.WriteString(rep)
+		w.text(s[last:i])
+		w.put(rep)
 		last = i + 1
 	}
-	w.WriteString(s[last:])
+	w.text(s[last:])
 }
 
 // --- xml ---
 
-func writeXML(w *bufio.Writer, root *xpath.Node, s Settings) {
+func writeXML(w *writer, root *xpath.Node, s Settings) {
 	if !s.OmitXMLDecl {
 		v := s.Version
 		if v == "" || v == "4.01" || v == "4.0" {
 			v = "1.0"
 		}
-		w.WriteString(`<?xml version="` + v + `"`)
+		w.strict(`<?xml version="`+v+`"`, "the XML declaration")
 		if s.EncodingSet {
-			w.WriteString(` encoding="` + s.Encoding + `"`)
+			w.strict(` encoding="`+s.Encoding+`"`, "the XML declaration")
 		}
 		if s.Standalone != "" {
-			w.WriteString(` standalone="` + s.Standalone + `"`)
+			w.strict(` standalone="`+s.Standalone+`"`, "the XML declaration")
 		}
-		w.WriteString("?>\n")
+		w.put("?>\n")
 	}
 	writeDoctype(w, root, s, false)
-	x := &xmlWriter{w: w, indent: s.Indent}
+	x := &xmlWriter{w: w, indent: s.Indent, cdata: s.CDATA}
 	for c := root.FirstChild(); c != nil; c = c.NextSibling() {
 		x.node(c, scope{}, 0)
 	}
 }
 
 type xmlWriter struct {
-	w      *bufio.Writer
+	w      *writer
 	indent bool
+	raw    bool // między znacznikami RawMarker
+	cdata  map[[2]string]bool
 }
 
 func (x *xmlWriter) node(n *xpath.Node, sc scope, depth int) {
 	w := x.w
 	switch n.Kind() {
 	case xpath.KindText:
-		escapeText(w, n.Value())
-	case xpath.KindComment:
-		w.WriteString("<!--" + n.Value() + "-->")
-	case xpath.KindProcInst:
-		w.WriteString("<?" + n.Local())
-		if n.Value() != "" {
-			w.WriteString(" " + n.Value())
+		if x.raw {
+			w.text(n.Value())
+		} else {
+			escapeText(w, n.Value())
 		}
-		w.WriteString("?>")
+	case xpath.KindComment:
+		w.put("<!--")
+		w.strict(n.Value(), "a comment")
+		w.put("-->")
+	case xpath.KindProcInst:
+		if isRawMarker(n) {
+			x.raw = !x.raw
+			return
+		}
+		w.put("<?")
+		w.strict(n.Local(), "a processing instruction")
+		if n.Value() != "" {
+			w.strict(" "+n.Value(), "a processing instruction")
+		}
+		w.put("?>")
 	case xpath.KindElement:
 		decls, inner := declarations(n, sc)
-		w.WriteString("<" + qname(n))
+		w.put("<")
+		w.strict(qname(n), "an element name")
 		for _, d := range decls {
 			writeDecl(w, d)
 		}
 		for i := range n.NumAttrs() {
 			a := n.AttrAt(i)
-			w.WriteString(" " + qname(a) + `="`)
+			w.strict(" "+qname(a)+`="`, "an attribute name")
 			escapeAttr(w, a.Value())
-			w.WriteByte('"')
+			w.putByte('"')
 		}
 		if n.NumChildren() == 0 {
-			w.WriteString("/>")
+			w.put("/>")
 			return
 		}
-		w.WriteByte('>')
-		for c := n.FirstChild(); c != nil; c = c.NextSibling() {
-			x.node(c, inner, depth+1)
+		w.putByte('>')
+		if x.cdata[[2]string{n.Space(), n.Local()}] {
+			x.cdataChildren(n, inner, depth)
+		} else {
+			for c := n.FirstChild(); c != nil; c = c.NextSibling() {
+				x.node(c, inner, depth+1)
+			}
 		}
-		w.WriteString("</" + qname(n) + ">")
+		w.put("</")
+		w.strict(qname(n), "an element name")
+		w.put(">")
 	}
+}
+
+// cdataChildren zapisuje dzieci elementu z cdata-section-elements (16.1): kolejne węzły tekstu, także tekst bez
+// escapowania, razem jako jedna sekcja CDATA, a "]]>" rozdzielone między dwie sekcje.
+func (x *xmlWriter) cdataChildren(n *xpath.Node, sc scope, depth int) {
+	var run strings.Builder
+	flush := func() {
+		if run.Len() > 0 {
+			x.w.cdata(run.String())
+			run.Reset()
+		}
+	}
+	for c := n.FirstChild(); c != nil; c = c.NextSibling() {
+		switch {
+		case c.Kind() == xpath.KindText:
+			run.WriteString(c.Value())
+		case isRawMarker(c):
+			x.raw = !x.raw
+		default:
+			flush()
+			x.node(c, sc, depth+1)
+		}
+	}
+	flush()
 }
 
 // --- html ---
@@ -275,18 +341,19 @@ var htmlBoolean = map[string]bool{
 // htmlRaw to elementy, których tekstu nie escapujemy (16.2).
 var htmlRaw = map[string]bool{"script": true, "style": true}
 
-func writeHTML(w *bufio.Writer, root *xpath.Node, s Settings) {
+func writeHTML(w *writer, root *xpath.Node, s Settings) {
 	writeDoctype(w, root, s, true)
 	h := &htmlWriter{w: w, s: s}
 	for c := root.FirstChild(); c != nil; c = c.NextSibling() {
 		h.node(c, scope{}, false)
 	}
-	w.WriteByte('\n')
+	w.putByte('\n')
 }
 
 type htmlWriter struct {
-	w *bufio.Writer
-	s Settings
+	w   *writer
+	s   Settings
+	raw bool // między znacznikami RawMarker
 }
 
 func isHTML(n *xpath.Node) bool { return n.Kind() == xpath.KindElement && n.Space() == "" }
@@ -296,22 +363,32 @@ func (h *htmlWriter) node(n *xpath.Node, sc scope, raw bool) {
 	switch n.Kind() {
 	case xpath.KindText:
 		if raw {
-			w.WriteString(n.Value())
+			w.strict(n.Value(), "script or style content")
+		} else if h.raw {
+			w.text(n.Value())
 		} else {
 			escapeHTMLText(w, n.Value())
 		}
 	case xpath.KindComment:
-		w.WriteString("<!--" + n.Value() + "-->")
+		w.put("<!--")
+		w.strict(n.Value(), "a comment")
+		w.put("-->")
 	case xpath.KindProcInst:
-		w.WriteString("<?" + n.Local())
-		if n.Value() != "" {
-			w.WriteString(" " + n.Value())
+		if isRawMarker(n) {
+			h.raw = !h.raw
+			return
 		}
-		w.WriteString(">")
+		w.put("<?")
+		w.strict(n.Local(), "a processing instruction")
+		if n.Value() != "" {
+			w.strict(" "+n.Value(), "a processing instruction")
+		}
+		w.put(">")
 	case xpath.KindElement:
 		lname := strings.ToLower(n.Local())
 		decls, inner := declarations(n, sc)
-		w.WriteString("<" + qname(n))
+		w.put("<")
+		w.strict(qname(n), "an element name")
 		for _, d := range decls {
 			writeDecl(w, d)
 		}
@@ -319,19 +396,19 @@ func (h *htmlWriter) node(n *xpath.Node, sc scope, raw bool) {
 			a := n.AttrAt(i)
 			an := qname(a)
 			if isHTML(n) && a.Space() == "" && htmlBoolean[strings.ToLower(a.Local())] {
-				w.WriteString(" " + an)
+				w.strict(" "+an, "an attribute name")
 				continue
 			}
-			w.WriteString(" " + an + "=")
+			w.strict(" "+an+"=", "an attribute name")
 			v := a.Value()
 			if isHTML(n) && a.Space() == "" && isURIAttr(lname, strings.ToLower(a.Local())) {
 				v = escapeURI(strings.TrimLeft(v, " \t\r\n"))
 			}
 			writeHTMLAttrValue(w, v)
 		}
-		w.WriteByte('>')
+		w.putByte('>')
 		if isHTML(n) && lname == "head" {
-			w.WriteString(`<meta http-equiv="Content-Type" content="` + h.contentType() + `">`)
+			w.strict(`<meta http-equiv="Content-Type" content="`+h.contentType()+`">`, "the content type")
 		}
 		if isHTML(n) && htmlEmpty[lname] && n.NumChildren() == 0 {
 			return
@@ -343,7 +420,9 @@ func (h *htmlWriter) node(n *xpath.Node, sc scope, raw bool) {
 			}
 			h.node(c, inner, childRaw)
 		}
-		w.WriteString("</" + qname(n) + ">")
+		w.put("</")
+		w.strict(qname(n), "an element name")
+		w.put(">")
 	}
 }
 
@@ -363,7 +442,7 @@ func isMeta(n *xpath.Node) bool {
 	return strings.EqualFold(v, "Content-Type")
 }
 
-func escapeHTMLText(w *bufio.Writer, s string) {
+func escapeHTMLText(w *writer, s string) {
 	last := 0
 	for i := 0; i < len(s); i++ {
 		var rep string
@@ -377,11 +456,11 @@ func escapeHTMLText(w *bufio.Writer, s string) {
 		default:
 			continue
 		}
-		w.WriteString(s[last:i])
-		w.WriteString(rep)
+		w.text(s[last:i])
+		w.put(rep)
 		last = i + 1
 	}
-	w.WriteString(s[last:])
+	w.text(s[last:])
 }
 
 // isURIAttr: atrybuty, których wartość xsltproc zapisuje jako URI (16.2: znaki spoza ASCII jako %HH; zakres
@@ -417,12 +496,12 @@ func escapeURI(s string) string {
 
 // writeHTMLAttrValue zapisuje wartość atrybutu w cudzysłowach: & < > jako encje; wartość z " i bez ' idzie
 // w apostrofach bez escapowania ", inaczej w cudzysłowach z &quot; (jak xsltproc).
-func writeHTMLAttrValue(w *bufio.Writer, s string) {
+func writeHTMLAttrValue(w *writer, s string) {
 	quote := byte('"')
 	if strings.IndexByte(s, '"') >= 0 && strings.IndexByte(s, '\'') < 0 {
 		quote = '\''
 	}
-	w.WriteByte(quote)
+	w.putByte(quote)
 	last := 0
 	for i := 0; i < len(s); i++ {
 		var rep string
@@ -441,10 +520,10 @@ func writeHTMLAttrValue(w *bufio.Writer, s string) {
 		default:
 			continue
 		}
-		w.WriteString(s[last:i])
-		w.WriteString(rep)
+		w.text(s[last:i])
+		w.put(rep)
 		last = i + 1
 	}
-	w.WriteString(s[last:])
-	w.WriteByte(quote)
+	w.text(s[last:])
+	w.putByte(quote)
 }

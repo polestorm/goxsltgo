@@ -107,6 +107,13 @@ For every sample, layers 2 and 3 are equal after normalization (checked by the t
 | `namespace-alias.xsl` | `input.xml` | attr-order | 0 | 288 | `cfbbec904c815768` |  |
 | `number-level.xsl` | `number-level.xml` | exact | 0 | 1328 | `062545a54e718747` |  |
 | `number-format.xsl` | `number-level.xml` | exact | 0 | 523 | `2f01aedb20b998e5` |  |
+| `doe.xsl` | `input.xml` | exact | 0 | 163 | `e6880edf51154b04` |  |
+| `doe-html.xsl` | `input.xml` | exact | 0 | 167 | `da214fbf123427ca` |  |
+| `cdata.xsl` | `input.xml` | exact | 0 | 398 | `23d1a5e592995287` |  |
+| `cdata-html.xsl` | `input.xml` | exact | 0 | 225 | `6e242d121c6ab42f` |  |
+| `encoding-ascii.xsl` | `input.xml` | exact | 0 | 241 | `d178326ff0d5b05c` |  |
+| `encoding-latin1.xsl` | `input.xml` | exact | 0 | 304 | `ae051cbcba7f4a8f` |  |
+| `encoding-latin1-xml.xsl` | `input.xml` | exact | 0 | 270 | `7dc6459c2400ba92` |  |
 
 ## Error cases (testdata/cases/errors)
 

@@ -11,7 +11,9 @@
 ## Uruchamiane jako czarna skrzynka (pomiar 2026-12-07)
 
 - `xsltproc` z macOS (libxml 20913, libxslt 10135, libexslt 820) — wyrocznia, `tools/oracle`;
-- `xmllint` (libxml 20913) — walidacja próbek schematem `schemat.xsd`.
+- `xmllint` (libxml 20913) — walidacja próbek schematem `schemat.xsd`;
+- `iconv` z macOS — tablice kodowań ISO-8859-2 i windows-1250 w `internal/serialize/charset_tables.go`
+  (bajty 0x80–0xFF zamienione na znaki, 2026-12-12), sprawdzane z nim w `TestCharsetTables`.
 
 Próbki: `testdata/samples/fa3/` to faktury z `goksefgo/testdata/*.golden.xml` (własne dane testowe rodziny)
 z danymi podmiotów zamienionymi na fikcyjne przed pierwszym commitem (NIP-y 1234567890/1234567891 i REGON

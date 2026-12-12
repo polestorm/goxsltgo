@@ -236,12 +236,14 @@ func (c *compiler) instruction(el *xpath.Node, uri string) (instr, error) {
 		if err != nil {
 			return nil, err
 		}
-		if err := c.noDOE(el, uri); err != nil {
+		raw, err := c.doe(el, uri)
+		if err != nil {
 			return nil, err
 		}
-		return &valueOfInstr{sel: sel}, nil
+		return &valueOfInstr{sel: sel, raw: raw}, nil
 	case "text":
-		if err := c.noDOE(el, uri); err != nil {
+		raw, err := c.doe(el, uri)
+		if err != nil {
 			return nil, err
 		}
 		var b strings.Builder
@@ -253,7 +255,7 @@ func (c *compiler) instruction(el *xpath.Node, uri string) (instr, error) {
 				return nil, c.errAt(CodeStylesheet, uri, ch, "xsl:text may contain only text")
 			}
 		}
-		return &textInstr{s: b.String()}, nil
+		return &textInstr{s: b.String(), raw: raw}, nil
 	case "copy-of":
 		sel, err := c.requiredExpr(el, uri, "select")
 		if err != nil {
@@ -351,11 +353,16 @@ func (c *compiler) bindLocal(d *varDecl) error {
 	return nil
 }
 
-func (c *compiler) noDOE(el *xpath.Node, uri string) error {
-	if v, _ := el.Attr("", "disable-output-escaping"); v == "yes" {
-		return c.errAt(CodeUnsupported, uri, el, "disable-output-escaping is not supported yet")
+// doe czyta disable-output-escaping z xsl:text i xsl:value-of (16.4).
+func (c *compiler) doe(el *xpath.Node, uri string) (bool, error) {
+	switch v, _ := el.Attr("", "disable-output-escaping"); v {
+	case "", "no":
+		return false, nil
+	case "yes":
+		return true, nil
+	default:
+		return false, c.errAt(CodeStylesheet, uri, el, "disable-output-escaping must be yes or no, not "+v)
 	}
-	return nil
 }
 
 func (c *compiler) requiredAVT(el *xpath.Node, uri, attr string) (avt, error) {

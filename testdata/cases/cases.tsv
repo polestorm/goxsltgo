@@ -23,3 +23,10 @@ attribute-set.xsl	input.xml	attr-order
 namespace-alias.xsl	input.xml	attr-order
 number-level.xsl	number-level.xml	exact
 number-format.xsl	number-level.xml	exact
+doe.xsl	input.xml	exact
+doe-html.xsl	input.xml	exact
+cdata.xsl	input.xml	exact
+cdata-html.xsl	input.xml	exact
+encoding-ascii.xsl	input.xml	exact
+encoding-latin1.xsl	input.xml	exact
+encoding-latin1-xml.xsl	input.xml	exact

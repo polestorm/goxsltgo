@@ -1,0 +1,2 @@
+<?xml version="1.0"?>
+<out xmlns:q="urn:p"><s><![CDATA[a<b]]]]><![CDATA[>c]]></s><s/><s><e>in</e><![CDATA[tail&]]></s><q:x><![CDATA[pref]]></q:x><t><![CDATA[tt]]></t><s><![CDATA[<raw>z]]></s><s><![CDATA[x]]]]]]><![CDATA[>y]]></s><s><![CDATA[𐀀]]></s><s><![CDATA[a]]><!--m--><![CDATA[b]]></s><y xmlns="urn:d"><![CDATA[def]]></y><y>nodef</y><e><s><![CDATA[deep]]></s></e><s><![CDATA[vw]]></s></out>
