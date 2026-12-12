@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<book>
+  <!--front-->
+  <chapter id="c1">
+    <title>One</title>
+    <section><title>One.A</title><para>p1</para><para>p2</para>
+      <section><title>One.A.i</title><para>p3</para></section>
+      <section><title>One.A.ii</title><!--note--><para>p4</para></section>
+    </section>
+    <section><title>One.B</title><para>p5</para></section>
+  </chapter>
+  <appendix><title>App</title><para>p6</para></appendix>
+  <chapter id="c2">
+    <title>Two</title>
+    <para>p7</para>
+    <section><title>Two.A</title><para>p8</para><chapter id="c3"><title>Inner</title><para>p9</para></chapter></section>
+  </chapter>
+  <!--back-->
+</book>

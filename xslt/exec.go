@@ -7,7 +7,6 @@ import (
 	"math"
 	"strconv"
 	"strings"
-	"unicode"
 
 	"github.com/polestorm/goxpathgo/xpath"
 	"github.com/polestorm/goxsltgo/internal/serialize"
@@ -708,95 +707,6 @@ func (in *messageInstr) exec(f *frame, _ *builder) error {
 		return err
 	}
 	return &Error{Code: CodeTerminated, URI: in.uri, Line: in.el.Line(), Column: in.el.Column(), Message: s}
-}
-
-type numberInstr struct {
-	value  *xpath.Expr
-	format avt
-}
-
-func (in *numberInstr) exec(f *frame, out *builder) error {
-	v, err := f.eval(in.value)
-	if err != nil {
-		return err
-	}
-	format, err := in.format.eval(f)
-	if err != nil {
-		return err
-	}
-	return out.text(formatNumber(xpath.Round(xpath.ToNumber(v)), format))
-}
-
-// formatNumber formatuje jedną liczbę według atrybutu format (7.7.1): przedrostek, pierwszy token, przyrostek.
-func formatNumber(n float64, format string) string {
-	if n != n || n < 1 || n > 1e15 {
-		return xpath.NumberToString(n)
-	}
-	alnum := func(r rune) bool { return unicode.IsLetter(r) || unicode.IsDigit(r) }
-	rs := []rune(format)
-	i := 0
-	for i < len(rs) && !alnum(rs[i]) {
-		i++
-	}
-	prefix := string(rs[:i])
-	j := i
-	for j < len(rs) && alnum(rs[j]) {
-		j++
-	}
-	tok := string(rs[i:j])
-	k := len(rs)
-	for k > j && !alnum(rs[k-1]) {
-		k--
-	}
-	suffix := string(rs[k:])
-	if tok == "" {
-		tok = "1"
-	}
-	v := int64(n)
-	var body string
-	switch {
-	case tok == "a" || tok == "A":
-		body = alphabetic(v, rune(tok[0]))
-	case tok == "i" || tok == "I":
-		body = roman(v)
-		if tok == "i" {
-			body = strings.ToLower(body)
-		}
-	case strings.Trim(tok, "0") == "1":
-		body = strconv.FormatInt(v, 10)
-		for len(body) < len(tok) {
-			body = "0" + body
-		}
-	default:
-		body = strconv.FormatInt(v, 10)
-	}
-	return prefix + body + suffix
-}
-
-func alphabetic(n int64, base rune) string {
-	var out []rune
-	for n > 0 {
-		n--
-		out = append([]rune{base + rune(n%26)}, out...)
-		n /= 26
-	}
-	return string(out)
-}
-
-func roman(n int64) string {
-	if n >= 5000 {
-		return strconv.FormatInt(n, 10)
-	}
-	vals := []int64{1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1}
-	syms := []string{"M", "CM", "D", "CD", "C", "XC", "L", "XL", "X", "IX", "V", "IV", "I"}
-	var b strings.Builder
-	for i, v := range vals {
-		for n >= v {
-			b.WriteString(syms[i])
-			n -= v
-		}
-	}
-	return b.String()
 }
 
 // --- drzewo wyniku ---

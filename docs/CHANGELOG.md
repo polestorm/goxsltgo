@@ -3,6 +3,13 @@
 All notable changes to goxsltgo. Versions follow semantic versioning; before 1.0.0 a minor version may change
 the API (with an ADR).
 
+## Unreleased
+
+- `xsl:number` without `value`: `level` (`single`, `multiple`, `any`), `count` and `from`; `format` with several
+  tokens and separators, decimal digits of every Unicode digit family, `grouping-separator` and `grouping-size`
+  as attribute value templates; `lang` and `letter-value` are accepted. Where xsltproc departs from the
+  recommendation and its errata E23 and E24, goxsltgo follows them (ADR 0003, ADR 0005). New fuzzer `FuzzNumber`.
+
 ## v0.2.0 (2026-12-12)
 
 Stage B, steps 1–5 (docs/adr/0005-stage-b.md). Tags are signed since v0.1.0.

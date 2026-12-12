@@ -24,6 +24,14 @@ FA(3), FA(2) i VAT-UE(5) dają wynik równy wyroczni we wszystkich trzech warstw
 | `xsl:strip-space` w elemencie z `xml:space="preserve"` *(dopisane 2026-12-10, ADR 0005)* | XSLT 3.4: biały węzeł tekstu zostaje, gdy przodek ma `xml:space="preserve"`, a żaden bliższy nie ma `"default"` | pomija `xml:space` i usuwa węzeł | zachowuje |
 | `use-attribute-sets="t v"` na `xsl:attribute-set`, oba zbiory z atrybutem `p` *(dopisane 2026-12-10, ADR 0005)* | XSLT 7.1.4: jak `xsl:attribute` zbiorów wstawione w kolejności listy, więc `p` z `v` | `p` z `t` (pierwszy zbiór) | `p` z `v` |
 | atrybut własny zbioru z nazwą z szablonu wartości (`name="{'p'}"`) i ten sam atrybut w używanym zbiorze *(dopisane 2026-12-10, ADR 0005)* | XSLT 7.1.4: atrybuty używanych zbiorów przed własnymi, więc własny wygrywa | wygrywa atrybut używanego zbioru | wygrywa własny |
+| `xsl:number` dla korzenia (`level="single"` albo `"multiple"`, domyślne `count`) *(dopisane 2026-12-12, ADR 0005)* | XSLT 7.7: domyślne `count` pasuje do węzłów tego samego typu, więc korzeń ma numer 1 | pusty napis | `1` |
+| `xsl:number level="any"` z `from`, gdy węzeł `from` pasuje też do `count` *(dopisane 2026-12-12, ADR 0005)* | XSLT 7.7: liczą się tylko węzły po węźle `from` | liczy też węzeł `from` (jak definicja z XSLT 2.0) | nie liczy |
+| `xsl:number level="any"` bez pasujących węzłów, np. `format="[1]"` *(dopisane 2026-12-12, ADR 0005)* | erratum E23 do XSLT 1.0: pusta lista | `[0]` | pusty napis, jak dla pustej listy `single` w `xsltproc` |
+| `xsl:number value` mniejsze niż 0.5 (`-2`, `0.4`) *(dopisane 2026-12-12, ADR 0005)* | erratum E24: błąd, z którego można wyjść, wstawiając napis jak z `string()` | komunikat `negative value` i `0` | `-2`, `0.4` |
+| `grouping-separator` i `grouping-size` z wyrażeniem (`{'_'}`, `{2}`) *(dopisane 2026-12-12, ADR 0005)* | XSLT 7.7.1: oba atrybuty to szablony wartości | grupowanie pominięte | `10_00` |
+| token formatu `ab`, `ii`, `Aa` *(dopisane 2026-12-12, ADR 0005)* | XSLT 7.7.1: token, od którego nie zaczyna się żaden obsługiwany ciąg, działa jak `1` | ciąg od pierwszej litery (`c`, `iii`, `C`) | `3` |
+| token formatu z cyfrą spoza ASCII i arabskich (`１`, `𝟏`) albo ze znakiem Nl, No (`Ⅰ`, `①`) *(dopisane 2026-12-12, ADR 0005)* | XSLT 7.7.1: litery i cyfry wszystkich tych kategorii tworzą token; `1` z dowolnej rodziny cyfr Nd daje liczby tej rodziny | znak bierze za przedrostek (`１12`, `①3`) | `１２`, `𝟑`; `Ⅰ` i `①` jak `1` |
+| `lang` i `letter-value` w `xsl:number` *(dopisane 2026-12-12, ADR 0005)* | XSLT 7.7.1: atrybuty dozwolone | błąd kompilacji `not implemented` (przekształcenie biegnie dalej) | przyjęte, bez wpływu na wynik |
 
 Dodatkowo goxsltgo jest surowszy w jednym miejscu: nieznany element w przestrzeni nazw XSLT w treści szablonu
 (`<xsl:frobnicate/>`) to błąd kompilacji `xslt-stylesheet`, a `xsltproc` wypisuje komunikat i kończy z kodem 0

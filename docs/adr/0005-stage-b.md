@@ -30,7 +30,7 @@ Brakuje, według kodu v0.1.0:
    4. `xsl:strip-space` i `xsl:preserve-space` (**zrobione 2026-12-10**, XSL-013);
    5. `xsl:apply-imports`, `xsl:attribute-set` z `use-attribute-sets`, `xsl:namespace-alias` (**zrobione
       2026-12-10**, XSL-014, XSL-015, XSL-016);
-   6. pełne `xsl:number`;
+   6. pełne `xsl:number` (**zrobione 2026-12-12**, XSL-017);
    7. `disable-output-escaping`, `cdata-section-elements`, kodowania, `doctype-*` dla `xml`, wcięcia;
    8. funkcje `*-available`, `system-property`, `unparsed-entity-uri`, arkusz uproszczony, tryb zgodności w przód.
 
@@ -91,6 +91,21 @@ Brakuje, według kodu v0.1.0:
    wynikowe (nie na `xsl:element` ani `xsl:attribute`). `#default` bez przestrzeni domyślnej oznacza przestrzeń
    pustą (tak robi `xsltproc` i tak precyzuje XSLT 2.0). Bieżąca reguła dla `xsl:apply-imports` przechodzi przez
    `xsl:call-template`, a `xsl:for-each` ją zeruje (5.6).
+9. **`xsl:number`** *(dopisane 2026-12-12, krok 6)*. Rekomendacja nie ustala kilku rzeczy; przyjmujemy:
+   - `from` przy `single` i `multiple` wyklucza węzeł, który do niego pasuje, także węzeł bieżący („potomkowie
+     najbliższego przodka pasującego do `from`”), jak `xsltproc`; XSLT 2.0 liczy ten węzeł, ale to późniejsza
+     zmiana. Przy `any` liczą się węzły po węźle `from` (7.7), bez niego; `xsltproc` go liczy (ADR 0003);
+   - pusta lista (brak pasującego węzła, także `any` według erratum E23) nie daje nic, bez przedrostka
+     i przyrostka, jak `xsltproc` dla `single`;
+   - `value` NaN, nieskończone albo mniejsze niż 0.5: napis jak z `string()` (erratum E24); liczba powyżej 10^15
+     po zaokrągleniu też jako napis, bez formatu (jak w v0.1);
+   - ciągi: cyfry dziesiętne każdej rodziny Nd (z wiodącymi zerami jako szerokość), `a`, `A`, `i`, `I`
+     (rzymskie do 4999, dalej cyfry arabskie); inne tokeny działają jak `1`. `lang` i `letter-value` liczymy, ale
+     nie zmieniają ciągu, bo nie wbudowujemy alfabetów (niezależność, rozmiar);
+   - `grouping-separator` dłuższy niż jeden znak: pierwszy znak (jak `xsltproc`); `grouping-size`, które nie jest
+     dodatnią liczbą całkowitą, wyłącza grupowanie; grupowanie obejmuje zera dopełnienia (`0001` → `00.12`).
+   `level="any"` przechodzi wstecz cały dokument przed węzłem, więc numerowanie każdego węzła dużego dokumentu
+   ma koszt kwadratowy; przerywa je `context.Context`, a pamięci nie zajmuje. Nowy fuzzer `FuzzNumber`.
 
 ## Skutki
 

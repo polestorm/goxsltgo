@@ -477,30 +477,6 @@ func (c *compiler) attribute(el *xpath.Node, uri string) (instr, error) {
 	return &attributeInstr{name: name, ns: ns, body: body, el: el}, nil
 }
 
-func (c *compiler) number(el *xpath.Node, uri string) (instr, error) {
-	val, ok := el.Attr("", "value")
-	if !ok {
-		return nil, c.errAt(CodeUnsupported, uri, el, "xsl:number without a value attribute is not supported yet")
-	}
-	for _, a := range []string{"level", "count", "from", "lang", "letter-value", "grouping-separator", "grouping-size"} {
-		if _, ok := el.Attr("", a); ok {
-			return nil, c.errAt(CodeUnsupported, uri, el, "xsl:number with "+a+" is not supported yet")
-		}
-	}
-	e, err := c.expr(val, el, uri)
-	if err != nil {
-		return nil, err
-	}
-	format := avt{{lit: "1"}}
-	if f, ok := el.Attr("", "format"); ok {
-		format, err = c.avt(f, el, uri)
-		if err != nil {
-			return nil, err
-		}
-	}
-	return &numberInstr{value: e, format: format}, nil
-}
-
 // literalElement kompiluje element wynikowy (XSLT 7.1.1): atrybuty jako szablony wartości, węzły przestrzeni
 // nazw z arkusza bez przestrzeni XSLT i bez przestrzeni wyłączonych.
 func (c *compiler) literalElement(el *xpath.Node, uri string) (instr, error) {

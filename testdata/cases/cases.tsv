@@ -21,3 +21,5 @@ space.xsl	space.xml	exact
 apply-imports.xsl	input.xml	exact
 attribute-set.xsl	input.xml	attr-order
 namespace-alias.xsl	input.xml	attr-order
+number-level.xsl	number-level.xml	exact
+number-format.xsl	number-level.xml	exact

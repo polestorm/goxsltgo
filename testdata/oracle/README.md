@@ -105,6 +105,8 @@ For every sample, layers 2 and 3 are equal after normalization (checked by the t
 | `apply-imports.xsl` | `input.xml` | exact | 0 | 309 | `f73613039a19225f` |  |
 | `attribute-set.xsl` | `input.xml` | attr-order | 0 | 370 | `593021ac0a01da57` |  |
 | `namespace-alias.xsl` | `input.xml` | attr-order | 0 | 288 | `cfbbec904c815768` |  |
+| `number-level.xsl` | `number-level.xml` | exact | 0 | 1328 | `062545a54e718747` |  |
+| `number-format.xsl` | `number-level.xml` | exact | 0 | 523 | `2f01aedb20b998e5` |  |
 
 ## Error cases (testdata/cases/errors)
 

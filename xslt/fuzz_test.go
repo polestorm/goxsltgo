@@ -2,9 +2,11 @@ package xslt
 
 import (
 	"context"
+	"encoding/xml"
 	"errors"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 	"time"
 )
@@ -123,6 +125,41 @@ func FuzzStripSpace(f *testing.F) {
 		}
 		if len(out) > 0 {
 			t.Fatalf("a whitespace text node was kept outside xml:space=\"preserve\" and k: %q", out)
+		}
+	})
+}
+
+// FuzzNumber: xsl:number z dowolnym dokumentem, poziomem, wzorcem count i atrybutem format daje wynik albo
+// *Error, bez paniki.
+// REQ: XSL-017, SAFE-004
+func FuzzNumber(f *testing.F) {
+	f.Add([]byte(`<a><b><c/></b><b><c/><c/></b></a>`), uint8(0), "b|c", "1.a)")
+	f.Add([]byte(`<a x="1"><!--k--><?p q?><b>t</b></a>`), uint8(2), "node()", "(i) ")
+	f.Add([]byte(`<a><b/><b/></a>`), uint8(1), "*", "&#x661;#A")
+	levels := []string{"single", "multiple", "any"}
+	f.Fuzz(func(t *testing.T, doc []byte, level uint8, count, format string) {
+		var b strings.Builder
+		b.WriteString(`<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform"><xsl:output method="text"/>`)
+		b.WriteString(`<xsl:template match="/"><xsl:for-each select="//node()|//@*"><xsl:number level="`)
+		b.WriteString(levels[int(level)%len(levels)])
+		b.WriteString(`" count="`)
+		xml.EscapeText(&b, []byte(count))
+		b.WriteString(`" format="`)
+		xml.EscapeText(&b, []byte(format))
+		b.WriteString(`" grouping-separator="," grouping-size="2"/>;</xsl:for-each></xsl:template></xsl:stylesheet>`)
+		isErr := func(err error) {
+			var e *Error
+			if !errors.As(err, &e) {
+				t.Fatalf("error is %T, not *Error: %v", err, err)
+			}
+		}
+		sheet, err := Compile([]byte(b.String()), Options{})
+		if err != nil {
+			isErr(err)
+			return
+		}
+		if _, err := sheet.Transform(context.Background(), doc, nil); err != nil {
+			isErr(err)
 		}
 	})
 }
