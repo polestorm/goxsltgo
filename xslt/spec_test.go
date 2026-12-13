@@ -2,7 +2,6 @@ package xslt
 
 import (
 	"context"
-	"strings"
 	"testing"
 	"time"
 )
@@ -155,17 +154,4 @@ func TestResolverErrors(t *testing.T) {
 	doc := sheetHead + `<xsl:template match="/"><xsl:value-of select="count(document('y.xml'))"/></xsl:template></xsl:stylesheet>`
 	_, err = run(t, doc, `<a/>`, Options{})
 	checkCode(t, err, CodeResolve)
-}
-
-// TestUnsupported: funkcje XSLT 1.0 spoza v0.1 są odrzucane przy kompilacji z CodeUnsupported.
-// REQ: XSL-007
-func TestUnsupported(t *testing.T) {
-	for _, body := range []string{
-		`<xsl:template match="/"><xsl:value-of select="unparsed-entity-uri('e')"/></xsl:template>`,
-	} {
-		_, err := Compile([]byte(sheetHead+body+`</xsl:stylesheet>`), Options{})
-		if err == nil || !strings.Contains(err.Error(), CodeUnsupported) {
-			t.Errorf("%s: got %v, want %s", body, err, CodeUnsupported)
-		}
-	}
 }

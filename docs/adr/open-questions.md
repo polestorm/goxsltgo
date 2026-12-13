@@ -41,3 +41,4 @@
     osobne wydanie tam, z testem), potem goxsltgo zbiera encje w filtrze tokenów jak przy `xsl:strip-space`.
     Do tego czasu funkcja daje `xslt-unsupported`, a `function-available` odpowiada `false`. W korpusie CRD jej
     nie ma. Do decyzji właściciela: czy dodać to do goxmlgo (inna sesja), czy zostawić funkcję bez obsługi.
+    *(2026-12-12: rozstrzygnięte — zmiana w goxmlgo, potem implementacja tutaj; ADR 0005 pkt 14. Zamknięte.)*

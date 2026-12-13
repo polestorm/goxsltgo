@@ -9,7 +9,7 @@ the underlying error (an XPath error, a Resolver error, a parse error).
 |---|---|---|
 | `xml-parse` | `CodeParse` | the stylesheet, an imported module, a `document()` resource or the source is not well-formed XML |
 | `xslt-stylesheet` | `CodeStylesheet` | the stylesheet breaks a rule of XSLT 1.0: wrong root element, missing attribute, element in a wrong place, duplicate named template or global variable, a local variable shadowing another one, unknown XSLT element |
-| `xslt-unsupported` | `CodeUnsupported` | the stylesheet uses an XSLT 1.0 feature this version does not implement (list: `requirements/xslt.md`, XSL-007); the stylesheet is refused instead of giving a wrong result. Also at run time: an extension element, or an unknown XSLT element in forwards-compatible mode, is instantiated and has no `xsl:fallback` |
+| `xslt-unsupported` | `CodeUnsupported` | an extension element, or an unknown XSLT element in forwards-compatible mode, is instantiated and has no `xsl:fallback` |
 | `xslt-resolve` | `CodeResolve` | `xsl:import`, `xsl:include` or `document()` could not load a resource: no `Resolver`, or the `Resolver` failed |
 | `xslt-unknown-template` | `CodeUnknownTemplate` | `xsl:call-template` names a template that does not exist (found at compile time) |
 | `xslt-circular` | `CodeCircular` | a global variable depends on itself, or modules import or include each other in a cycle |

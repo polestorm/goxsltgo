@@ -41,3 +41,4 @@ simplified-html.xsl	input.xml	exact
 simplified-import.xsl	input.xml	exact
 forwards.xsl	input.xml	exact
 extension.xsl	input.xml	exact
+unparsed.xsl	unparsed.xml	exact

@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<!DOCTYPE r [
+<!NOTATION gif SYSTEM "image/gif">
+<!ENTITY abs SYSTEM "http://example.com/a.gif" NDATA gif>
+<!ENTITY pub PUBLIC "-//goxsltgo//pub" "urn:goxsltgo:b.gif" NDATA gif>
+<!ENTITY abs SYSTEM "http://example.com/second.gif" NDATA gif>
+<!ENTITY text "tekst">
+]>
+<r><e ref="abs"/><e ref="pub"/><e ref="none"/><e ref=""/></r>

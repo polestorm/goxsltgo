@@ -46,6 +46,7 @@ FA(3), FA(2) i VAT-UE(5) dają wynik równy wyroczni we wszystkich trzech warstw
 | nieznany element XSLT bez `xsl:fallback` w trybie zgodności w przód, wykonywany *(dopisane 2026-12-12, ADR 0005)* | XSLT 2.5, 15: procesor musi zgłosić błąd | komunikat na stderr, element pominięty, kod wyjścia 0 | błąd `xslt-unsupported` |
 | `xsl:extension-element-prefixes` na elemencie wynikowym *(dopisane 2026-12-12, ADR 0005)* | XSLT 14.1: elementy z tej przestrzeni w poddrzewie są elementami rozszerzeń | pomija atrybut, pisze je jak elementy wynikowe | elementy rozszerzeń (`xsl:fallback` albo błąd) |
 | `xsl:exclude-result-prefixes` na korzeniu arkusza uproszczonego *(dopisane 2026-12-12, ADR 0005)* | XSLT 7.1.1: przestrzeń wyłączona z wyniku | pisze deklarację przestrzeni | wyłącza przestrzeń |
+| `unparsed-entity-uri()` z nazwą encji parsowanej *(dopisane 2026-12-12, ADR 0005 pkt 14)* | XSLT 12.4: adres encji nieparsowanej, inaczej napis pusty | adres encji parsowanej | napis pusty |
 
 Dodatkowo goxsltgo jest surowszy w jednym miejscu: nieznany element w przestrzeni nazw XSLT w treści szablonu
 (`<xsl:frobnicate/>`) to błąd kompilacji `xslt-stylesheet`, a `xsltproc` wypisuje komunikat i kończy z kodem 0
@@ -66,7 +67,7 @@ nieznany element XSLT zostaje błędem kompilacji, także z dzieckiem `xsl:fallb
    `xsl:element`, `xsl:copy`, `xsl:comment`, `xsl:processing-instruction`, `xsl:message`, `xsl:fallback`,
    `xsl:include`, tryby i atrybut `priority`. Pełny XPath 1.0 (27 funkcji, 13 osi) zamiast 17 funkcji z pomiaru.
    Pozostałe elementy i funkcje (lista: `requirements/xslt.md`, XSL-007) dają `xslt-unsupported` i czekają na
-   etap B.
+   etap B. *(2026-12-12: etap B dał wszystkie; XSL-007 wycofane.)*
 
 ## Skutki
 

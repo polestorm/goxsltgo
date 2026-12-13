@@ -36,8 +36,7 @@ func TestForwardsSpec(t *testing.T) {
 		{"extension-function-guarded", sheetV("1.0", `<xsl:template match="/"><xsl:if test="function-available('q:f')"><xsl:value-of select="q:f()"/></xsl:if>ok</xsl:template>`), "ok"},
 		// XSLT 7.1.1: xsl:exclude-result-prefixes na korzeniu arkusza uproszczonego; xsltproc go pomija
 		{"simplified-exclude", `<out xsl:version="1.0" ` + xslDecl + ` xmlns:q="urn:q" xsl:exclude-result-prefixes="q"><xsl:value-of select="1"/></out>`, "<?xml version=\"1.0\"?>\n<out>1</out>\n"},
-		// unparsed-entity-uri jeszcze nie ma, więc function-available odpowiada false
-		{"unparsed-entity-uri-not-available", sheetV("1.0", `<xsl:template match="/"><xsl:value-of select="function-available('unparsed-entity-uri')"/></xsl:template>`), "false"},
+		{"unparsed-entity-uri-available", sheetV("1.0", `<xsl:template match="/"><xsl:value-of select="function-available('unparsed-entity-uri')"/></xsl:template>`), "true"},
 		// tryb zgodności w przód dziedziczy element wynikowy z xsl:version
 		{"lre-version", sheetV("1.0", `<xsl:template match="/"><r xsl:version="2.0"><xsl:future><xsl:fallback>fb</xsl:fallback></xsl:future></r></xsl:template>`), "fb"},
 	}

@@ -34,8 +34,8 @@ Brakuje, według kodu v0.1.0:
    7. `disable-output-escaping`, `cdata-section-elements`, kodowania (**zrobione 2026-12-12**, OUT-010, OUT-011,
       OUT-012), `doctype-*` dla `xml`, wcięcia (**zrobione 2026-12-12**, OUT-009);
    8. funkcje `*-available`, `system-property`, `unparsed-entity-uri`, arkusz uproszczony, tryb zgodności w przód
-      (**zrobione 2026-12-12** poza `unparsed-entity-uri`, XSL-018, XSL-019, XSL-020; `unparsed-entity-uri`
-      czeka na goxmlgo, `open-questions.md` pkt 11).
+      (**zrobione 2026-12-12**, XSL-018, XSL-019, XSL-020; `unparsed-entity-uri` tego samego dnia po wydaniu
+      goxmlgo v0.6.0, XSL-021, pkt 14).
 
    Każdy krok: najpierw przypadek w `testdata/cases` z wynikiem `xsltproc` (`tools/oracle`), testy błędów
    i wymaganie w `requirements/`, potem kod. Kod `xslt-unsupported` zostaje dla tego, czego jeszcze nie ma.
@@ -160,6 +160,27 @@ Brakuje, według kodu v0.1.0:
       elementy z tym samym najbliższym przodkiem deklarującym przestrzenie nazw dzielą jedną tablicę. Usuwa to
       wzrost kosztu kompilacji z v0.2.0 (`docs/testing.md`, 2026-12-11): `BenchmarkCompileFA3` 3,15 ms/op wobec
       3,47 ms/op przed krokiem 8 i 3,37 ms/op w v0.1.0.
+14. **`unparsed-entity-uri()` przez zmianę w goxmlgo** *(decyzja właściciela z 2026-12-12: „zgoda”;
+    zamyka `open-questions.md` pkt 11)*. goxmlgo v0.5.0 czyta identyfikatory systemowy i publiczny encji
+    z `NDATA` (`xmlreader/dtd.go`), ale ich nie zachowuje; na zewnątrz daje tylko `Reader.UnparsedEntity(name) bool`.
+    - **goxmlgo** (inna sesja, osobne wydanie): `entity` zachowuje oba identyfikatory, nowa metoda
+      `(*Reader).UnparsedEntityURI(name string) (systemID, publicID string, ok bool)`; `ok` tylko dla encji
+      nieparsowanej (z `NDATA`), identyfikator systemowy w postaci z deklaracji (bez rozwijania), z testem.
+    - **goxsltgo** po wydaniu goxmlgo: `readSource` zawsze czyta przez `xmlreader.Reader` i
+      `xpath.ReadDocument` (zmiana w goxpathgo niepotrzebna); po przeczytaniu zbiera encje nieparsowane
+      dokumentu do mapy przy `*xpath.Document`. Funkcja bierze dokument węzła kontekstu (12.4: „in the same
+      document as the context node”), rozwija identyfikator względem adresu dokumentu i zwraca `""`, gdy encji
+      nie ma. Koszt dla dokumentu bez DTD: zero (pusta mapa).
+    - Wyrocznia (sprawdzone 2026-12-12, `xsltproc` jako czarna skrzynka): rozwija względem adresu podanego
+      w wierszu poleceń (`sub/img/pic.gif`), adres bezwzględny zostawia, nieznana encja daje `""`, ale encja
+      **parsowana** daje swój adres. Rekomendacja mówi o encjach nieparsowanych, więc dla parsowanej dajemy `""`;
+      to nowy wiersz ADR 0003 razem z implementacją.
+    - Do czasu wydania goxmlgo funkcja daje `xslt-unsupported`, a `function-available` odpowiada `false`.
+    - *(2026-12-12, zrobione)* goxmlgo v0.6.0 (`0d026e0`) ma metodę. `readSource` czyta przez
+      `xmlreader.Reader`, a przekształcenie trzyma czytnik każdego dokumentu do swojego końca i pyta go przy
+      wywołaniu, więc encji nie kopiujemy. Filtr tokenów, który puszczałby czytnik tylko przy deklaracji typu,
+      kosztował 6% czasu `BenchmarkTransformFA3` (kopiowanie tokenów); bez niego czas jest jak przed zmianą
+      (pomiar na przemian, 2 × 5 przebiegów: 738 µs/op wobec 755 µs/op, alokacje 10 829 wobec 10 827). XSL-007 wycofane: przy kompilacji nic już nie daje `xslt-unsupported`.
 
 ## Skutki
 

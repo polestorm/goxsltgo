@@ -36,7 +36,10 @@ the API (with an ADR).
   instruction in the stylesheet.
 - Compiling a stylesheet is about 9% faster and allocates 16% less: the XSLT function table is shared by
   elements with the same namespace declarations instead of being built for each.
-- `unparsed-entity-uri()` is still refused with `xslt-unsupported`.
+- `unparsed-entity-uri()`: the system identifier of an unparsed entity declared in the internal DTD subset of
+  the context node's document, resolved against the document's URI. With it every XSLT 1.0 instruction and
+  function is implemented, and no stylesheet is refused with `xslt-unsupported` at compile time any more.
+- goxmlgo v0.6.0 (for `Reader.UnparsedEntityURI`).
 
 ## v0.2.0 (2026-12-12)
 

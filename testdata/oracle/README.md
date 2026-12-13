@@ -125,6 +125,7 @@ For every sample, layers 2 and 3 are equal after normalization (checked by the t
 | `simplified-import.xsl` | `input.xml` | exact | 0 | 62 | `0582b53e0141ce3e` |  |
 | `forwards.xsl` | `input.xml` | exact | 0 | 142 | `4278855dbbb45334` | compilation error: file /Users/michalglebowski/Documents/Projects/goxsltgo/testdata/cases/forwards.xsl line 1 element stylesheet xsl:version: only 1.1 features … |
 | `extension.xsl` | `input.xml` | exact | 0 | 59 | `6b2a5251baa951df` | xsltApplySequenceConstructor: fallback was not compiled |
+| `unparsed.xsl` | `unparsed.xml` | exact | 0 | 103 | `3ba9da230b4816e8` |  |
 
 ## Error cases (testdata/cases/errors)
 

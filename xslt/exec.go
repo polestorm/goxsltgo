@@ -8,6 +8,7 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/polestorm/goxmlgo/xmlreader"
 	"github.com/polestorm/goxpathgo/xpath"
 	"github.com/polestorm/goxsltgo/internal/serialize"
 )
@@ -27,7 +28,9 @@ type transform struct {
 	busy    map[qname]bool
 	keys    map[keyRef]keyIndex // indeksy kluczy, budowane przy pierwszym key() w dokumencie
 	keyBusy map[keyRef]bool
-	ids     map[idKey]string // generate-id()
+	ids     map[idKey]string                      // generate-id()
+	srcDTD  *xmlreader.Reader                     // czytnik dokumentu głównego, dla unparsed-entity-uri()
+	dtds    map[*xpath.Document]*xmlreader.Reader // czytniki dokumentów z document()
 }
 
 // binding to zmienna lokalna w zasięgu (lista jednokierunkowa, najbliższa na początku).
@@ -78,14 +81,14 @@ func (f *frame) eval(e *xpath.Expr) (xpath.Value, error) {
 	return e.Evaluate(f.t.ctx, f.node, xpath.EvalOptions{Variables: f.env(), Position: f.pos, Size: f.size})
 }
 
-func (s *Stylesheet) transform(ctx context.Context, src *xpath.Document, params Params, w io.Writer) error {
+func (s *Stylesheet) transform(ctx context.Context, src *xpath.Document, dtd *xmlreader.Reader, params Params, w io.Writer) error {
 	if ctx == nil {
 		ctx = context.Background()
 	}
 	t := &transform{s: s, ctx: ctx, params: params, docs: map[string]*xpath.Document{}, seq: src.Sequence(),
 		globals: map[qname]xpath.Value{}, busy: map[qname]bool{},
 		keys: map[keyRef]keyIndex{}, keyBusy: map[keyRef]bool{}, ids: map[idKey]string{}}
-	t.src = src
+	t.src, t.srcDTD = src, dtd
 	// zmienne globalne liczymy wszystkie, w kolejności deklaracji (błędy wychodzą zawsze, także nieużywanych)
 	for _, g := range s.globalList {
 		if _, _, err := t.global(g.decl.name); err != nil {
@@ -933,6 +936,13 @@ func xsltFuncs(el *xpath.Node, base string) map[xpath.Name]*xpath.Function {
 			}
 			return e.t.s.formatNumber(el, args)
 		}},
+		{Local: "unparsed-entity-uri"}: {MinArgs: 1, MaxArgs: 1, Call: func(c *xpath.Context, args []xpath.Value) (xpath.Value, error) {
+			e, ok := c.Variables().(*xenv)
+			if !ok || e.t == nil {
+				return "", nil
+			}
+			return e.t.unparsedEntityURI(c.Node(), xpath.ToString(args[0])), nil
+		}},
 		{Local: "generate-id"}: {MinArgs: 0, MaxArgs: 1, Call: func(c *xpath.Context, args []xpath.Value) (xpath.Value, error) {
 			e, ok := c.Variables().(*xenv)
 			if !ok || e.t == nil {
@@ -1048,10 +1058,33 @@ func (t *transform) load(uri string) (*xpath.Document, error) {
 	if err != nil {
 		return nil, &Error{Code: CodeResolve, Message: "document(): cannot load " + uri, Err: err}
 	}
-	d, err := t.s.readSource(src, uri, t.newSeq())
+	d, dtd, err := t.s.readSource(src, uri, t.newSeq())
 	if err != nil {
 		return nil, err
 	}
 	t.docs[uri] = d
+	if t.dtds == nil {
+		t.dtds = map[*xpath.Document]*xmlreader.Reader{}
+	}
+	t.dtds[d] = dtd
 	return d, nil
+}
+
+// unparsedEntityURI (12.4): adres encji nieparsowanej z DTD dokumentu węzła kontekstu, rozwinięty względem
+// adresu dokumentu; napis pusty, gdy takiej encji nie ma (także dla encji parsowanej, inaczej niż xsltproc,
+// ADR 0003).
+func (t *transform) unparsedEntityURI(n *xpath.Node, name string) string {
+	d := n.Document()
+	r := t.dtds[d]
+	if d == t.src {
+		r = t.srcDTD
+	}
+	if r == nil {
+		return ""
+	}
+	sys, _, ok := r.UnparsedEntityURI(name)
+	if !ok {
+		return ""
+	}
+	return resolveURI(d.URI(), sys)
 }

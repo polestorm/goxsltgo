@@ -57,12 +57,12 @@ func Compile(stylesheet []byte, opts Options) (*Stylesheet, error) {
 // Transform applies the stylesheet to a source document and returns the serialized result.
 func (s *Stylesheet) Transform(ctx context.Context, source []byte, params Params) ([]byte, error) {
 	// dokument źródłowy dostaje numer po modułach arkusza, żeby kolejność drzew była stała
-	doc, err := s.readSource(source, "", s.nextSeq+1)
+	doc, dtd, err := s.readSource(source, "", s.nextSeq+1)
 	if err != nil {
 		return nil, err
 	}
 	var buf bytes.Buffer
-	if err := s.transform(ctx, doc, params, &buf); err != nil {
+	if err := s.transform(ctx, doc, dtd, params, &buf); err != nil {
 		return nil, err
 	}
 	return buf.Bytes(), nil

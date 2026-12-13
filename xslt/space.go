@@ -160,14 +160,20 @@ func (f *stripFilter) flush() {
 }
 
 // readSource czyta dokument źródłowy (także z document()), z usuwaniem białych znaków, gdy arkusz ma
-// xsl:strip-space.
-func (s *Stylesheet) readSource(src []byte, uri string, seq int) (*xpath.Document, error) {
-	if !s.anyStrip() {
-		return parseXML(src, uri, seq)
+// xsl:strip-space. Zwraca też czytnik: unparsed-entity-uri() pyta go potem o encje nieparsowane (12.4).
+// Przekształcenie trzyma go do swojego końca; filtr, który by sprawdzał, czy dokument ma DTD, kosztował 6%
+// czasu FA(3) na kopiowaniu tokenów.
+func (s *Stylesheet) readSource(src []byte, uri string, seq int) (*xpath.Document, *xmlreader.Reader, error) {
+	r := xmlreader.New(bytes.NewReader(src), xmlreader.Options{})
+	var tr xmlreader.TokenReader = r
+	if s.anyStrip() {
+		tr = &stripFilter{src: r, s: s, cache: map[xmlreader.Name]bool{}}
 	}
-	f := &stripFilter{src: xmlreader.New(bytes.NewReader(src), xmlreader.Options{}), s: s, cache: map[xmlreader.Name]bool{}}
-	d, err := xpath.ReadDocument(f, xpath.ParseOptions{URI: uri, Sequence: seq})
-	return d, parseErr(err, uri)
+	d, err := xpath.ReadDocument(tr, xpath.ParseOptions{URI: uri, Sequence: seq})
+	if err != nil {
+		return nil, nil, parseErr(err, uri)
+	}
+	return d, r, nil
 }
 
 func (s *Stylesheet) anyStrip() bool {

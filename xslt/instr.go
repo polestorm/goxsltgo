@@ -45,12 +45,6 @@ type funcsKey struct {
 	uri   string
 }
 
-// unsupportedFuncs to funkcje XSLT 1.0, których ta wersja jeszcze nie ma: arkusz z nimi jest odrzucany przy
-// kompilacji (CodeUnsupported), a nie w połowie przekształcenia.
-var unsupportedFuncs = map[string]bool{
-	"unparsed-entity-uri": true,
-}
-
 func (c *compiler) xpathErr(err error, uri string, el *xpath.Node) error {
 	e := &Error{URI: uri, Message: "invalid expression", Err: err}
 	if el != nil {
@@ -58,14 +52,6 @@ func (c *compiler) xpathErr(err error, uri string, el *xpath.Node) error {
 	}
 	if xe, ok := err.(*xpath.Error); ok {
 		e.Code = xe.Code
-		if xe.Code == xpath.CodeUnknownFunction {
-			for name := range unsupportedFuncs {
-				if strings.Contains(xe.Message, " "+name+"()") {
-					e.Code = CodeUnsupported
-					e.Message = name + "() is not supported yet"
-				}
-			}
-		}
 	} else {
 		e.Code = CodeStylesheet
 	}

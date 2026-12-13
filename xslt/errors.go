@@ -44,8 +44,9 @@ const (
 	// CodeStylesheet: the stylesheet breaks a rule of XSLT 1.0 (missing attribute, element in a wrong place,
 	// duplicate named template, unknown XSLT element, and similar).
 	CodeStylesheet = "xslt-stylesheet"
-	// CodeUnsupported: the stylesheet uses an XSLT 1.0 feature this version does not implement yet. The
-	// processor refuses the stylesheet instead of giving a wrong result.
+	// CodeUnsupported: an extension element, or an unknown XSLT element in forwards-compatible mode, is
+	// instantiated and has no xsl:fallback (XSLT 1.0 sections 2.5 and 15). Every XSLT 1.0 instruction and
+	// function is implemented, so a stylesheet is not refused with this code at compile time.
 	CodeUnsupported = "xslt-unsupported"
 	// CodeResolve: xsl:import, xsl:include or document() could not load a resource (no Resolver, the Resolver
 	// refused it, or it failed).

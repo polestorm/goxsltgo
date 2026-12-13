@@ -152,10 +152,11 @@ var xpathCore = map[string]bool{
 	"lang": true, "number": true, "sum": true, "floor": true, "ceiling": true, "round": true,
 }
 
-// xsltAvailable to funkcje XSLT 1.0 (12, 15), które goxsltgo ma; unparsed-entity-uri jeszcze nie.
+// xsltAvailable to funkcje XSLT 1.0 (12, 15); goxsltgo ma wszystkie.
 var xsltAvailable = map[string]bool{
 	"document": true, "key": true, "format-number": true, "current": true, "generate-id": true,
-	"system-property": true, "function-available": true, "element-available": true,
+	"unparsed-entity-uri": true,
+	"system-property":     true, "function-available": true, "element-available": true,
 }
 
 // xsltInstructions to instrukcje XSLT 1.0 (elementy z kategorii „instruction”, dodatek B); xsl:sort, xsl:when,
