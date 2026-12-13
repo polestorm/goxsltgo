@@ -69,6 +69,11 @@ nieznany element XSLT zostaje błędem kompilacji, także z dzieckiem `xsl:fallb
    Pozostałe elementy i funkcje (lista: `requirements/xslt.md`, XSL-007) dają `xslt-unsupported` i czekają na
    etap B. *(2026-12-12: etap B dał wszystkie; XSL-007 wycofane.)*
 
+Różnice z zestawu W3C (`docs/conformance.md`) nie trafiają do tabeli wyżej, bo jest ich kilkadziesiąt: każda ma
+wiersz w `testdata/w3c/known.tsv` z kategorią `spec` (np. oś `following` od atrybutu, `id()` i `key()` we wzorcach,
+`xsl:exclude-result-prefixes` na elemencie wynikowym, rekomendowany wybór przy sprzecznych `xsl:strip-space`
+i `xsl:preserve-space`, przesłonięcie parametru zmienną w tym samym szablonie). *(dopisane 2026-12-13)*
+
 ## Skutki
 
 - *(2026-12-07, po dodaniu próbek PIT-11(29) i JPK_V7M(3))* Piąta różnica występuje w korpusie: w PIT-11(29)

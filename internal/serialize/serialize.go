@@ -7,6 +7,7 @@ import (
 	"bufio"
 	"github.com/polestorm/goxpathgo/xpath"
 	"io"
+	"strconv"
 	"strings"
 )
 
@@ -50,8 +51,12 @@ func Write(w io.Writer, root *xpath.Node, s Settings) error {
 	case "html":
 		writeHTML(bw, root, s)
 	case "text":
-		// 16.3: znak spoza kodowania w metodzie text to błąd
+		// 16.3: wartość tekstowa wyniku, czyli tylko węzły tekstu (komentarze i instrukcje przetwarzania na
+		// najwyższym poziomie nie mają w niej udziału); znak spoza kodowania to błąd
 		for n := root.FirstChild(); n != nil; n = n.NextSibling() {
+			if k := n.Kind(); k == xpath.KindComment || k == xpath.KindProcInst {
+				continue
+			}
 			bw.strict(n.StringValue(), "text output")
 		}
 	default:
@@ -66,21 +71,42 @@ func Write(w io.Writer, root *xpath.Node, s Settings) error {
 // scope to przestrzenie nazw zadeklarowane w zapisanym już wyniku (prefiks → URI), dla bieżącego elementu.
 type scope map[string]string
 
-// declarations zwraca deklaracje, które trzeba zapisać na elemencie, i zasięg dla jego dzieci: przestrzenie
-// z węzłów przestrzeni nazw elementu (Decls), przestrzeń jego nazwy i nazw atrybutów, jeśli w zasięgu jej nie ma.
-func declarations(n *xpath.Node, parent scope) ([][2]string, scope) {
+// names to nazwy elementu i jego atrybutów do zapisu, po poprawkach prefiksów (attrs nil: nazwy z węzłów).
+type names struct {
+	elem  string
+	attrs []string
+}
+
+func (nm names) attr(n *xpath.Node, i int) string {
+	if nm.attrs != nil {
+		return nm.attrs[i]
+	}
+	return qname(n.AttrAt(i))
+}
+
+// declarations zwraca deklaracje, które trzeba zapisać na elemencie, zasięg dla jego dzieci i nazwy do zapisu:
+// przestrzenie z węzłów przestrzeni nazw elementu (Decls), przestrzeń jego nazwy i nazw atrybutów, jeśli
+// w zasięgu jej nie ma. Prefiks w wyniku bywa niezgodny z przestrzenią (7.1.2, 7.1.3: procesor może go
+// zmienić): element bez przestrzeni traci prefiks, atrybut w przestrzeni bez prefiksu albo z prefiksem
+// związanym na tym elemencie inaczej dostaje prefiks już związany z jego przestrzenią albo nowy ns_N, a atrybut
+// bez przestrzeni traci prefiks. Węzeł przestrzeni nazw sprzeczny z nazwą elementu przegrywa.
+func declarations(n *xpath.Node, parent scope) ([][2]string, scope, names) {
 	var out [][2]string
 	sc := parent
-	need := func(prefix, uri string) {
+	// need wiąże prefiks z przestrzenią; false, gdy prefiks jest już związany na tym elemencie inaczej
+	need := func(prefix, uri string) bool {
 		if prefix == "xml" {
-			return
+			return true
+		}
+		if u, ok := boundHere(out, prefix); ok {
+			return u == uri
 		}
 		cur, ok := sc[prefix]
 		if ok && cur == uri {
-			return
+			return true
 		}
 		if !ok && uri == "" {
-			return // przestrzeń domyślna nie jest związana — nic do odwiązywania
+			return true // przestrzeń domyślna nie jest związana — nic do odwiązywania
 		}
 		if len(out) == 0 {
 			sc = make(scope, len(parent)+2)
@@ -88,25 +114,89 @@ func declarations(n *xpath.Node, parent scope) ([][2]string, scope) {
 				sc[k] = v
 			}
 		}
-		for i := range out {
-			if out[i][0] == prefix {
-				return // pierwszy wiązanie prefiksu na elemencie wygrywa
-			}
-		}
 		sc[prefix] = uri
 		out = append(out, [2]string{prefix, uri})
+		return true
+	}
+	ep, es := n.Prefix(), n.Space()
+	if es == "" {
+		ep = "" // element bez przestrzeni nie może mieć prefiksu
 	}
 	for _, d := range n.DeclaredNamespaces() {
+		if d.Prefix == ep && d.URI != es {
+			continue // nazwa elementu ma pierwszeństwo przed sprzecznym węzłem przestrzeni nazw
+		}
 		need(d.Prefix, d.URI)
 	}
-	need(n.Prefix(), n.Space())
+	need(ep, es)
+	nm := names{elem: n.Local()}
+	if ep != "" {
+		nm.elem = ep + ":" + n.Local()
+	}
 	for i := range n.NumAttrs() {
 		a := n.AttrAt(i)
-		if a.Space() != "" {
-			need(a.Prefix(), a.Space())
+		p, u := a.Prefix(), a.Space()
+		switch {
+		case u == "":
+			if p == "" {
+				continue
+			}
+			p = ""
+		case p == "xml":
+			continue
+		case p != "" && need(p, u):
+			continue
+		default:
+			p = attrPrefix(p, u, out, sc, need)
+		}
+		if nm.attrs == nil {
+			nm.attrs = make([]string, n.NumAttrs()) // puste pola wypełnia pętla niżej
+		}
+		if p == "" {
+			nm.attrs[i] = a.Local()
+		} else {
+			nm.attrs[i] = p + ":" + a.Local()
 		}
 	}
-	return out, sc
+	if nm.attrs != nil {
+		for i := range n.NumAttrs() {
+			if nm.attrs[i] == "" {
+				nm.attrs[i] = qname(n.AttrAt(i))
+			}
+		}
+	}
+	return out, sc, nm
+}
+
+// boundHere zwraca przestrzeń, z którą prefiks jest związany deklaracją na tym elemencie.
+func boundHere(out [][2]string, prefix string) (string, bool) {
+	for _, d := range out {
+		if d[0] == prefix {
+			return d[1], true
+		}
+	}
+	return "", false
+}
+
+// attrPrefix wybiera prefiks dla atrybutu w przestrzeni uri, gdy jego własny nie pasuje: prefiks związany już
+// z tą przestrzenią na elemencie, a gdy takiego nie ma, nowy <prefiks>_N albo ns_N dla nazwy bez prefiksu (jak
+// xsltproc, czarna skrzynka; prefiksów z zasięgu przodków nie bierzemy).
+func attrPrefix(prefix, uri string, out [][2]string, sc scope, need func(string, string) bool) string {
+	for _, d := range out {
+		if d[0] != "" && d[1] == uri {
+			return d[0]
+		}
+	}
+	base := prefix
+	if base == "" {
+		base = "ns"
+	}
+	for i := 1; ; i++ {
+		p := base + "_" + strconv.Itoa(i)
+		if _, taken := sc[p]; !taken && need(p, uri) {
+			return p
+		}
+	}
 }
 
 func writeDecl(w *writer, d [2]string) {
@@ -306,15 +396,15 @@ func (x *xmlWriter) node(n *xpath.Node, sc scope, depth int, format bool) {
 		}
 		w.put("?>")
 	case xpath.KindElement:
-		decls, inner := declarations(n, sc)
+		decls, inner, nm := declarations(n, sc)
 		w.put("<")
-		w.strict(qname(n), "an element name")
+		w.strict(nm.elem, "an element name")
 		for _, d := range decls {
 			writeDecl(w, d)
 		}
 		for i := range n.NumAttrs() {
 			a := n.AttrAt(i)
-			w.strict(" "+qname(a)+`="`, "an attribute name")
+			w.strict(" "+nm.attr(n, i)+`="`, "an attribute name")
 			escapeAttr(w, a.Value())
 			w.putByte('"')
 		}
@@ -339,7 +429,7 @@ func (x *xmlWriter) node(n *xpath.Node, sc scope, depth int, format bool) {
 			}
 		}
 		w.put("</")
-		w.strict(qname(n), "an element name")
+		w.strict(nm.elem, "an element name")
 		w.put(">")
 	}
 }
@@ -437,15 +527,15 @@ func (h *htmlWriter) node(n *xpath.Node, sc scope, raw bool) {
 		w.put(">")
 	case xpath.KindElement:
 		lname := strings.ToLower(n.Local())
-		decls, inner := declarations(n, sc)
+		decls, inner, nm := declarations(n, sc)
 		w.put("<")
-		w.strict(qname(n), "an element name")
+		w.strict(nm.elem, "an element name")
 		for _, d := range decls {
 			writeDecl(w, d)
 		}
 		for i := range n.NumAttrs() {
 			a := n.AttrAt(i)
-			an := qname(a)
+			an := nm.attr(n, i)
 			if isHTML(n) && a.Space() == "" && htmlBoolean[strings.ToLower(a.Local())] {
 				w.strict(" "+an, "an attribute name")
 				continue
@@ -513,7 +603,7 @@ func (h *htmlWriter) node(n *xpath.Node, sc scope, raw bool) {
 			w.putByte('\n')
 		}
 		w.put("</")
-		w.strict(qname(n), "an element name")
+		w.strict(nm.elem, "an element name")
 		w.put(">")
 	}
 }

@@ -464,6 +464,9 @@ func (c *compiler) templateDecl(m *module, el *xpath.Node, uri string) error {
 		c.sheet.named[t.name] = t
 	}
 	if hasMatch {
+		if hasVariableRef(match) {
+			return c.errAt(CodeStylesheet, uri, el, "the match pattern of xsl:template refers to a variable")
+		}
 		alts, err := xpath.CompilePattern(match, c.static(el, uri))
 		if err != nil {
 			return c.xpathErr(err, uri, el)
@@ -590,6 +593,24 @@ func preserveSpace(el *xpath.Node) bool {
 	for e := el; e != nil; e = e.Parent() {
 		if v, ok := e.Attr(xpath.NamespaceXML, "space"); ok {
 			return v == "preserve"
+		}
+	}
+	return false
+}
+
+// hasVariableRef mówi, czy wyrażenie albo wzorzec odwołuje się do zmiennej: znak $ poza literałem napisowym
+// (w XPath 1.0 nie ma go gdzie indziej). Zmienne są zabronione we wzorcach xsl:template (5.3) i xsl:key (12.2).
+func hasVariableRef(src string) bool {
+	for i := 0; i < len(src); i++ {
+		switch src[i] {
+		case '\'', '"':
+			j := strings.IndexByte(src[i+1:], src[i])
+			if j < 0 {
+				return false // literał bez końca: błąd składni zgłosi kompilacja wzorca
+			}
+			i += j + 1
+		case '$':
+			return true
 		}
 	}
 	return false

@@ -1,0 +1,1 @@
+<out xmlns:q="urn:q" xmlns="urn:d"><inner xmlns:ns_1="urn:t" ns_1:a="1"/><e x="2"/><p:e xmlns:p="urn:1" xmlns:p_1="urn:2" p_1:a="3"/><e xmlns="" xmlns:p="urn:1" xmlns:p_1="urn:2" p:a="4" p_1:b="5"/><e xmlns:ns_1="urn:q" ns_1:a="6"/><e xmlns=""/></out>

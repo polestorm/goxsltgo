@@ -3,3 +3,5 @@
 !/.claude/CLAUDE.md
 # wyniki robocze narzędzi; liczby publikowane trafiają do docs/results/
 /out/
+# zestaw W3C pobiera tools/w3cfetch; w repozytorium tylko manifest
+/testdata/w3c/suite/

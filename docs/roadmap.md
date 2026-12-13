@@ -7,7 +7,9 @@ fuzzingu `d39f6ce` bez błędów (`docs/test-log.md`). Etap B w toku (ADR 0005, 
 `xsl:attribute-set`, `xsl:namespace-alias` (2026-12-10); po v0.2.0 (2026-12-12) pełne `xsl:number`, `disable-output-escaping`,
 `cdata-section-elements`, kodowania, wcięcia co do bajtu jak `xsltproc` (korpus CRD równy w trzech warstwach co do bajtu),
 `function-available()`, `element-available()`, arkusz uproszczony i tryb zgodności w przód. Od 2026-12-12 także
-`unparsed-entity-uri()` (goxmlgo v0.6.0, ADR 0005 pkt 14): całe XSLT 1.0 jest zrobione.
+`unparsed-entity-uri()` (goxmlgo v0.6.0, ADR 0005 pkt 14): całe XSLT 1.0 jest zrobione. 2026-12-13: zestaw W3C
+(przypadki XSLT 1.0) przeciw `xsltproc`, każda różnica wyjaśniona (`docs/conformance.md`); znalezione cztery błędy
+poprawione, trzy sprawy w `docs/adr/open-questions.md` pkt 12–14.
 
 | Etap | Zakres | Szacunek | Stan |
 |------|--------|----------|------|

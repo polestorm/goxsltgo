@@ -7,6 +7,9 @@
 - W3C, *Namespaces in XML*; *XML 1.0* — przez `goxmlgo`.
 - HTML 4.01 — reguły serializacji `method="html"` (sekcja 16.2 XSLT 1.0).
 - Arkusze i schematy MF z CRD (`crd.gov.pl`) — **dane testowe**, nie kod do naśladowania.
+- Zestaw testów W3C `xslt30-test` (przypadki XSLT 1.0, commit `fddf1cf9`) — **dane testowe** pobierane przez
+  `tools/w3cfetch` według manifestu, nie trzymane w repozytorium (`docs/conformance.md`). Oczekiwanych wyników
+  zestawu nie używamy; wyrocznią jest `xsltproc`.
 
 ## Uruchamiane jako czarna skrzynka (pomiar 2026-12-07)
 

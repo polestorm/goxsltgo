@@ -92,3 +92,24 @@ func TestForwardsErrors(t *testing.T) {
 		})
 	}
 }
+
+// TestPatternVariables: zmienna we wzorcu xsl:template (5.3) i we wzorcu albo wyrażeniu use xsl:key (12.2)
+// to błąd przy kompilacji, także gdy reguła się nie wykonuje; $ w literale napisowym nie jest zmienną.
+// REQ: XSL-022
+func TestPatternVariables(t *testing.T) {
+	bad := []string{
+		`<xsl:variable name="v" select="1"/><xsl:template match="a[$v]"/>`,
+		`<xsl:variable name="v" select="1"/><xsl:template match="a[. = 'x' or $v]"/>`,
+		`<xsl:variable name="v" select="1"/><xsl:key name="k" match="a[$v]" use="."/>`,
+		`<xsl:variable name="v" select="1"/><xsl:key name="k" match="a" use="$v"/>`,
+	}
+	for _, body := range bad {
+		_, err := Compile([]byte(sheetV("1.0", body)), Options{})
+		checkCode(t, err, CodeStylesheet)
+	}
+	ok := sheetV("1.0", `<xsl:template match="a[. = '$v' or . = &quot;$w&quot;]">x</xsl:template><xsl:template match="/"><xsl:apply-templates/></xsl:template>`)
+	out, err := run(t, ok, `<a>$v</a>`, Options{})
+	if err != nil || out != "x" {
+		t.Errorf("$ in a literal: got %q, %v; want x", out, err)
+	}
+}

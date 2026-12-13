@@ -1,0 +1,2040 @@
+# W3C XSLT test suite (XSLT 1.0 cases), goxsltgo vs xsltproc; written by tools/w3crun
+# test-set	case	status	suite expects error	known difference	detail
+apply-templates	conflict-resolution-0101	equal	false		
+apply-templates	conflict-resolution-0102a	equal	false		
+apply-templates	conflict-resolution-0102b	equal	true		
+apply-templates	conflict-resolution-0104a	equal	false		
+apply-templates	conflict-resolution-0104b	equal	true		
+apply-templates	conflict-resolution-0106	equal	false		
+apply-templates	conflict-resolution-0107	equal	false		
+apply-templates	conflict-resolution-0108a	equal	false		
+apply-templates	conflict-resolution-0108b	equal	true		
+apply-templates	conflict-resolution-0110a	equal	false		
+apply-templates	conflict-resolution-0110b	equal	true		
+apply-templates	conflict-resolution-0112	equal	false		
+apply-templates	conflict-resolution-0201	equal	false		
+apply-templates	conflict-resolution-0601	both-error	false		xslt-stylesheet
+apply-templates	conflict-resolution-0901	equal	false		
+apply-templates	conflict-resolution-1202a	only-goxsltgo-error	false	xslt2	xslt-unsupported tests/insn/apply-templates/conflict-resolution-1202.xsl:16:5: xslt-unsupported: xsl:next-match is not available and has no xsl:fallback
+apply-templates	conflict-resolution-1202b	only-goxsltgo-error	true	xslt2	xslt-unsupported tests/insn/apply-templates/conflict-resolution-1202.xsl:16:5: xslt-unsupported: xsl:next-match is not available and has no xsl:fallback
+apply-templates	conflict-resolution-1301	equal-attr-order	false		
+attribute	attribute-0301	equal	false		
+attribute	attribute-0401	equal	false		
+attribute	attribute-0501	equal	false		
+attribute	attribute-0601	equal	false		
+attribute	attribute-0701	equal	false		
+attribute	attribute-0801	equal-attr-order	false		
+attribute	attribute-0802	equal	false		
+attribute	attribute-0806	both-error	false		xpath-syntax
+attribute	attribute-0901	equal	false		
+attribute	attribute-0902	both-error	false		xpath-syntax
+attribute	attribute-1101	equal	false		
+attribute	attribute-1301	both-error	false		xpath-unknown-function
+attribute	attribute-1401	equal	false		
+attribute-set	attribute-set-0101	equal	false		
+attribute-set	attribute-set-0201	equal	false		
+attribute-set	attribute-set-0202	equal	false		
+attribute-set	attribute-set-0203	equal	false		
+attribute-set	attribute-set-0204	equal-attr-order	false		
+attribute-set	attribute-set-0205	equal-attr-order	false		
+attribute-set	attribute-set-0206	equal	false		
+attribute-set	attribute-set-0207	equal-attr-order	false		
+attribute-set	attribute-set-0208	equal-attr-order	false		
+attribute-set	attribute-set-0209	equal	false		
+attribute-set	attribute-set-0210	equal	false		
+attribute-set	attribute-set-0211	equal	false		
+attribute-set	attribute-set-1001	equal	false		
+attribute-set	attribute-set-1002	equal	false		
+attribute-set	attribute-set-1003	only-goxsltgo-error	true	spec	xslt-stylesheet tests/decl/attribute-set/attribute-set-1003.xsl:6:3: xslt-stylesheet: no attribute set named attributeSet
+attribute-set	attribute-set-1501	equal	false		
+attribute-set	attribute-set-1502	equal	false		
+attribute-set	attribute-set-1503	equal	false		
+attribute-set	attribute-set-1504	equal	false		
+attribute-set	attribute-set-1505	equal	false		
+attribute-set	attribute-set-1506	equal	false		
+attribute-set	attribute-set-1507	equal	false		
+attribute-set	attribute-set-1508	equal	false		
+attribute-set	attribute-set-1509	equal	false		
+attribute-set	attribute-set-1510	equal-attr-order	false		
+attribute-set	attribute-set-1511	equal-attr-order	false		
+attribute-set	attribute-set-1512	different	false	spec	at byte 27: xsltproc "follow=\"theleader\" rabbithole=\"shallow\" ", goxsltgo "alice=\"intoxicated\" follow=\"theleader\" r"
+attribute-set	attribute-set-1513	equal	false		
+attribute-set	attribute-set-1801	equal	false		
+attribute-set	attribute-set-1802	different	false	spec	at byte 33: xsltproc "incorrect\"/>\\n", goxsltgo "correct\"/>\\n"
+attribute-set	attribute-set-1803	equal	false		
+attribute-set	attribute-set-1804	equal-attr-order	false		
+attribute-set	attribute-set-1805	equal	false		
+attribute-set	attribute-set-1806	equal	false		
+attribute-set	attribute-set-1812	equal	false		
+attribute-set	attribute-set-1813	equal	false		
+attribute-set	attribute-set-1814	equal	false		
+attribute-set	attribute-set-1815	equal	false		
+avt	avt-1101	equal	false		
+avt	avt-1201	equal	false		
+avt	avt-1206	equal	false		
+avt	avt-1301	equal	false		
+avt	avt-1302	equal	false		
+avt	avt-1401	equal	false		
+avt	avt-1501	equal	false		
+avt	avt-1502	equal	false		
+avt	avt-1701	equal	false		
+avt	avt-1801	equal	false		
+avt	avt-1901	equal	false		
+avt	avt-2001	equal	false		
+avt	avt-2101	equal	false		
+avt	avt-2201	equal	false		
+axes	axes-001	equal	false		
+axes	axes-002	equal	false		
+axes	axes-003	equal	false		
+axes	axes-004	equal	false		
+axes	axes-005	equal	false		
+axes	axes-006	equal	false		
+axes	axes-007	equal	false		
+axes	axes-008	equal	false		
+axes	axes-009	equal	false		
+axes	axes-010	equal	false		
+axes	axes-011	equal	false		
+axes	axes-012	equal	false		
+axes	axes-013	equal	false		
+axes	axes-014	equal	false		
+axes	axes-015	equal	false		
+axes	axes-016	equal	false		
+axes	axes-017	equal	false		
+axes	axes-018	equal	false		
+axes	axes-019	equal	false		
+axes	axes-020	equal	false		
+axes	axes-021	equal	false		
+axes	axes-022	equal	false		
+axes	axes-023	equal	false		
+axes	axes-024	equal	false		
+axes	axes-025	equal	false		
+axes	axes-026	equal	false		
+axes	axes-027	equal	false		
+axes	axes-028	equal	false		
+axes	axes-029	equal	false		
+axes	axes-030	equal	false		
+axes	axes-031	equal	false		
+axes	axes-032	equal	false		
+axes	axes-033	equal	false		
+axes	axes-034	equal	false		
+axes	axes-035	equal	false		
+axes	axes-036	equal	false		
+axes	axes-037	equal	false		
+axes	axes-038	equal	false		
+axes	axes-039	equal	false		
+axes	axes-040	equal	false		
+axes	axes-041	equal	false		
+axes	axes-042	equal	false		
+axes	axes-043	equal	false		
+axes	axes-044	equal	false		
+axes	axes-045	equal	false		
+axes	axes-046	equal	false		
+axes	axes-047	equal	false		
+axes	axes-048	equal	false		
+axes	axes-049	equal	false		
+axes	axes-050	equal-attr-order	false		
+axes	axes-051	equal	false		
+axes	axes-052	different	false	spec	at byte 206: xsltproc "key j \\nfollowing: k l m n o p \\npreceding", goxsltgo "j key \\nfollowing: k l m n o p \\npreceding"
+axes	axes-053	different	false	spec	at byte 35: xsltproc "3\"/>\\n", goxsltgo "8\"/>\\n"
+axes	axes-054	equal	false		
+axes	axes-055	equal	false		
+axes	axes-067	equal	false		
+axes	axes-068	equal	false		
+axes	axes-069	equal	false		
+axes	axes-070	equal	false		
+axes	axes-071	equal	false		
+axes	axes-072	equal	false		
+axes	axes-073	equal	false		
+axes	axes-074	different	false	spec	at byte 26: xsltproc "/>\\n", goxsltgo "> Comment-5 Comment-6</out>\\n"
+axes	axes-075	different	false	spec	at byte 26: xsltproc "/>\\n", goxsltgo "> pi-5 pi-6</out>\\n"
+axes	axes-076	equal	false		
+axes	axes-077	equal	false		
+axes	axes-078	equal	false		
+axes	axes-079	equal	false		
+axes	axes-080	equal	false		
+axes	axes-081	equal	false		
+axes	axes-082	equal	false		
+axes	axes-083	equal	false		
+axes	axes-084	different	false	spec	at byte 34: xsltproc "east##east##far-east####north-north-east", goxsltgo "south-west####a-pi##near-south####a-pi##"
+axes	axes-085	different	false	spec	at byte 28: xsltproc "c2 b2</out>\\n", goxsltgo "d1 d2 c2 b2</out>\\n"
+axes	axes-086	different	false	spec	at byte 75: xsltproc "</out>\\n", goxsltgo " #text #text #text #text #text #text #te"
+axes	axes-087	equal	false		
+axes	axes-088	equal	false		
+axes	axes-089	equal	false		
+axes	axes-090	equal	false		
+axes	axes-091	equal	false		
+axes	axes-092	equal	false		
+axes	axes-093	equal	false		
+axes	axes-094	equal	false		
+axes	axes-095	equal	false		
+axes	axes-096	equal	false		
+axes	axes-097	equal	false		
+axes	axes-098	equal	false		
+axes	axes-099	equal	false		
+axes	axes-100	equal	false		
+axes	axes-101	equal	false		
+axes	axes-102	equal	false		
+axes	axes-103	equal	false		
+axes	axes-104	equal	false		
+axes	axes-105	equal	false		
+axes	axes-106	equal	false		
+axes	axes-107	equal	false		
+axes	axes-108	equal	false		
+axes	axes-109	equal	false		
+axes	axes-110	equal	false		
+axes	axes-111	equal	false		
+axes	axes-112	equal	false		
+axes	axes-113	equal	false		
+axes	axes-114	equal	false		
+axes	axes-115	equal	false		
+axes	axes-116	equal	false		
+axes	axes-117	equal	false		
+axes	axes-118	equal	false		
+axes	axes-119	equal	false		
+axes	axes-121	equal	false		
+axes	axes-122	equal	false		
+axes	axes-123	equal	false		
+axes	axes-124	equal	false		
+axes	axes-125	equal	false		
+axes	axes-126	equal	false		
+axes	axes-127	equal	false		
+axes	axes-128	equal	false		
+axes	axes-131	equal	false		
+axes	axes-133	equal	false		
+axes	axes-134	equal	false		
+axes	axes-135	equal	false		
+axes	axes-136	equal	false		
+axes	axes-137	equal	false		
+axes	axes-138	equal	false		
+axes	axes-139	equal	false		
+axes	axes-140	equal	false		
+axes	axes-141	equal	false		
+axes	axes-142	equal	false		
+axes	axes-143	equal	false		
+axes	axes-144	equal	false		
+axes	axes-145	equal	false		
+axes	axes-146	equal	false		
+axes	axes-147	equal	false		
+axes	axes-148	equal	false		
+axes	axes-149	equal	false		
+axes	axes-150	equal	false		
+axes	axes-151	equal	false		
+axes	axes-152	equal	false		
+axes	axes-153	equal	false		
+axes	axes-154	equal	false		
+axes	axes-155	equal	false		
+axes	axes-156	equal	false		
+axes	axes-157	equal	false		
+axes	axes-158	equal	false		
+axes	axes-159	equal	false		
+axes	axes-160	equal	false		
+axes	axes-161	equal	false		
+axes	axes-162	equal	false		
+axes	axes-163	equal	false		
+axes	axes-164	equal	false		
+axes	axes-165	equal	false		
+axes	axes-166	equal	false		
+axes	axes-167	equal	false		
+axes	axes-168	equal	false		
+axes	axes-169	equal	false		
+axes	axes-170	equal	false		
+axes	axes-171	equal	false		
+axes	axes-172	equal	false		
+axes	axes-173	equal	false		
+axes	axes-174	equal	false		
+axes	axes-175	equal	false		
+axes	axes-176	equal	false		
+axes	axes-177	equal	false		
+axes	axes-178	equal	false		
+axes	axes-179	equal	false		
+axes	axes-180	equal	false		
+axes	axes-181	equal	false		
+axes	axes-182	equal	false		
+axes	axes-183	equal	false		
+axes	axes-184	equal	false		
+axes	axes-185	equal	false		
+axes	axes-186	equal	false		
+axes	axes-187	equal	false		
+axes	axes-188	equal	false		
+axes	axes-189	equal	false		
+axes	axes-190	different	false	spec	at byte 33: xsltproc "east east far-east north-north-east1 nor", goxsltgo "south-west near-south south far-south ne"
+axes	axes-191	equal	false		
+axes	axes-192	equal	false		
+axes	axes-193	equal	false		
+axes	axes-194	equal	false		
+axes	axes-197	equal	false		
+axes	axes-198	equal	false		
+axes	axes-199	equal	false		
+backwards	backwards-017	skipped	false		initial template or mode (no xsltproc option)
+boolean	boolean-001	equal	false		
+boolean	boolean-003	equal	false		
+boolean	boolean-004	equal	false		
+boolean	boolean-005	equal	false		
+boolean	boolean-006	equal	false		
+boolean	boolean-007	equal	false		
+boolean	boolean-008	equal	false		
+boolean	boolean-009	equal	false		
+boolean	boolean-010	equal	false		
+boolean	boolean-011	equal	false		
+boolean	boolean-012	equal	false		
+boolean	boolean-013	equal	false		
+boolean	boolean-014	only-goxsltgo-error	false	xslt2	xpath-syntax tests/type/boolean/boolean-014.xsl:8:5: xpath-syntax: invalid expression: xpath-syntax: unexpected "e0" in "0.0e0 = -0.0e0" at offset 3
+boolean	boolean-015	equal	false		
+boolean	boolean-016	equal	false		
+boolean	boolean-017	equal	false		
+boolean	boolean-018	equal	false		
+boolean	boolean-019	equal	false		
+boolean	boolean-020	equal	false		
+boolean	boolean-021	equal	false		
+boolean	boolean-022	equal	false		
+boolean	boolean-023	equal	false		
+boolean	boolean-026	both-error	false		xpath-syntax
+boolean	boolean-027	both-error	false		xpath-syntax
+boolean	boolean-028	equal	false		
+boolean	boolean-029	equal	false		
+boolean	boolean-030	equal	false		
+boolean	boolean-031	equal	false		
+boolean	boolean-032	equal	false		
+boolean	boolean-033	equal	false		
+boolean	boolean-034	equal	false		
+boolean	boolean-035	equal	false		
+boolean	boolean-036	equal	false		
+boolean	boolean-037	equal	false		
+boolean	boolean-038	equal	false		
+boolean	boolean-039	equal	false		
+boolean	boolean-040	equal	false		
+boolean	boolean-041	equal	false		
+boolean	boolean-042	only-goxsltgo-error	false	xslt2	xpath-syntax tests/type/boolean/boolean-042.xsl:10:1: xpath-syntax: invalid expression: xpath-syntax: ')' or ',' expected, found "e0" in "boolean(1 div 0e0)" at offset 15
+boolean	boolean-043	only-goxsltgo-error	false	xslt2	xpath-syntax tests/type/boolean/boolean-043.xsl:9:1: xpath-syntax: invalid expression: xpath-syntax: unexpected "e0" in "0 div 0e0" at offset 7
+boolean	boolean-044	only-goxsltgo-error	false	xslt2	xpath-syntax tests/type/boolean/boolean-044.xsl:8:1: xpath-syntax: invalid expression: xpath-syntax: ')' or ',' expected, found "e0" in "boolean(0 div 0e0)" at offset 15
+boolean	boolean-045	equal	false		
+boolean	boolean-046	equal	false		
+boolean	boolean-047	equal	false		
+boolean	boolean-049	equal	false		
+boolean	boolean-050	equal	false		
+boolean	boolean-051	equal	false		
+boolean	boolean-052	equal	false		
+boolean	boolean-053	equal	false		
+boolean	boolean-054	equal	false		
+boolean	boolean-055	equal	false		
+boolean	boolean-056	equal	false		
+boolean	boolean-057	equal	false		
+boolean	boolean-058	equal	false		
+boolean	boolean-059	equal	false		
+boolean	boolean-060	equal	false		
+boolean	boolean-061	equal	false		
+boolean	boolean-062	equal	false		
+boolean	boolean-063	equal	false		
+boolean	boolean-064	equal	false		
+boolean	boolean-065	equal	false		
+boolean	boolean-081	equal	false		
+boolean	boolean-083	equal	false		
+boolean	boolean-084	equal	false		
+boolean	boolean-085	equal	false		
+boolean	boolean-086	equal	false		
+boolean	boolean-087	equal	false		
+boolean	boolean-088	equal	false		
+boolean	boolean-089	equal	false		
+boolean	boolean-090	equal	false		
+boolean	boolean-091	equal	false		
+boolean	boolean-092	equal	false		
+boolean	boolean-093	equal	false		
+boolean	boolean-094	equal	false		
+boolean	boolean-095	equal	false		
+boolean	boolean-096	equal	false		
+boolean	boolean-100	equal	false		
+boolean	boolean-101	equal	false		
+boolean	boolean-102	equal	false		
+boolean	boolean-103	equal	false		
+boolean	boolean-104	equal	false		
+boolean	boolean-105	equal	false		
+boolean	boolean-106	equal	false		
+boolean	boolean-107	equal	false		
+boolean	boolean-108	equal	false		
+boolean	boolean-109	equal	false		
+boolean	boolean-110	equal	false		
+boolean	boolean-111	equal	false		
+boolean	boolean-112	equal	false		
+bug	bug-0101	equal	false		
+bug	bug-0201	equal	false		
+bug	bug-0302	equal-attr-order	false		
+bug	bug-0401	equal	false		
+bug	bug-0801	equal	false		
+bug	bug-0901	skipped	false		environment with schema, resource or collection
+bug	bug-1001	equal	false		
+bug	bug-1203	skipped	false		initial template or mode (no xsltproc option)
+bug	bug-1301	equal	false		
+bug	bug-1401	equal	false		
+bug	bug-1402	equal	false		
+bug	bug-1405	equal	false		
+bug	bug-1406	equal	false		
+bug	bug-1801	different	false	spec	at byte 61: xsltproc "=\"\"/></foo>\\n", goxsltgo ":pre=\"http://pre.uri/\" xmlns=\"\"/></foo>\\n"
+bug	bug-1802	equal	false		
+bug	bug-2001	equal	false		
+bug	bug-2101	equal	false		
+bug	bug-2102	different	false	spec	at byte 46: xsltproc "false\"/></out>\\n", goxsltgo "true\"/></out>\\n"
+bug	bug-2301	equal	false		
+bug	bug-2401	equal	false		
+bug	bug-2501	equal	false		
+bug	bug-2502	only-goxsltgo-error	false	api	xslt-resolve tests/misc/bug/bug-2502.xsl:15:5: xslt-resolve: document(): cannot load bug42.xml: not a local suite file: bug42.xml
+bug	bug-2601	equal	false		
+bug	bug-2701	skipped	false		source mapped to a URI
+bug	bug-2702	skipped	false		source mapped to a URI
+bug	bug-2703	skipped	false		source mapped to a URI
+bug	bug-2901	equal	false		
+bug	bug-3001	equal	false		
+bug	bug-3201	equal	false		
+bug	bug-3301	equal	false		
+bug	bug-3401	equal	false		
+bug	bug-3501	only-goxsltgo-error	false	xslt2	xslt-unsupported tests/misc/bug/bug-3501.xsl:10:1: xslt-unsupported: output method xhtml is not supported
+bug	bug-3901	equal	false		
+bug	bug-4001	equal	false		
+bug	bug-4101	equal	false		
+bug	bug-4201	equal	false		
+bug	bug-4301	equal	false		
+bug	bug-4401	equal	false		
+bug	bug-4601	equal	false		
+bug	bug-4701	equal	false		
+bug	bug-4702	equal	true		
+bug	bug-4801	equal	false		
+bug	bug-4901	equal	false		
+bug	bug-5001	equal	false		
+bug	bug-5101	equal	false		
+bug	bug-5201	equal	false		
+bug	bug-5301	equal	false		
+bug	bug-5302	equal	false		
+bug	bug-5501	equal	false		
+bug	bug-5601	equal	false		
+bug	bug-5701	equal	false		
+bug	bug-5801	equal	false		
+bug	bug-5901	skipped	false		source mapped to a URI
+bug	bug-6101	equal	false		
+bug	bug-6201	equal	false		
+call-template	call-template-0402	equal	false		
+call-template	call-template-0501	equal	false		
+call-template	call-template-0601	equal	false		
+call-template	call-template-0701	equal	false		
+call-template	call-template-0702	equal	false		
+call-template	call-template-0801	equal	false		
+call-template	call-template-0802	equal	false		
+call-template	call-template-0901	equal	false		
+call-template	call-template-1101	equal	false		
+call-template	call-template-1102	equal	false		
+call-template	call-template-1201	equal	false		
+call-template	call-template-1301	equal	false		
+call-template	call-template-1401	equal	false		
+call-template	call-template-1501	equal	false		
+call-template	call-template-1601	equal	false		
+call-template	call-template-1701	equal	false		
+call-template	call-template-1801	equal	false		
+call-template	call-template-1802	equal	false		
+call-template	call-template-1803	equal	false		
+call-template	call-template-1901	equal	false		
+call-template	call-template-2001	equal	false		
+choose	choose-0101	equal	false		
+choose	choose-0102	equal	false		
+choose	choose-0103	both-error	false		xpath-syntax
+choose	choose-0104	both-error	true		xpath-syntax
+choose	choose-0201	equal	false		
+choose	choose-0202	different	false	spec	at byte 0: xsltproc "", goxsltgo "<?xml version=\"1.0\"?>\\n"
+choose	choose-0301	equal	false		
+choose	choose-0401	equal	false		
+choose	choose-0402	equal	false		
+choose	choose-0403	equal	false		
+choose	choose-0404	equal	false		
+choose	choose-0501	equal	false		
+choose	choose-0502	equal	false		
+choose	choose-0601	equal	false		
+choose	choose-0602	equal	false		
+choose	choose-0603	equal	false		
+choose	choose-0605	equal	false		
+choose	choose-0701	equal	false		
+choose	choose-0702	equal	false		
+choose	choose-0801	equal	false		
+choose	choose-0901	equal	false		
+choose	choose-1001	equal	false		
+choose	choose-1101	equal	false		
+choose	choose-1201	equal	false		
+choose	choose-1202	equal	false		
+choose	choose-1203	equal	false		
+choose	choose-1301	equal	false		
+choose	choose-1401	equal	false		
+collations	collations-0301	different	false	spec	at byte 28: xsltproc "Lex Moore; Alex MOore; Alex Milowski; Ch", goxsltgo "lex MOore; Alex Milowski; ALex Moore; Ch"
+construct-node	construct-node-007	both-error	false		xslt-result-tree
+construct-node	construct-node-022	both-error	false		xslt-result-tree
+construct-node	construct-node-023	equal	false		
+construct-node	construct-node-026	equal	false		
+copy	copy-0101	equal	false		
+copy	copy-0102	equal	false		
+copy	copy-0103	equal	false		
+copy	copy-0104	equal	true		
+copy	copy-0105	equal	true		
+copy	copy-0201	equal	false		
+copy	copy-0202	equal	false		
+copy	copy-0203	equal	false		
+copy	copy-0401	equal	false		
+copy	copy-0601	equal	false		
+copy	copy-0701	equal	false		
+copy	copy-0801	equal	false		
+copy	copy-0901	equal	false		
+copy	copy-1001	equal	false		
+copy	copy-1002	equal	false		
+copy	copy-1003	equal	false		
+copy	copy-1101	equal	false		
+copy	copy-1201	only-goxsltgo-error	false	dtd	xml-parse tests/insn/copy/copy-1201.xsl: xml-parse: the document is not well-formed: 13:31: unsupported-entity-unresolved: entity &egrave; is not declared in the internal subset (the external subset is never read)
+copy	copy-1202	only-goxsltgo-error	false	dtd	xml-parse tests/insn/copy/copy-1202.xsl: xml-parse: the document is not well-formed: 13:31: unsupported-entity-unresolved: entity &aelig; is not declared in the internal subset (the external subset is never read)
+copy	copy-1203	equal	false		
+copy	copy-1204	equal	false		
+copy	copy-1301	only-goxsltgo-error	false	dtd	xml-parse xml-parse: the document is not well-formed: 10:7: unsupported-external-entity: reference to external entity &extEnt; (external entities are never read)
+copy	copy-1401	only-goxsltgo-error	false	dtd	xml-parse xml-parse: the document is not well-formed: 5:13: unsupported-external-entity: reference to external entity &extEnt; (external entities are never read)
+copy	copy-1501	equal	false		
+copy	copy-1601	equal	false		
+copy	copy-1701	equal	false		
+copy	copy-1801	equal	false		
+copy	copy-2001	equal	false		
+copy	copy-2101	equal	false		
+copy	copy-2201	equal	false		
+copy	copy-2202	equal	false		
+copy	copy-2301	equal	false		
+copy	copy-2401	equal	false		
+copy	copy-2402	equal	false		
+copy	copy-2501	equal	false		
+copy	copy-2502	equal	false		
+copy	copy-2601	equal	false		
+copy	copy-2701	equal	false		
+copy	copy-2801	equal	false		
+copy	copy-2901	equal	false		
+copy	copy-3001	equal	false		
+copy	copy-3101	equal	false		
+copy	copy-3102	equal-attr-order	false		
+copy	copy-3301	equal	false		
+copy	copy-3302	equal	false		
+copy	copy-3401	equal	false		
+copy	copy-3501	equal	false		
+copy	copy-3601	equal	false		
+copy	copy-3602	equal	false		
+copy	copy-3603	equal	false		
+copy	copy-3701	equal-attr-order	false		
+copy	copy-3702	both-error	false		xpath-unknown-function
+copy	copy-3801	equal	false		
+copy	copy-3901	equal	false		
+copy	copy-4001	equal	false		
+core-function	core-function-001	equal	false		
+core-function	core-function-002	equal	false		
+core-function	core-function-003	equal	false		
+core-function	core-function-004	equal	false		
+core-function	core-function-005	equal	false		
+core-function	core-function-006	equal	false		
+core-function	core-function-007	equal	false		
+core-function	core-function-008	equal	false		
+core-function	core-function-009	equal	false		
+core-function	core-function-010	equal	false		
+core-function	core-function-011	equal	false		
+core-function	core-function-012	equal	false		
+core-function	core-function-013	equal	false		
+core-function	core-function-014	equal	false		
+core-function	core-function-015	equal	false		
+core-function	core-function-016	equal	false		
+core-function	core-function-017	equal	false		
+core-function	core-function-018	equal	false		
+core-function	core-function-019	equal	false		
+core-function	core-function-020	equal	false		
+core-function	core-function-021	equal	false		
+core-function	core-function-022	equal	false		
+core-function	core-function-023	equal	false		
+core-function	core-function-024	equal	false		
+core-function	core-function-025	equal	false		
+core-function	core-function-026	equal	false		
+core-function	core-function-027	equal	false		
+core-function	core-function-028	equal	false		
+core-function	core-function-029	equal	false		
+core-function	core-function-030	equal	false		
+core-function	core-function-031	equal	false		
+core-function	core-function-032	equal	false		
+core-function	core-function-033	equal	false		
+core-function	core-function-034	equal	false		
+core-function	core-function-035	equal	false		
+core-function	core-function-036	equal	false		
+core-function	core-function-037	equal	false		
+core-function	core-function-038	equal	false		
+core-function	core-function-039	equal	false		
+core-function	core-function-040	equal	false		
+core-function	core-function-041	equal	false		
+core-function	core-function-042	equal	false		
+core-function	core-function-043	equal	false		
+core-function	core-function-044	equal	false		
+core-function	core-function-045	equal	false		
+core-function	core-function-046	equal	false		
+core-function	core-function-047	equal	false		
+core-function	core-function-048	equal	false		
+core-function	core-function-049	equal	false		
+core-function	core-function-050	equal	false		
+core-function	core-function-051	equal	false		
+core-function	core-function-052	equal	false		
+core-function	core-function-053	equal	false		
+core-function	core-function-054	equal	false		
+core-function	core-function-055	equal	false		
+core-function	core-function-056	equal	false		
+core-function	core-function-057	equal	false		
+core-function	core-function-058	equal	false		
+core-function	core-function-059	equal	false		
+core-function	core-function-060	equal	false		
+core-function	core-function-061	equal	false		
+core-function	core-function-062	equal	false		
+core-function	core-function-063	equal	false		
+core-function	core-function-064	equal	false		
+core-function	core-function-065	equal	false		
+core-function	core-function-066	equal	false		
+core-function	core-function-067	equal	false		
+core-function	core-function-068	equal	false		
+core-function	core-function-069	equal	false		
+core-function	core-function-070	equal	false		
+core-function	core-function-071	equal	false		
+core-function	core-function-072	equal	false		
+core-function	core-function-073	equal	false		
+core-function	core-function-074	equal	false		
+core-function	core-function-075	equal	false		
+core-function	core-function-076	equal	false		
+core-function	core-function-077	equal	false		
+core-function	core-function-078	equal	false		
+core-function	core-function-079	equal	false		
+core-function	core-function-080	equal	false		
+core-function	core-function-083	equal	false		
+core-function	core-function-086	equal	false		
+core-function	core-function-087	equal	false		
+core-function	core-function-089	equal	false		
+core-function	core-function-090	equal	false		
+data-manipulation	data-manipulation-001	equal	false		
+data-manipulation	data-manipulation-002	equal	false		
+data-manipulation	data-manipulation-003	equal	false		
+data-manipulation	data-manipulation-004	equal	false		
+data-manipulation	data-manipulation-005	equal	false		
+data-manipulation	data-manipulation-006	equal	false		
+data-manipulation	data-manipulation-007	equal	false		
+data-manipulation	data-manipulation-008	equal	false		
+data-manipulation	data-manipulation-009	equal	false		
+data-manipulation	data-manipulation-010	equal	false		
+data-manipulation	data-manipulation-011	equal	false		
+data-manipulation	data-manipulation-012	equal	false		
+data-manipulation	data-manipulation-013	equal	false		
+data-manipulation	data-manipulation-014	equal	false		
+data-manipulation	data-manipulation-015	equal	false		
+data-manipulation	data-manipulation-016	equal	false		
+data-manipulation	data-manipulation-017	equal	false		
+data-manipulation	data-manipulation-018	equal	false		
+data-manipulation	data-manipulation-019	equal	false		
+data-manipulation	data-manipulation-020	equal	false		
+data-manipulation	data-manipulation-021	equal	false		
+data-manipulation	data-manipulation-022	equal	false		
+data-manipulation	data-manipulation-023	equal	false		
+data-manipulation	data-manipulation-024	equal	false		
+data-manipulation	data-manipulation-025	equal	false		
+data-manipulation	data-manipulation-026	equal	false		
+data-manipulation	data-manipulation-027	equal	false		
+data-manipulation	data-manipulation-028	equal	false		
+docbook	docbook-001	only-goxsltgo-error	false	exslt	xpath-unknown-function tests/misc/docbook/docbook-xsl-1.79.1/xhtml5/html5-element-mods.xsl:516:3: xpath-unknown-function: invalid expression: xpath-unknown-function: unknown function exsl:node-set() in "exsl:node-set($content)" at offset 0
+docbook	docbook-002	only-goxsltgo-error	false	dtd	xml-parse tests/misc/docbook/docbook-xsl-1.79.1/fo/autoidx.xsl: xml-parse: the document is not well-formed: 38:35: unsupported-entity-unresolved: entity &primary; is not declared in the internal subset (the external subset is never read)
+document	document-1003	both-error	false		xpath-unknown-function
+document	document-1004	both-error	false		xpath-unknown-function
+document	document-1102	skipped	false		source mapped to a URI
+document	document-1502	skipped	false		source mapped to a URI
+document	document-1601	skipped	false		source mapped to a URI
+document	document-2002	skipped	false		environment with schema, resource or collection
+document	document-2101	skipped	false		source mapped to a URI
+document	document-2301	equal	false		
+element	element-0006	skipped	true		initial template or mode (no xsltproc option)
+expression	expression-0101	equal	false		
+expression	expression-0301	equal	false		
+expression	expression-0302	equal	false		
+expression	expression-0303	equal	false		
+expression	expression-0401	equal	false		
+expression	expression-0402	equal	false		
+expression	expression-0403	equal	false		
+expression	expression-0404	equal	false		
+expression	expression-0501	equal	false		
+expression	expression-0601	equal	false		
+expression	expression-0701	equal	false		
+expression	expression-0702	equal	false		
+expression	expression-0901	equal	false		
+expression	expression-0906	both-error	false		xpath-syntax
+expression	expression-1501	equal	false		
+expression	expression-1601	skipped	false		initial template or mode (no xsltproc option)
+expression	expression-1801	equal	false		
+expression	expression-2001	equal	false		
+expression	expression-2201	equal	false		
+expression	expression-2202	equal	false		
+expression	expression-2203	equal	false		
+expression	expression-2301	equal	false		
+expression	expression-2302	equal	false		
+expression	expression-2401	equal	false		
+expression	expression-2402	equal	false		
+expression	expression-2501	equal	false		
+expression	expression-2601	equal	false		
+expression	expression-2701	equal	false		
+expression	expression-2702	equal	false		
+expression	expression-2801	equal	false		
+expression	expression-2901	equal	false		
+expression	expression-3001	equal	false		
+expression	expression-3101	equal	false		
+expression	expression-3201	equal	false		
+expression	expression-3301	equal	false		
+expression	expression-3302	equal	false		
+expression	expression-3401	equal	false		
+expression	expression-3501	equal	false		
+expression	expression-3601	equal	false		
+expression	expression-3701	equal	false		
+expression	expression-3801	equal	false		
+expression	expression-3901	equal	false		
+expression	expression-4001	equal	false		
+expression	expression-4101	equal	false		
+expression	expression-4201	equal	false		
+expression	expression-4202	equal	false		
+expression	expression-4203	equal	false		
+expression	expression-4204	equal	false		
+expression	expression-4205	equal	false		
+expression	expression-4206	equal	false		
+expression	expression-4207	equal	false		
+expression	expression-4208	equal	false		
+expression	expression-4209	equal	false		
+expression	expression-4210	equal	false		
+format-number	format-number-001	equal	false		
+format-number	format-number-002	equal	false		
+format-number	format-number-003	equal	false		
+format-number	format-number-005	equal	false		
+format-number	format-number-006	equal	false		
+format-number	format-number-008	equal	false		
+format-number	format-number-009	equal	false		
+format-number	format-number-010	equal	false		
+format-number	format-number-011	equal	false		
+format-number	format-number-012	equal	false		
+format-number	format-number-013	only-goxsltgo-error	false	xslt2	xpath-syntax tests/fn/format-number/format-number-013.xsl:15:5: xpath-syntax: invalid expression: xpath-syntax: ')' or ',' expected, found "e0" in "format-number(1 div 0e0,'###############################')" at offset 21
+format-number	format-number-014	equal	false		
+format-number	format-number-015	equal	false		
+format-number	format-number-016	equal	false		
+format-number	format-number-017	equal	false		
+format-number	format-number-018	equal	false		
+format-number	format-number-019	equal	false		
+format-number	format-number-020	equal	false		
+format-number	format-number-021	equal	false		
+format-number	format-number-024	equal	false		
+format-number	format-number-025	equal	false		
+format-number	format-number-027	equal	false		
+format-number	format-number-028	equal	false		
+format-number	format-number-030	equal	false		
+format-number	format-number-031	different	false	spec	at byte 50: xsltproc "\xdd,\xd9\xdc\xd9,\xdb\xd9\xda.\xd9\xde\xd9\xdf\xd9\xd90</out>\\n", goxsltgo "&#1636;,&#1632;&#1635;&#1632;,&#1634;&#1"
+format-number	format-number-033	equal	false		
+format-number	format-number-034	only-goxsltgo-error	false	xslt2	xpath-syntax tests/fn/format-number/format-number-034.xsl:13:5: xpath-syntax: invalid expression: xpath-syntax: ')' or ',' expected, found "e0" in "format-number(1 div 0e0,'###############################')" at offset 21
+format-number	format-number-035	equal	false		
+format-number	format-number-036	only-goxsltgo-error	false	xslt2	xpath-syntax tests/fn/format-number/format-number-036.xsl:13:5: xpath-syntax: invalid expression: xpath-syntax: ')' or ',' expected, found "e0" in "format-number(-1 div 0e0,'###############################')" at offset 22
+format-number	format-number-037	only-goxsltgo-error	false	xslt2	xpath-syntax tests/fn/format-number/format-number-037.xsl:16:5: xpath-syntax: invalid expression: xpath-syntax: ')' or ',' expected, found "e0" in "format-number(-1 div 0e0,'###############################')" at offset 22
+format-number	format-number-038	equal	false		
+format-number	format-number-039	equal	false		
+format-number	format-number-040	equal	false		
+format-number	format-number-041	equal	false		
+format-number	format-number-042	different	false	spec	at byte 33: xsltproc "12345.670, -98765.432100</one>\\n<sub>1234", goxsltgo "012.345,67, -98.765,432</one>\\n<sub>012.3"
+format-number	format-number-043	equal	false		
+format-number	format-number-052	equal	false		
+function-available	function-available-1006	equal	false		
+id	id-003	equal	false		
+id	id-004	equal	false		
+id	id-005	equal	false		
+id	id-006	equal	false		
+id	id-007	equal	false		
+id	id-008	equal	false		
+id	id-009	equal	false		
+id	id-010	equal	false		
+id	id-012	equal	false		
+id	id-013	equal	false		
+id	id-014	equal	false		
+id	id-015	equal	false		
+id	id-016	equal	false		
+id	id-017	equal	false		
+id	id-025	different	false	spec	at byte 46: xsltproc "other>b</other>\\n<other>c</other>\\n<other>", goxsltgo "big>b</big>\\n<other>c</other>\\n<big>d</big"
+id	id-026	equal	false		
+id	id-027	different	false	spec	at byte 46: xsltproc "other>b</other>\\n<other>c</other>\\n<other>", goxsltgo "big>b</big>\\n<other>c</other>\\n<big>d</big"
+id	id-028	equal	false		
+id	id-029	equal	false		
+id	id-030	equal	false		
+id	id-031	both-error	false		xslt-stylesheet
+id	id-032	equal	false		
+id	id-033	equal	false		
+id	id-034	equal	false		
+id	id-035	different	false	spec	at byte 76: xsltproc "><li>John</li><li>Peter</li></ul></dep><", goxsltgo "/></dep><dep name=\"Business\"><ul/></dep>"
+id	id-036	equal	false		
+import	import-0201	equal	false		
+import	import-0202	equal	false		
+import	import-0301	equal	false		
+import	import-0401	equal	false		
+import	import-0501	equal	false		
+import	import-0502a	equal	false		
+import	import-0502b	equal	true		
+import	import-0601	equal	false		
+import	import-0701	equal	false		
+import	import-0801	equal	false		
+import	import-0802	equal	false		
+import	import-0901	equal	false		
+import	import-0902a	equal	false		
+import	import-0902b	equal	true		
+import	import-1101	equal	false		
+import	import-1401	equal	false		
+include	include-0201	equal	false		
+include	include-0701	equal	false		
+include	include-0702a	equal	false		
+include	include-0702b	equal	true		
+include	include-0801	equal	false		
+initial-mode	initial-mode-002	skipped	true		initial template or mode (no xsltproc option)
+key	key-001	equal	false		
+key	key-003	equal	false		
+key	key-004	equal	false		
+key	key-005	equal	false		
+key	key-006	equal	false		
+key	key-007	equal	false		
+key	key-008	equal	false		
+key	key-009	equal	false		
+key	key-010	equal	false		
+key	key-011	equal	false		
+key	key-012	equal	false		
+key	key-013	equal	false		
+key	key-014	equal	false		
+key	key-015	equal	false		
+key	key-016	equal	false		
+key	key-017	equal	false		
+key	key-018	equal	false		
+key	key-019	equal	false		
+key	key-020	equal	false		
+key	key-021	skipped	false		source mapped to a URI
+key	key-022	equal	false		
+key	key-023	equal	false		
+key	key-024	equal	false		
+key	key-025	equal	false		
+key	key-027	equal	false		
+key	key-028	equal	false		
+key	key-029	equal	false		
+key	key-030	equal	false		
+key	key-031	equal	false		
+key	key-032	both-error	false		xslt-stylesheet
+key	key-033	both-error	false		xslt-stylesheet
+key	key-034	both-error	false		xpath-pattern
+key	key-035	both-error	false		xpath-pattern
+key	key-036	only-goxsltgo-error	false	xslt2	xslt-unsupported tests/fn/key/key-036.xsl:14:7: xslt-unsupported: xsl:for-each-group is not available and has no xsl:fallback
+key	key-037	both-error	false		xslt-stylesheet
+key	key-038	equal	false		
+key	key-039	equal	false		
+key	key-040	equal	false		
+key	key-041	different	false	spec	at byte 310: xsltproc "No-Match>Christopher</No-Match>\\n<No-Matc", goxsltgo "Complex-Match>Christopher</Complex-Match"
+key	key-042	skipped	false		source mapped to a URI
+key	key-043	equal	false		
+key	key-044	both-error	false		xpath-syntax
+key	key-045	equal	false		
+key	key-048	equal	false		
+key	key-049	equal	false		
+key	key-050	equal	false		
+key	key-051	equal	false		
+key	key-052	equal	false		
+key	key-053	equal	false		
+key	key-056	equal	false		
+key	key-058	equal	false		
+key	key-062	both-error	false		xslt-stylesheet
+key	key-063	equal	false		
+key	key-065	both-error	false		xslt-stylesheet
+key	key-077	both-error	false		xpath-arity
+lre	lre-001	equal	false		
+lre	lre-002	equal	false		
+lre	lre-003	different	false	spec	at byte 32: xsltproc "=\"http://www.lotus.com/\" xmlns:java=\"htt", goxsltgo ":bdd=\"http://buster.com\" xmlns=\"http://w"
+lre	lre-004	equal	false		
+lre	lre-006	different	false	spec	at byte 27: xsltproc " xmlns:ped=\"http://tester.com\"><foo/><su", goxsltgo "><foo/><sub-element-in-main xmlns:ped=\"h"
+lre	lre-007	equal	false		
+lre	lre-008	equal	false		
+lre	lre-009	equal	false		
+lre	lre-010	equal	false		
+lre	lre-011	equal	false		
+lre	lre-012	equal	false		
+lre	lre-013	different	false	spec	at byte 34: xsltproc "ped=\"http://tester.com\" xmlns:ljh=\"http:", goxsltgo "ljh=\"http://buster.com\" x=\"little jack h"
+lre	lre-015	equal	false		
+lre	lre-016	different	false	spec	at byte 57: xsltproc "xmlns:ext=\"http://somebody.elses.extensi", goxsltgo "english=\"to leave\"/>\\n"
+lre	lre-017	equal	false		
+lre	lre-018	different	false	spec	at byte 61: xsltproc "xmlns=\"http://www.lotus.com/\" bdd:englis", goxsltgo "bdd:english=\"to leave\"/>\\n"
+lre	lre-023	equal	false		
+lre	lre-024	equal	false		
+match	match-001	equal	false		
+match	match-003	equal	false		
+match	match-004	equal	false		
+match	match-005	equal	false		
+match	match-006	equal	false		
+match	match-007	equal	false		
+match	match-008	equal	false		
+match	match-009	equal	false		
+match	match-010	equal	false		
+match	match-011	equal	false		
+match	match-012	equal	false		
+match	match-013	equal	false		
+match	match-015	equal	false		
+match	match-016	equal	false		
+match	match-017	both-error	false		xslt-stylesheet
+match	match-018	equal	false		
+match	match-019	equal	false		
+match	match-020	equal	false		
+match	match-021	equal	false		
+match	match-022	equal	false		
+match	match-023	equal	false		
+match	match-024	equal	false		
+match	match-025	equal	false		
+match	match-026	equal	false		
+match	match-027	equal	false		
+match	match-028	equal	false		
+match	match-029	equal	false		
+match	match-030	equal	false		
+match	match-031	equal	false		
+match	match-032	equal	false		
+match	match-033	equal	false		
+match	match-034	equal	false		
+match	match-035	different	false	spec	at byte 37: xsltproc ":xlink=\"http://www.w3.org/1999/xlink\" xm", goxsltgo "=\"urn:isbn:1-931666-22-9\" xmlns:xlink=\"h"
+match	match-037	equal	false		
+match	match-038	equal	false		
+match	match-044	equal	false		
+match	match-045	equal	false		
+match	match-046	equal	false		
+match	match-047	equal	false		
+match	match-078	equal	false		
+match	match-242	equal	false		
+math	math-0101	equal	false		
+math	math-0201	equal	false		
+math	math-0202	equal	false		
+math	math-0301	equal	false		
+math	math-0401	equal	false		
+math	math-0501	equal	false		
+math	math-0601	equal	false		
+math	math-0701	equal	false		
+math	math-0801	equal	false		
+math	math-0901	equal	false		
+math	math-1001	equal	false		
+math	math-1002	equal	false		
+math	math-1003	equal	false		
+math	math-1004	equal	false		
+math	math-1005	equal	false		
+math	math-1101	equal	false		
+math	math-1201	equal	false		
+math	math-1301	equal	false		
+math	math-1401	different	false	spec	at byte 28: xsltproc ".87654321e+09</out>\\n", goxsltgo "876543210</out>\\n"
+math	math-1501	equal	false		
+math	math-1502	equal	false		
+math	math-1503	equal	false		
+math	math-1504	equal	false		
+math	math-1505	equal	false		
+math	math-1506	equal	false		
+math	math-1507	equal	false		
+math	math-1508	equal	false		
+math	math-1509	equal	false		
+math	math-1510	equal	false		
+math	math-1511	equal	false		
+math	math-1512	equal	false		
+math	math-1513	equal	false		
+math	math-1514	equal	false		
+math	math-1515	equal	false		
+math	math-1516	equal	false		
+math	math-1517	equal	false		
+math	math-1518	equal	false		
+math	math-1519	equal	false		
+math	math-1601	equal	false		
+math	math-1901	equal	false		
+math	math-1902	equal	false		
+math	math-1903	equal	false		
+math	math-1904	equal	false		
+math	math-1905	equal	false		
+math	math-1906	equal	false		
+math	math-1907	equal	false		
+math	math-1908	equal	false		
+math	math-1909	equal	false		
+math	math-1910	equal	false		
+math	math-1911	equal	false		
+math	math-1912	equal	false		
+math	math-1913	equal	false		
+math	math-1914	equal	false		
+math	math-1915	equal	false		
+math	math-1916	equal	false		
+math	math-1917	equal	false		
+math	math-2001	equal	false		
+math	math-2002	equal	false		
+math	math-2003	equal	false		
+math	math-2004	equal	false		
+math	math-2005	equal	false		
+math	math-2006	equal	false		
+math	math-2007	equal	false		
+math	math-2008	equal	false		
+math	math-2009	equal	false		
+math	math-2010	equal	false		
+math	math-2011	equal	false		
+math	math-2012	equal	false		
+math	math-2013	equal	false		
+math	math-2101	equal	false		
+math	math-2102	equal	false		
+math	math-2201	equal	false		
+math	math-2202	equal	false		
+math	math-2301	equal	false		
+math	math-2302	equal	false		
+math	math-2303	equal	false		
+math	math-2401	equal	false		
+math	math-2402	equal	false		
+math	math-2403	equal	false		
+math	math-2404	equal	false		
+math	math-2405	equal	false		
+math	math-2406	equal	false		
+math	math-2407	equal	false		
+math	math-2408	equal	false		
+math	math-2409	equal	false		
+math	math-2410	equal	false		
+math	math-2501	equal	false		
+math	math-2502	equal	false		
+math	math-2503	equal	false		
+math	math-2504	equal	false		
+math	math-2505	equal	false		
+math	math-2506	only-goxsltgo-error	false	xslt2	xpath-syntax tests/expr/math/math-2506.xsl:7:1: xpath-syntax: invalid expression: xpath-syntax: unexpected "e0" in "1 div -0e0 = 2 div -0e0" at offset 8
+math	math-2507	only-goxsltgo-error	false	xslt2	xpath-syntax tests/expr/math/math-2507.xsl:7:1: xpath-syntax: invalid expression: xpath-syntax: unexpected "e0" in "1 div -0e0 = 1 div 0e0" at offset 8
+math	math-2508	only-goxsltgo-error	false	xslt2	xpath-syntax tests/expr/math/math-2508.xsl:7:1: xpath-syntax: invalid expression: xpath-syntax: unexpected "e0" in "0 div 0e0 >= 0" at offset 7
+math	math-2509	only-goxsltgo-error	false	xslt2	xpath-syntax tests/expr/math/math-2509.xsl:7:1: xpath-syntax: invalid expression: xpath-syntax: unexpected "e0" in "0 div 0e0 < 0" at offset 7
+math	math-2601	equal	false		
+math	math-2602	equal	false		
+math	math-2603	equal	false		
+math	math-2604	equal	false		
+math	math-2605	equal	false		
+math	math-2701	equal	false		
+math	math-2801	equal	false		
+math	math-2901	equal	false		
+math	math-3001	equal	false		
+math	math-3201	equal	false		
+math	math-3308	equal	false		
+math	math-3308a	equal	false		
+math	math-3309	equal	false		
+math	math-3309a	equal	false		
+math	math-3501	equal	false		
+message	message-0202	equal	false		
+mode	mode-0101	equal	false		
+mode	mode-0102	equal	false		
+mode	mode-0103	equal	false		
+mode	mode-0104	equal	false		
+mode	mode-0105	equal	false		
+mode	mode-0106	equal	false		
+mode	mode-0201	equal	false		
+mode	mode-0301	equal	false		
+mode	mode-0401	equal	false		
+mode	mode-0501	equal	false		
+mode	mode-0601	equal	false		
+mode	mode-0701	equal	false		
+mode	mode-0801a	equal	false		
+mode	mode-0801b	equal	true		
+mode	mode-0901	equal	false		
+mode	mode-1001	equal	false		
+mode	mode-1202	equal	false		
+namespace	namespace-0301	equal	false		
+namespace	namespace-0401	equal	false		
+namespace	namespace-0402	equal	false		
+namespace	namespace-0501	both-error	false		xpath-syntax
+namespace	namespace-0601	skipped	false		initial template or mode (no xsltproc option)
+namespace	namespace-0602	skipped	false		initial template or mode (no xsltproc option)
+namespace	namespace-0603	skipped	false		initial template or mode (no xsltproc option)
+namespace	namespace-0801	equal	false		
+namespace	namespace-1102	equal	false		
+namespace	namespace-1201	equal	false		
+namespace	namespace-1403	equal	false		
+namespace	namespace-1601	equal	false		
+namespace	namespace-1602	only-goxsltgo-error	false	xslt2	xslt-stylesheet tests/type/namespace/namespace-1602.xsl:9:1: xslt-stylesheet: undeclared namespace prefix "*"
+namespace	namespace-1701	equal	false		
+namespace	namespace-2501	equal	false		
+namespace	namespace-2614	only-goxsltgo-error	false	xslt2	xslt-unsupported tests/type/namespace/namespace-2614.xsl:12:69: xslt-unsupported: xsl:namespace is not available and has no xsl:fallback
+namespace	namespace-2615	only-goxsltgo-error	false	xslt2	xslt-unsupported tests/type/namespace/namespace-2615.xsl:14:8: xslt-unsupported: xsl:namespace is not available and has no xsl:fallback
+namespace	namespace-2616	different	false	open	at byte 42: xsltproc ":s=\"http://www.w3.org/2001/XMLSchema\" xm", goxsltgo "=\"http://t.com/\" xmlns:s=\"http://www.w3."
+namespace	namespace-2701	equal	false		
+namespace	namespace-3001	equal-attr-order	false		
+namespace	namespace-3002	different	false	open	at byte 42: xsltproc ":s=\"http://www.w3.org/2001/XMLSchema\" xm", goxsltgo "=\"http://t.com/\" xmlns:s=\"http://www.w3."
+namespace	namespace-3003	different	false	open	at byte 42: xsltproc ":s=\"http://www.w3.org/2001/XMLSchema\" xm", goxsltgo "=\"http://t.com/\" xmlns:s=\"http://www.w3."
+namespace	namespace-3004	different	false	open	at byte 42: xsltproc ":s=\"http://www.w3.org/2001/XMLSchema\" xm", goxsltgo "=\"http://t.com/\" xmlns:s=\"http://www.w3."
+namespace	namespace-3005	both-error	false		xslt-unsupported
+namespace	namespace-3108	different	false	spec	at byte 67: xsltproc "/></az:foo></out>\\n", goxsltgo " xmlns:p2=\"http://barz.com/\"/></az:foo><"
+namespace	namespace-3109	equal	false		
+namespace	namespace-3110	equal	false		
+namespace	namespace-3111	equal	false		
+namespace	namespace-3112	equal	false		
+namespace	namespace-3113	equal	false		
+namespace	namespace-3114	equal	false		
+namespace	namespace-3115	different	false	spec	at byte 32: xsltproc ":p1=\"http://xyz/\" xmlns=\"http://base.tes", goxsltgo "=\"http://base.test/\" xmlns:p1=\"http://xy"
+namespace	namespace-3116	different	false	spec	at byte 32: xsltproc ":p1=\"http://xyz/\" xmlns=\"http://base.tes", goxsltgo "=\"http://base.test/\" xmlns:p1=\"http://xy"
+namespace	namespace-3117	equal-attr-order	false		
+namespace	namespace-3118	equal-attr-order	false		
+namespace	namespace-3119	equal-attr-order	false		
+namespace	namespace-3120	equal	false		
+namespace	namespace-3121	equal	false		
+namespace	namespace-3122	equal	false		
+namespace	namespace-3123	equal	false		
+namespace	namespace-3124	equal	false		
+namespace	namespace-3125	equal	false		
+namespace	namespace-3126	equal	false		
+namespace	namespace-3127	different	false	spec	at byte 94: xsltproc "/></p2:foo></out>\\n", goxsltgo " xmlns:p2=\"http://barz.com/\"/></p2:foo><"
+namespace	namespace-3128	equal	false		
+namespace	namespace-3129	equal	false		
+namespace	namespace-3130	equal	false		
+namespace	namespace-3131	equal	false		
+namespace	namespace-3132	equal	false		
+namespace	namespace-3133	different	false	spec	at byte 61: xsltproc "/></foo></out>\\n", goxsltgo " xmlns:p2=\"http://barz.com/\"/></foo></ou"
+namespace	namespace-3134	equal	false		
+namespace	namespace-3135	equal	false		
+namespace	namespace-3136	equal	false		
+namespace	namespace-3137	equal	false		
+namespace	namespace-3138	equal	false		
+namespace	namespace-3139	equal	false		
+namespace	namespace-3140	equal	false		
+namespace	namespace-3141	equal	false		
+namespace	namespace-3142	equal	false		
+namespace	namespace-3143	equal	false		
+namespace	namespace-3144	equal	false		
+namespace	namespace-3145	equal	false		
+namespace	namespace-3146	equal	false		
+namespace	namespace-3147	equal	false		
+namespace	namespace-3148	equal	false		
+namespace	namespace-3149	equal	false		
+namespace	namespace-3150	different	false	spec	at byte 100: xsltproc "/></p2:foo></out>\\n", goxsltgo " xmlns:p2=\"http://barz.com/\"/></p2:foo><"
+namespace	namespace-3151	different	false	spec	at byte 102: xsltproc "/></pre:foo></out>\\n", goxsltgo " xmlns:p2=\"http://barz.com/\"/></pre:foo>"
+namespace	namespace-3152	different	false	spec	at byte 89: xsltproc "/></p2:foo></out>\\n", goxsltgo " xmlns:p2=\"http://other.com/\"/></p2:foo>"
+namespace	namespace-3153	equal	false		
+namespace	namespace-3154	different	false	spec	at byte 26: xsltproc " xmlns:b=\"http://barz.com/\" xmlns:a=\"htt", goxsltgo "><b:mid xmlns:b=\"http://barz.com/\"><a:in"
+namespace	namespace-3155	different	false	spec	at byte 94: xsltproc "/></p1:foo></out>\\n", goxsltgo " xmlns:p1=\"http://xyz.com/\" xmlns:p2=\"ht"
+namespace	namespace-3156	different	false	spec	at byte 36: xsltproc "/></foo></out>\\n", goxsltgo " xmlns:p2=\"http://barz.com/\"/></foo></ou"
+namespace	namespace-3157	different	false	spec	at byte 36: xsltproc "/></foo></out>\\n", goxsltgo " xmlns:p2=\"http://barz.com/\"/></foo></ou"
+namespace	namespace-3158	different	false	spec	at byte 71: xsltproc "=\"\"/></foo></out>\\n", goxsltgo ":p2=\"http://barz.com/\" xmlns=\"\"/></foo><"
+namespace	namespace-3159	different	false	spec	at byte 67: xsltproc "=\"\"/></foo></out>\\n", goxsltgo ":p2=\"http://barz.com/\" xmlns=\"\"/></foo><"
+namespace	namespace-3160	equal	false		
+namespace	namespace-3161	different	false	spec	at byte 126: xsltproc "/></p1:foo></out>\\n", goxsltgo " xmlns:p1=\"http://testguys.com/\"/></p1:f"
+namespace	namespace-3162	equal	false		
+namespace	namespace-3163	equal	false		
+namespace	namespace-3164	different	false	spec	at byte 67: xsltproc "/></p2:foo></out>\\n", goxsltgo " xmlns:p2=\"http://testguys.com/\"/></p2:f"
+namespace	namespace-3202	different	false	equivalent	at byte 48: xsltproc "'\"'><yyy/></ouch:foo></out>\\n", goxsltgo "\"&quot;\"><yyy/></ouch:foo></out>\\n"
+namespace	namespace-3303	equal	false		
+namespace	namespace-3304	equal	false		
+namespace	namespace-3305	equal	false		
+namespace	namespace-3306	equal	false		
+namespace	namespace-3307	equal	false		
+namespace	namespace-3308	equal	false		
+namespace	namespace-3309	equal	false		
+namespace	namespace-3310	equal	false		
+namespace	namespace-3311	equal	false		
+namespace	namespace-3312	equal	false		
+namespace	namespace-3313	equal	false		
+namespace	namespace-3315	different	false	spec	at byte 26: xsltproc " xmlns:anamespace=\"http://foo.com/\"><p x", goxsltgo "><p xmlns:ns_1=\"http://foo2.com/\" ns_1:t"
+namespace	namespace-3401	equal	false		
+namespace	namespace-3501	equal	false		
+namespace	namespace-3502	equal	false		
+namespace	namespace-3503	equal	false		
+namespace	namespace-3504	equal	false		
+namespace	namespace-3505	equal	false		
+namespace	namespace-3601	equal	false		
+namespace	namespace-3701	equal	false		
+namespace	namespace-3702	equal	false		
+namespace	namespace-3703	equal	false		
+namespace	namespace-3801	equal	false		
+namespace	namespace-3901	equal	false		
+namespace	namespace-3902	equal	false		
+namespace	namespace-3903	equal	false		
+namespace	namespace-4001	equal	false		
+namespace	namespace-4002	equal	false		
+namespace	namespace-4003	equal	false		
+namespace	namespace-4004	equal	false		
+namespace	namespace-4005	equal	false		
+namespace	namespace-4006	equal	false		
+namespace	namespace-4007	equal	false		
+namespace	namespace-4008	equal	false		
+namespace	namespace-4009	equal	false		
+namespace	namespace-4101	equal	false		
+namespace	namespace-4301	equal	false		
+namespace	namespace-4302	equal	false		
+namespace	namespace-4501	equal	false		
+namespace	namespace-4601	equal	false		
+namespace	namespace-4801	different	false	spec	at byte 32: xsltproc "=\"http://bubba.com/\" xmlns:bdd=\"http://b", goxsltgo ":bdd=\"http://bdd.com/\" xmlns=\"http://bub"
+namespace	namespace-4901	equal	false		
+namespace	namespace-5001	equal	false		
+namespace	namespace-5101	equal	false		
+namespace	namespace-5201	equal	false		
+namespace	namespace-5301	equal	false		
+namespace	namespace-5401	equal	false		
+namespace	namespace-5501	equal	false		
+namespace	namespace-5601	equal	false		
+namespace	namespace-5602	equal	false		
+namespace	namespace-5701	equal	false		
+namespace	namespace-5901	equal	false		
+namespace	namespace-5902	equal	false		
+namespace	namespace-5903	both-error	false		xpath-not-node-set
+namespace	namespace-6001	equal	false		
+namespace	namespace-6002	equal	false		
+namespace	namespace-6003	equal	false		
+namespace	namespace-6101	equal	false		
+namespace	namespace-6201	both-error	false		xpath-not-node-set
+namespace	namespace-6202	both-error	true		xpath-unknown-prefix
+namespace-alias	namespace-alias-0901	only-xsltproc-error	true	spec	exit 5: compilation error: file tests/decl/namespace-alias/namespace-alias-0901.xsl line 4 element stylesheet xsl:version: only 1.1 features are supported compilation error: file tests/decl/namespace-alias/namespace-alias-0901.xsl line 17 element stylesheet el…
+namespace-alias	namespace-alias-0902	skipped	false		initial template or mode (no xsltproc option)
+namespace-alias	namespace-alias-0903	skipped	false		initial template or mode (no xsltproc option)
+namespace-alias	namespace-alias-1001	equal	false		
+namespace-alias	namespace-alias-1003	equal	false		
+namespace-alias	namespace-alias-1004	equal	false		
+namespace-alias	namespace-alias-1005	equal	false		
+namespace-alias	namespace-alias-1006	equal	false		
+namespace-alias	namespace-alias-4201	equal	false		
+namespace-alias	namespace-alias-4701	equal	false		
+namespace-alias	namespace-alias-4702	equal	false		
+namespace-alias	namespace-alias-5801	equal	false		
+node	node-0101	equal	false		
+node	node-0201	equal	false		
+node	node-0301	equal	false		
+node	node-0401	equal	false		
+node	node-0501	equal	false		
+node	node-0601	equal	false		
+node	node-0701	equal	false		
+node	node-0801	equal	false		
+node	node-0901	equal	false		
+node	node-1001	equal	false		
+node	node-1101	equal	false		
+node	node-1102	equal	false		
+node	node-1201	equal	false		
+node	node-1301	equal	false		
+node	node-1401	equal	false		
+node	node-1501	equal	false		
+node	node-1502	equal	false		
+node	node-1601	equal-attr-order	false		
+node	node-1701	equal	false		
+node	node-1801	equal	false		
+node	node-1802	equal	false		
+node	node-1904	only-goxsltgo-error	false	xslt2	xslt-unsupported tests/type/node/node-1904.xsl:10:5: xslt-unsupported: xsl:namespace is not available and has no xsl:fallback
+node	node-1905	equal	false		
+nodetest	nodetest-001	equal	false		
+nodetest	nodetest-002	equal	false		
+number	number-0101	equal	false		
+number	number-0201	equal	false		
+number	number-0401	equal	false		
+number	number-0402	equal	false		
+number	number-0405	equal	false		
+number	number-0406	equal	false		
+number	number-0407	equal	false		
+number	number-0601	equal	false		
+number	number-0602	equal	false		
+number	number-0701	equal	false		
+number	number-0801	equal	false		
+number	number-0811	different	false	spec	at byte 27: xsltproc "</doc>\\n", goxsltgo "1</doc>\\n"
+number	number-0815	equal	false		
+number	number-0818	different	false	xslt2	at byte 24: xsltproc ">0</z>\\n", goxsltgo "/>\\n"
+number	number-0819	both-error	false		xpath-syntax
+number	number-0820	both-error	false		xpath-syntax
+number	number-0821	both-error	false		xpath-syntax
+number	number-0822	equal	false		
+number	number-1101	equal	false		
+number	number-1102	different	false	equivalent	at byte 73: xsltproc "></n><n att=\"ism:classification\"></n><n ", goxsltgo "/><n att=\"ism:classification\"/><n att=\"s"
+number	number-1201	equal	false		
+number	number-1501	equal	false		
+number	number-1502	different	false	spec	at byte 44: xsltproc "1</n><n>1</n><n>1</n><n>1</n><n>1</n><n>", goxsltgo "7</n><n>31</n><n>150</n><n>192</n><n>225"
+number	number-1601	equal	false		
+number	number-1701	different	false	open	at byte 31: xsltproc "0\"><a nr=\"1\"><a nr=\"2\"/></a><a nr=\"3\"><b", goxsltgo "\"><a nr=\"\"><a nr=\"1\"/></a><a nr=\"1\"><b n"
+number	number-1702	different	false	open	at byte 51: xsltproc "1\"/></a><a nr=\"1\"><b nr=\"1\"/></a><a nr=\"", goxsltgo "2\"/></a><a nr=\"1\"><b nr=\"1\"/></a><a nr=\""
+number	number-1801	different	false	spec	at byte 31: xsltproc "0\"><a mark=\"true\" nr=\"1\"/><a nr=\"2\"/><a ", goxsltgo "\"><a mark=\"true\" nr=\"1\"/><a nr=\"1\"/><a n"
+number	number-1901	different	false	open	at byte 29: xsltproc "2|3|</out>\\n", goxsltgo "1|2|</out>\\n"
+number	number-1902	equal	false		
+number	number-1903	equal	false		
+number	number-2001	equal	false		
+number	number-2101	equal	false		
+number	number-2201	equal	false		
+number	number-2401	equal	false		
+number	number-2501	equal	false		
+number	number-2502	equal	false		
+number	number-2503	equal	false		
+number	number-2504	equal	false		
+number	number-2505	equal	false		
+number	number-2601	equal	false		
+number	number-2602	equal	false		
+number	number-2801	equal	false		
+number	number-2802	equal	false		
+number	number-2803	equal	false		
+number	number-2804	equal	false		
+number	number-2805	equal	false		
+number	number-2806	equal	false		
+number	number-2807	equal	false		
+number	number-2808	equal	false		
+number	number-2809	equal	false		
+number	number-2810	equal	false		
+number	number-2811	equal	false		
+number	number-2812	equal	false		
+number	number-2813	equal	false		
+number	number-2814	equal	false		
+number	number-3001	equal	false		
+number	number-3002	equal	false		
+number	number-3003	equal	false		
+number	number-3101	equal	false		
+number	number-3201	equal	false		
+number	number-3202	equal	false		
+number	number-3204	equal	false		
+number	number-3206	equal	false		
+number	number-3220	equal	false		
+number	number-3221	equal	false		
+number	number-3223	equal	false		
+number	number-3224	equal	false		
+number	number-3226	equal	false		
+number	number-3228	equal	false		
+number	number-3229	equal	false		
+number	number-3230	equal	false		
+number	number-3301	equal	false		
+number	number-3401	equal	false		
+number	number-3402	equal	false		
+number	number-3403	equal	false		
+number	number-3601	equal	false		
+number	number-3801	equal	false		
+number	number-3802	equal	false		
+number	number-3901	equal	false		
+number	number-4001	equal	false		
+number	number-4101	equal	false		
+number	number-4201	equal	false		
+number	number-4202	equal	false		
+number	number-4301	equal	false		
+number	number-4401	equal	false		
+number	number-4402	equal	false		
+number	number-4501	equal	false		
+number	number-4601	equal	false		
+number	number-4701	both-error	false		xpath-syntax
+number	number-5001	both-error	false		xpath-syntax
+number	number-5002	both-error	false		xpath-syntax
+number	number-5003	both-error	false		xpath-syntax
+number	number-5004	both-error	false		xpath-syntax
+number	number-5005	both-error	false		xpath-syntax
+number	number-5006	both-error	false		xpath-syntax
+number	number-5007	both-error	false		xpath-syntax
+number	number-5008	both-error	false		xpath-syntax
+number	number-5009	both-error	false		xpath-syntax
+number	number-5010	both-error	false		xpath-syntax
+number	number-5011	both-error	false		xpath-syntax
+number	number-5012	both-error	false		xpath-syntax
+number	number-5013	both-error	false		xpath-syntax
+number	number-5014	both-error	false		xpath-syntax
+number	number-5015	both-error	false		xpath-syntax
+number	number-5016	both-error	false		xpath-syntax
+number	number-5017	both-error	false		xpath-syntax
+number	number-5018	both-error	false		xpath-syntax
+number	number-5019	both-error	false		xpath-syntax
+number	number-5020	both-error	false		xpath-syntax
+number	number-5021	both-error	false		xpath-syntax
+number	number-5022	both-error	false		xpath-syntax
+number	number-5023	both-error	false		xpath-syntax
+number	number-5024	both-error	false		xpath-syntax
+number	number-5025	both-error	false		xpath-syntax
+number	number-5026	both-error	false		xpath-syntax
+number	number-5027	both-error	false		xpath-syntax
+number	number-5028	both-error	false		xpath-syntax
+number	number-5029	both-error	false		xpath-syntax
+number	number-5030	both-error	false		xpath-syntax
+number	number-5031	both-error	false		xpath-syntax
+number	number-5032	both-error	false		xpath-syntax
+number	number-5033	both-error	false		xpath-syntax
+number	number-5034	both-error	false		xpath-syntax
+number	number-5035	both-error	false		xpath-syntax
+number	number-5036	both-error	false		xpath-syntax
+number	number-5037	both-error	false		xpath-syntax
+number	number-5038	both-error	false		xpath-syntax
+number	number-5039	both-error	false		xpath-syntax
+number	number-5040	both-error	false		xpath-syntax
+number	number-5041	both-error	false		xpath-syntax
+number	number-5042	both-error	false		xpath-syntax
+number	number-5043	both-error	false		xpath-syntax
+number	number-5044	both-error	false		xpath-syntax
+number	number-5045	both-error	false		xpath-syntax
+number	number-5046	both-error	false		xpath-syntax
+number	number-5047	both-error	false		xpath-syntax
+number	number-5048	both-error	false		xpath-syntax
+number	number-5049	both-error	false		xpath-syntax
+number	number-5050	both-error	false		xpath-syntax
+number	number-5051	both-error	false		xpath-syntax
+number	number-5052	both-error	false		xpath-syntax
+number	number-5053	both-error	false		xpath-syntax
+number	number-5054	both-error	false		xpath-syntax
+number	number-5055	both-error	false		xpath-syntax
+number	number-5056	both-error	false		xpath-syntax
+number	number-5057	both-error	false		xpath-syntax
+number	number-5058	both-error	false		xpath-syntax
+number	number-5059	both-error	false		xpath-syntax
+number	number-5060	both-error	false		xpath-syntax
+number	number-5061	both-error	false		xpath-syntax
+number	number-5062	both-error	false		xpath-syntax
+number	number-5063	both-error	false		xpath-syntax
+number	number-5064	both-error	false		xpath-syntax
+number	number-5065	both-error	false		xpath-syntax
+number	number-5066	both-error	false		xpath-syntax
+number	number-5067	both-error	false		xpath-syntax
+number	number-5068	both-error	false		xpath-syntax
+number	number-5069	both-error	false		xpath-syntax
+number	number-5070	both-error	false		xpath-syntax
+number	number-5071	both-error	false		xpath-syntax
+number	number-5072	both-error	false		xpath-syntax
+number	number-5073	both-error	false		xpath-syntax
+number	number-5074	both-error	false		xpath-syntax
+number	number-5075	both-error	false		xpath-syntax
+number	number-5076	both-error	false		xpath-syntax
+number	number-5077	both-error	false		xpath-syntax
+number	number-5078	both-error	false		xpath-syntax
+number	number-5079	both-error	false		xpath-syntax
+number	number-5080	both-error	false		xpath-syntax
+number	number-5081	both-error	false		xpath-syntax
+number	number-5082	both-error	false		xpath-syntax
+number	number-5083	both-error	false		xpath-syntax
+number	number-5084	both-error	false		xpath-syntax
+number	number-5085	both-error	false		xpath-syntax
+number	number-5086	both-error	false		xpath-syntax
+number	number-5087	both-error	false		xpath-syntax
+number	number-5088	both-error	false		xpath-syntax
+number	number-5089	both-error	false		xpath-syntax
+number	number-5090	both-error	false		xpath-syntax
+number	number-5091	both-error	false		xpath-syntax
+number	number-5092	both-error	false		xpath-syntax
+number	number-5093	both-error	false		xpath-syntax
+number	number-5094	both-error	false		xpath-syntax
+number	number-5095	both-error	false		xpath-syntax
+number	number-5096	both-error	false		xpath-syntax
+number	number-5097	both-error	false		xpath-syntax
+number	number-5098	both-error	false		xpath-syntax
+number	number-5099	both-error	false		xpath-syntax
+number	number-5100	both-error	false		xpath-syntax
+number	number-5101	both-error	false		xpath-syntax
+number	number-5102	both-error	false		xpath-syntax
+output	output-0234	equal	false		
+package-version	package-version-912b	both-error	true		xslt-stylesheet
+path	path-001	equal	false		
+path	path-002	equal	false		
+path	path-003	equal	false		
+path	path-004	equal	false		
+path	path-005	equal	false		
+path	path-006	equal	false		
+path	path-007	equal	false		
+path	path-008	equal	false		
+path	path-009	equal	false		
+path	path-010	equal	false		
+position	position-0101	equal	false		
+position	position-0201	equal	false		
+position	position-0202	equal	false		
+position	position-0301	equal	false		
+position	position-0302	equal	false		
+position	position-0401	equal	false		
+position	position-0501	equal	false		
+position	position-0601	equal	false		
+position	position-0701	equal	false		
+position	position-0702	equal	false		
+position	position-0801	equal	false		
+position	position-0901	equal	false		
+position	position-0902	equal	false		
+position	position-1001	equal	false		
+position	position-1002	equal	false		
+position	position-1101	equal	false		
+position	position-1102	equal	false		
+position	position-1103	equal	false		
+position	position-1104	equal	false		
+position	position-1105	equal	false		
+position	position-1106	equal	false		
+position	position-1107	equal	false		
+position	position-1108	equal	false		
+position	position-1109	equal	false		
+position	position-1110	equal	false		
+position	position-1111	equal	false		
+position	position-1112	equal	false		
+position	position-1113	equal	false		
+position	position-1114	equal	false		
+position	position-1115	equal	false		
+position	position-1116	equal	false		
+position	position-1117	equal	false		
+position	position-1118	equal	false		
+position	position-1119	equal	false		
+position	position-1120	equal	false		
+position	position-1121	equal	false		
+position	position-1122	equal	false		
+position	position-1123	equal	false		
+position	position-1124	equal	false		
+position	position-1125	equal	false		
+position	position-1126	equal	false		
+position	position-1127	equal	false		
+position	position-1128	equal	false		
+position	position-1129	equal	false		
+position	position-1130	equal	false		
+position	position-1131	equal	false		
+position	position-1132	equal	false		
+position	position-1201	equal	false		
+position	position-1202	equal	false		
+position	position-1203	equal	false		
+position	position-1204	equal	false		
+position	position-1205	equal	false		
+position	position-1206	equal	false		
+position	position-1207	equal	false		
+position	position-1208	equal	false		
+position	position-1209	equal	false		
+position	position-1210	equal	false		
+position	position-1211	equal	false		
+position	position-1212	equal	false		
+position	position-1213	equal	false		
+position	position-1214	equal	false		
+position	position-1215	equal	false		
+position	position-1216	equal	false		
+position	position-1217	equal	false		
+position	position-1218	equal	false		
+position	position-1301	equal	false		
+position	position-1302	equal	false		
+position	position-1303	equal	false		
+position	position-1304	equal	false		
+position	position-1305	equal	false		
+position	position-1306	equal	false		
+position	position-1307	equal	false		
+position	position-1308	equal	false		
+position	position-1309	equal	false		
+position	position-1310	equal	false		
+position	position-1311	equal	false		
+position	position-1312	equal	false		
+position	position-1313	equal	false		
+position	position-1314	equal	false		
+position	position-1315	equal	false		
+position	position-1316	equal	false		
+position	position-1317	equal	false		
+position	position-1318	equal	false		
+position	position-1319	equal	false		
+position	position-1320	equal	false		
+position	position-1401	equal	false		
+position	position-1402	equal	false		
+position	position-1403	equal	false		
+position	position-1404	equal	false		
+position	position-1501	equal	false		
+position	position-1502	equal	false		
+position	position-1503	equal	false		
+position	position-1504	equal	false		
+position	position-1505	equal	false		
+position	position-1506	equal	false		
+position	position-1507	equal	false		
+position	position-1508	equal	false		
+position	position-1509	equal	false		
+position	position-1510	equal	false		
+position	position-1601	equal	false		
+position	position-1602	equal	false		
+position	position-1701	equal	false		
+position	position-1901	equal	false		
+position	position-2001	equal	false		
+position	position-3201	equal	false		
+position	position-3301	equal	false		
+position	position-3302	equal	false		
+position	position-3303	equal	false		
+position	position-3304	equal	false		
+position	position-3305	equal	false		
+position	position-3306	equal	false		
+position	position-3307	equal	false		
+position	position-3308	equal	false		
+position	position-3309	equal	false		
+position	position-3401	equal	false		
+position	position-3402	equal	false		
+position	position-3501	equal	false		
+position	position-3601	equal	false		
+position	position-3701	equal	false		
+position	position-3801	equal	false		
+position	position-3901	equal	false		
+position	position-4001	equal	false		
+position	position-4101	equal	false		
+position	position-4102	equal	false		
+position	position-4103	equal	false		
+position	position-4201	equal	false		
+position	position-4301	equal	false		
+position	position-4401	equal	false		
+position	position-4501	equal	false		
+position	position-4601	equal	false		
+position	position-4602	equal	false		
+position	position-4701	equal	false		
+position	position-4702	equal	false		
+position	position-4801	equal	false		
+position	position-4901	equal	false		
+position	position-5201	equal	false		
+position	position-5301	equal	false		
+position	position-5302	equal	false		
+position	position-5401	equal	false		
+position	position-5501	equal	false		
+position	position-5601	equal	false		
+position	position-5701	equal	false		
+position	position-5801	equal	false		
+position	position-5901	equal	false		
+position	position-5902	equal	false		
+position	position-5903	equal	false		
+position	position-6001	equal	false		
+position	position-6002	equal	false		
+position	position-6101	equal	false		
+position	position-6201	equal	false		
+position	position-6301	equal	false		
+position	position-6302	equal	false		
+position	position-6401	equal	false		
+position	position-6501	equal	false		
+position	position-6601	equal	false		
+position	position-6701	equal	false		
+position	position-6801	equal	false		
+position	position-6802	equal	false		
+position	position-6901	equal	false		
+position	position-7001	equal	false		
+position	position-7002	equal	false		
+position	position-7101	equal	false		
+position	position-7201	equal	false		
+position	position-7301	equal	false		
+position	position-7302	equal	false		
+position	position-7401	equal	false		
+position	position-7501	equal	false		
+position	position-7601	equal	false		
+position	position-7701	equal	false		
+position	position-7801	equal	false		
+position	position-7901	equal	false		
+position	position-8001	equal	false		
+position	position-8101	equal	false		
+position	position-8201	equal	false		
+position	position-8202	equal	false		
+predicate	predicate-001	equal	false		
+predicate	predicate-002	equal	false		
+predicate	predicate-003	equal	false		
+predicate	predicate-004	equal	false		
+predicate	predicate-005	equal	false		
+predicate	predicate-006	equal	false		
+predicate	predicate-007	equal	false		
+predicate	predicate-008	equal	false		
+predicate	predicate-009	equal	false		
+predicate	predicate-010	equal	false		
+predicate	predicate-011	equal	false		
+predicate	predicate-012	equal	false		
+predicate	predicate-013	equal	false		
+predicate	predicate-014	equal	false		
+predicate	predicate-015	equal	false		
+predicate	predicate-016	equal	false		
+predicate	predicate-017	equal	false		
+predicate	predicate-018	equal	false		
+predicate	predicate-019	equal	false		
+predicate	predicate-020	equal	false		
+predicate	predicate-021	equal	false		
+predicate	predicate-022	equal	false		
+predicate	predicate-023	equal	false		
+predicate	predicate-024	equal	false		
+predicate	predicate-025	equal	false		
+predicate	predicate-026	equal	false		
+predicate	predicate-027	equal	false		
+predicate	predicate-028	equal	false		
+predicate	predicate-029	equal	false		
+predicate	predicate-030	equal	false		
+predicate	predicate-032	equal	false		
+predicate	predicate-033	equal	false		
+predicate	predicate-034	equal	false		
+predicate	predicate-035	equal	false		
+predicate	predicate-036	equal	false		
+predicate	predicate-037	equal	false		
+predicate	predicate-038	equal	false		
+predicate	predicate-039	equal	false		
+predicate	predicate-040	equal	false		
+predicate	predicate-041	equal	false		
+predicate	predicate-042	equal	false		
+predicate	predicate-043	equal	false		
+predicate	predicate-044	equal	false		
+predicate	predicate-045	equal	false		
+predicate	predicate-046	equal	false		
+predicate	predicate-047	equal	false		
+predicate	predicate-048	equal	false		
+predicate	predicate-049	equal	false		
+predicate	predicate-050	equal	false		
+predicate	predicate-051	equal	false		
+predicate	predicate-053	both-error	false		xpath-syntax
+predicate	predicate-054	equal	false		
+predicate	predicate-055	both-error	false		xpath-unknown-function
+select	select-0101	equal	false		
+select	select-0102	equal	false		
+select	select-0201	equal	false		
+select	select-0202	equal	false		
+select	select-0301	equal	false		
+select	select-0401	equal	false		
+select	select-0501	equal	false		
+select	select-0601	equal	false		
+select	select-0701	equal	false		
+select	select-0801	equal	false		
+select	select-0802	equal	false		
+select	select-0901	equal	false		
+select	select-0902	equal	false		
+select	select-1001	equal	false		
+select	select-1101	equal	false		
+select	select-1201	equal	false		
+select	select-1202	equal	false		
+select	select-1301	equal	false		
+select	select-1302	equal	false		
+select	select-1401	equal	false		
+select	select-1402	equal	false		
+select	select-2501	equal	false		
+select	select-2502	equal	false		
+select	select-2503	equal	false		
+select	select-2504	equal	false		
+select	select-2505	equal	false		
+select	select-2506	equal	false		
+select	select-2601	equal	false		
+select	select-2602	equal	false		
+select	select-2603	equal	false		
+select	select-2701	equal	false		
+select	select-2801	equal	false		
+select	select-2802	equal	false		
+select	select-2901	equal	false		
+select	select-3001	equal	false		
+select	select-3101	equal	false		
+select	select-3201	equal	false		
+select	select-3301	equal	false		
+select	select-3401	equal	false		
+select	select-3501	equal	false		
+select	select-3502	equal	false		
+select	select-3601	equal	false		
+select	select-3602	equal	false		
+select	select-3603	equal	false		
+select	select-3701	equal	false		
+select	select-3801	equal	false		
+select	select-3901	equal	false		
+select	select-3902	equal	false		
+select	select-4001	equal	false		
+select	select-4101	equal	false		
+select	select-4102	equal	false		
+select	select-4201	equal	false		
+select	select-4301	equal	false		
+select	select-4302	equal	false		
+select	select-4401	equal	false		
+select	select-4501	equal	false		
+select	select-4601	equal	false		
+select	select-4701	equal	false		
+select	select-4801	equal	false		
+select	select-4901	equal	false		
+select	select-5001	equal	false		
+select	select-5101	equal	false		
+select	select-5201	equal	false		
+select	select-5301	equal	false		
+select	select-5401	equal	false		
+select	select-5501	equal	false		
+select	select-5601	equal	false		
+select	select-5701	equal	false		
+select	select-5801	equal	false		
+select	select-5901	equal	false		
+select	select-6001	equal	false		
+select	select-6101	equal	false		
+select	select-6201	equal	false		
+select	select-6301	equal	false		
+select	select-6401	equal	false		
+select	select-6501	equal	false		
+select	select-6601	equal	false		
+select	select-6701	equal	false		
+select	select-6801	equal	false		
+select	select-6901	equal	false		
+select	select-7001	equal	false		
+select	select-7101	equal	false		
+select	select-7201	equal	false		
+select	select-7301	equal	false		
+select	select-7401	equal	false		
+sequence	sequence-0116	equal	false		
+sequence	sequence-0119	both-error	false		xpath-syntax
+sequence	sequence-0121	equal	false		
+sort	sort-001	equal	false		
+sort	sort-002	equal	false		
+sort	sort-005	equal	false		
+sort	sort-007	equal	false		
+sort	sort-008	equal	false		
+sort	sort-009	equal	false		
+sort	sort-011	equal	false		
+sort	sort-012	equal	false		
+sort	sort-016	equal	false		
+sort	sort-021	equal	false		
+sort	sort-022	equal	false		
+sort	sort-023	equal	false		
+sort	sort-024	equal	false		
+sort	sort-025	equal	false		
+sort	sort-026	equal	false		
+sort	sort-030	equal	false		
+sort	sort-031	equal	false		
+sort	sort-033	equal	false		
+sort	sort-034	equal	false		
+sort	sort-035	equal	false		
+sort	sort-036	equal	false		
+sort	sort-037	equal	false		
+sort	sort-038	equal	false		
+sort	sort-041	equal	false		
+sort	sort-042	equal	false		
+sort	sort-043	different	false	spec	at byte 33: xsltproc "Namespaces</item>\\n<item>URI</item>\\n<item", goxsltgo "document</item>\\n<item>elements</item>\\n<i"
+sort	sort-044	equal	false		
+sort	sort-045	equal	false		
+sort	sort-046	equal	false		
+sort	sort-048	equal	false		
+sort	sort-049	equal	false		
+sort	sort-050	equal	false		
+string	string-001	equal	false		
+string	string-002	equal	false		
+string	string-003	equal	false		
+string	string-004	equal	false		
+string	string-005	equal	false		
+string	string-006	equal	false		
+string	string-007	equal	false		
+string	string-008	equal	false		
+string	string-009	equal	false		
+string	string-010	equal	false		
+string	string-011	equal	false		
+string	string-012	equal	false		
+string	string-013	equal	false		
+string	string-014	equal	false		
+string	string-015	equal	false		
+string	string-016	equal	false		
+string	string-017	only-goxsltgo-error	false	xslt2	xpath-syntax tests/type/string/string-017.xsl:8:7: xpath-syntax: invalid expression: xpath-syntax: ')' or ',' expected, found "e0" in "substring(\"12345\", 0 div 0e0, 3)" at offset 26
+string	string-018	only-goxsltgo-error	false	xslt2	xpath-syntax tests/type/string/string-018.xsl:8:7: xpath-syntax: invalid expression: xpath-syntax: ')' or ',' expected, found "e0" in "substring(\"12345\", 1, 0 div 0e0)" at offset 29
+string	string-019	only-goxsltgo-error	false	xslt2	xpath-syntax tests/type/string/string-019.xsl:8:7: xpath-syntax: invalid expression: xpath-syntax: ')' or ',' expected, found "e0" in "substring(\"12345\", -42, 1 div 0e0)" at offset 31
+string	string-020	only-goxsltgo-error	false	xslt2	xpath-syntax tests/type/string/string-020.xsl:8:7: xpath-syntax: invalid expression: xpath-syntax: ')' or ',' expected, found "e0" in "substring(\"12345\", -1 div 0e0, 1 div 0e0)" at offset 27
+string	string-021	equal	false		
+string	string-022	equal	false		
+string	string-023	equal	false		
+string	string-024	equal	false		
+string	string-025	equal	false		
+string	string-026	equal	false		
+string	string-027	equal	false		
+string	string-028	equal	false		
+string	string-029	equal	false		
+string	string-030	equal	false		
+string	string-031	equal	false		
+string	string-032	equal	false		
+string	string-033	equal	false		
+string	string-034	equal	false		
+string	string-035	equal	false		
+string	string-036	equal	false		
+string	string-037	equal	false		
+string	string-038	equal	false		
+string	string-039	equal	false		
+string	string-040	equal	false		
+string	string-041	equal	false		
+string	string-042	equal	false		
+string	string-043	equal	false		
+string	string-044	equal	false		
+string	string-045	equal	false		
+string	string-046	equal	false		
+string	string-047	equal	false		
+string	string-048	equal	false		
+string	string-049	equal	false		
+string	string-050	equal	false		
+string	string-051	equal	false		
+string	string-052	equal	false		
+string	string-053	equal	false		
+string	string-054	equal	false		
+string	string-055	equal	false		
+string	string-056	equal	false		
+string	string-057	equal	false		
+string	string-058	equal	false		
+string	string-059	equal	false		
+string	string-060	equal	false		
+string	string-061	equal	false		
+string	string-062	equal	false		
+string	string-063	equal	false		
+string	string-064	equal	false		
+string	string-065	equal	false		
+string	string-066	equal	false		
+string	string-067	equal	false		
+string	string-068	equal	false		
+string	string-069	equal	false		
+string	string-070	equal	false		
+string	string-071	equal	false		
+string	string-072	equal	false		
+string	string-073	equal	false		
+string	string-074	equal	false		
+string	string-075	equal	false		
+string	string-076	equal	false		
+string	string-077	equal	false		
+string	string-078	equal	false		
+string	string-079	equal	false		
+string	string-080	equal	false		
+string	string-081	equal	false		
+string	string-082	equal	false		
+string	string-083	equal	false		
+string	string-084	equal	false		
+string	string-085	equal	false		
+string	string-086	only-goxsltgo-error	false	xslt2	xpath-syntax tests/type/string/string-086.xsl:7:1: xpath-syntax: invalid expression: xpath-syntax: ')' or ',' expected, found "e0" in "substring('abcdefghijk',0 div 0e0, 5)" at offset 31
+string	string-087	equal	false		
+string	string-088	equal	false		
+string	string-089	equal	false		
+string	string-090	equal	false		
+string	string-091	equal	false		
+string	string-092	equal	false		
+string	string-093	equal	false		
+string	string-096	equal	false		
+string	string-097	equal	false		
+string	string-098	equal	false		
+string	string-099	equal	false		
+string	string-100	equal	false		
+string	string-101	equal	false		
+string	string-102	equal	false		
+string	string-103	equal	false		
+string	string-104	equal	false		
+string	string-105	equal	false		
+string	string-106	equal	false		
+string	string-107	equal	false		
+string	string-108	equal	false		
+string	string-109	equal	false		
+string	string-110	equal	false		
+string	string-111	equal	false		
+string	string-112	equal	false		
+string	string-113	equal	false		
+string	string-114	equal	false		
+string	string-115	equal	false		
+string	string-116	equal	false		
+string	string-117	equal	false		
+string	string-118	equal	false		
+string	string-119	equal	false		
+string	string-120	equal	false		
+string	string-121	equal	false		
+string	string-124	equal	false		
+string	string-125	equal	false		
+strip-space	strip-space-001	both-error	false		xpath-not-node-set
+strip-space	strip-space-002	only-goxsltgo-error	true	spec	xslt-stylesheet tests/decl/strip-space/strip-space-002.xsl:6:3: xslt-stylesheet: undeclared namespace prefix in "xfa:*"
+strip-space	strip-space-003	both-error	false		xslt-stylesheet
+strip-space	strip-space-004	both-error	false		xslt-stylesheet
+strip-space	strip-space-005	equal	false		
+strip-space	strip-space-006	equal	false		
+strip-space	strip-space-007	skipped	false		feature schema_aware
+strip-space	strip-space-008	skipped	false		feature schema_aware
+strip-space	strip-space-009	skipped	false		feature schema_aware
+strip-space	strip-space-010	equal	false		
+strip-space	strip-space-011	equal	false		
+strip-space	strip-space-012	equal	false		
+strip-space	strip-space-013	equal	false		
+strip-space	strip-space-014	equal	false		
+strip-space	strip-space-015	equal	false		
+strip-space	strip-space-016	equal	false		
+strip-space	strip-space-017	equal	false		
+strip-space	strip-space-018	equal	false		
+strip-space	strip-space-019	different	false	spec	at byte 33: xsltproc "/><c/></doc>\\n", goxsltgo "> </b><c/></doc>\\n"
+strip-space	strip-space-020	equal	false		
+strip-space	strip-space-021	equal	false		
+strip-space	strip-space-022	different	false	spec	at byte 46: xsltproc "<b xml:space=\"default\"/><c/><d xml:space", goxsltgo "\\n  <b xml:space=\"default\"/>\\n  <c>  </c>\\n"
+strip-space	strip-space-023	skipped	true		initial template or mode (no xsltproc option)
+strip-space	strip-space-024	both-error	false		xpath-not-node-set
+strip-space	strip-space-025	only-goxsltgo-error	false	xslt2	xslt-stylesheet tests/decl/strip-space/strip-space-025.xsl:6:3: xslt-stylesheet: "Q{}test1" is not a name test
+system-property	system-property-010	equal	false		
+template	template-001	equal	false		
+template	template-002	equal	false		
+template	template-003	equal	false		
+template	template-004	equal	false		
+template	template-005	equal	false		
+type	type-0138	both-error	false		xpath-syntax
+use-when	use-when-0107	equal	false		
+validation	validation-0901	skipped	false		feature schema_aware
+variable	variable-0101	equal	false		
+variable	variable-0102	only-goxsltgo-error	false	spec	xslt-stylesheet tests/decl/variable/variable-0102.xsl:17:5: xslt-stylesheet: variable $mod shadows another local variable or parameter
+variable	variable-0601	equal	false		
+variable	variable-0701	equal	false		
+variable	variable-0801	equal	false		
+variable	variable-0802	equal	false		
+variable	variable-0901	equal	false		
+variable	variable-1001	equal	false		
+variable	variable-1002	equal	false		
+variable	variable-1003	equal	false		
+variable	variable-1004	equal	false		
+variable	variable-1005	equal	false		
+variable	variable-1006	equal	false		
+variable	variable-1007	equal	false		
+variable	variable-1008	equal	false		
+variable	variable-1009	equal	false		
+variable	variable-1010	equal	false		
+variable	variable-1011	equal	false		
+variable	variable-1012	equal	false		
+variable	variable-1101	equal	false		
+variable	variable-1102	equal	false		
+variable	variable-1103	equal	false		
+variable	variable-1201	equal	false		
+variable	variable-1301	equal	false		
+variable	variable-1401	equal	false		
+variable	variable-1402	equal	false		
+variable	variable-1501	equal	false		
+variable	variable-1601	equal	false		
+variable	variable-1701	equal	false		
+variable	variable-1702	both-error	false		xslt-stylesheet
+variable	variable-1801	equal	false		
+variable	variable-1901	equal	false		
+variable	variable-1902	equal	false		
+variable	variable-1903	equal	false		
+variable	variable-1904	equal	false		
+variable	variable-1905	equal	false		
+variable	variable-2001	equal	false		
+variable	variable-2101	skipped	false		source mapped to a URI
+variable	variable-2201	equal	false		
+variable	variable-2301	equal	false		
+variable	variable-2302	equal	false		
+variable	variable-2303	equal	false		
+variable	variable-2304	equal	false		
+variable	variable-2401	equal	false		
+variable	variable-2501	equal	false		
+variable	variable-2601	equal	false		
+variable	variable-2701	equal	false		
+variable	variable-2801	equal	false		
+variable	variable-2901	equal	false		
+variable	variable-3001	equal	false		
+variable	variable-3101	equal	false		
+variable	variable-3201	equal	false		
+variable	variable-3301	equal	false		
+variable	variable-3401	equal	false		
+variable	variable-3501	equal	false		
+variable	variable-3601	equal	false		
+variable	variable-3701	equal	false		
+variable	variable-3801	equal	false		
+variable	variable-3802	equal	false		
+variable	variable-3901	equal	false		
+variable	variable-4001	equal	false		
+variable	variable-4101	equal	false		
+variable	variable-4201	equal	false		
+variable	variable-4301	equal	false		
+variable	variable-4401	equal	false		
+variable	variable-4402	equal	false		
+variable	variable-4403	equal	false		
+variable	variable-4501	equal	false		
+variable	variable-4601	equal	false		
+variable	variable-4602	equal	false		
+variable	variable-4701	equal	false		
+version	version-001	equal	false		
+version	version-002	equal	false		
+version	version-004	equal	false		
+version	version-005	different	false	spec	at byte 26: xsltproc " xmlns:burroughs=\"http://www.burroughs.c", goxsltgo ">Fallback processing More fallback proce"
+version	version-007	equal	false		
+version	version-008	equal	false		
+version	version-009	equal	false		
+version	version-011	equal	false		
+version	version-012	equal	false		
+version	version-013	equal	false		
+version	version-014	equal	false		
+version	version-017	equal	false		
+version	version-018	equal	false		
+whitespace	whitespace-001	only-goxsltgo-error	false	xslt2	xslt-unsupported tests/misc/whitespace/whitespace-001.xsl:9:13: xslt-unsupported: t:analyze-string is not available and has no xsl:fallback
+whitespace	whitespace-002	only-goxsltgo-error	false	spec	xslt-stylesheet tests/misc/whitespace/whitespace-002.xsl:13:4: xslt-stylesheet: xsl:apply-imports must be empty
+whitespace	whitespace-003	only-goxsltgo-error	false	xslt2	xslt-unsupported tests/misc/whitespace/whitespace-003.xsl:16:7: xslt-unsupported: t:result-document is not available and has no xsl:fallback
+whitespace	whitespace-004	only-goxsltgo-error	false	xslt2	xslt-unsupported tests/misc/whitespace/whitespace-004.xsl:10:10: xslt-unsupported: t:next-match is not available and has no xsl:fallback
+whitespace	whitespace-005	only-goxsltgo-error	false	spec	xslt-stylesheet tests/misc/whitespace/whitespace-005.xsl:9:10: xslt-stylesheet: xsl:apply-templates may contain only xsl:sort and xsl:with-param
+whitespace	whitespace-006	only-goxsltgo-error	false	spec	xslt-stylesheet tests/misc/whitespace/whitespace-006.xsl:6:4: xslt-stylesheet: xsl:attribute-set may contain only xsl:attribute
+whitespace	whitespace-007	only-goxsltgo-error	false	spec	xslt-stylesheet tests/misc/whitespace/whitespace-007.xsl:9:10: xslt-stylesheet: xsl:call-template may contain only xsl:with-param
+whitespace	whitespace-008	both-error	false		xslt-stylesheet
+whitespace	whitespace-009	equal	false		
+whitespace	whitespace-010	equal	false		
+whitespace	whitespace-011	only-goxsltgo-error	false	dtd	xml-parse tests/misc/whitespace/whitespace-011.xsl: xml-parse: the document is not well-formed: 16:10: unsupported-entity-unresolved: entity &space; is not declared in the internal subset (the external subset is never read)
+whitespace	whitespace-012	equal	false		
+whitespace	whitespace-013	equal	false		
+whitespace	whitespace-014	only-goxsltgo-error	false	spec	xslt-stylesheet tests/misc/whitespace/whitespace-014.xsl:23:1: xslt-stylesheet: xsl:param is allowed only at the top level and at the start of xsl:template
+whitespace	whitespace-015	both-error	false		xslt-stylesheet
+whitespace	whitespace-016	equal	false		
+whitespace	whitespace-017	equal	false		
+whitespace	whitespace-018	equal	false		
+whitespace	whitespace-019	equal	false		
+whitespace	whitespace-020	equal	false		
+whitespace	whitespace-021	equal	false		
+whitespace	whitespace-022	equal	false		
+whitespace	whitespace-023	equal	false		
+whitespace	whitespace-024	equal	false		
+whitespace	whitespace-028	both-error	false		xslt-unsupported
+xml-version	xml-version-001	skipped	false		feature XML_1.1
+xml-version	xml-version-002	skipped	false		feature XML_1.1
+xml-version	xml-version-003	skipped	false		feature XML_1.1
+xml-version	xml-version-004	skipped	false		feature XML_1.1
+xml-version	xml-version-005	skipped	false		feature XML_1.1
+xml-version	xml-version-006	skipped	false		feature XML_1.1
+xml-version	xml-version-007	skipped	false		feature XML_1.1
+xml-version	xml-version-008	skipped	false		feature XML_1.1
+xml-version	xml-version-009	skipped	false		feature XML_1.1
+xml-version	xml-version-010	skipped	false		feature XML_1.1
+xml-version	xml-version-011	skipped	false		feature XML_1.1
+xml-version	xml-version-012	skipped	false		feature XML_1.1
+xml-version	xml-version-013	skipped	false		feature XML_1.1
+xml-version	xml-version-020	skipped	false		feature XML_1.1
+xml-version	xml-version-021	skipped	false		feature XML_1.1
+xpath-default-namespace	xpath-default-namespace-0901	equal	false		
+xpath-default-namespace	xpath-default-namespace-1001	equal	false		
+xpath-default-namespace	xpath-default-namespace-1101	equal	false		
+xpath-default-namespace	xpath-default-namespace-1102	equal	false		

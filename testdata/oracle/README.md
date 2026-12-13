@@ -126,6 +126,9 @@ For every sample, layers 2 and 3 are equal after normalization (checked by the t
 | `forwards.xsl` | `input.xml` | exact | 0 | 142 | `4278855dbbb45334` | compilation error: file /Users/michalglebowski/Documents/Projects/goxsltgo/testdata/cases/forwards.xsl line 1 element stylesheet xsl:version: only 1.1 features … |
 | `extension.xsl` | `input.xml` | exact | 0 | 59 | `6b2a5251baa951df` | xsltApplySequenceConstructor: fallback was not compiled |
 | `unparsed.xsl` | `unparsed.xml` | exact | 0 | 103 | `3ba9da230b4816e8` |  |
+| `namespace-fixup.xsl` | `input.xml` | attr-order | 0 | 252 | `6d9dacc6b2b7842c` |  |
+| `text-comments.xsl` | `input.xml` | exact | 0 | 19 | `7753ab5b8aea590f` |  |
+| `exclude-scope.xsl` | `input.xml` | attr-order | 0 | 39 | `44b1687c07d94f48` |  |
 
 ## Error cases (testdata/cases/errors)
 

@@ -1,0 +1,115 @@
+# Known differences between goxsltgo and xsltproc on the W3C suite, reviewed by hand; tools/w3crun reads it.
+# Categories: spec (xsltproc departs from XSLT/XPath 1.0, goxsltgo follows them, ADR 0003);
+# xslt2 (the stylesheet relies on XSLT or XPath 2.0+ and runs in forwards-compatible mode, where 1.0 gives an
+# error or another result); dtd (goxmlgo never reads an external DTD subset or external entities);
+# exslt (EXSLT is not implemented); equivalent (the same XML written differently);
+# api (the case needs something the goxsltgo API does not offer); open (not decided yet).
+# case	category	note
+attribute-set-1003	spec	use-attribute-sets names an attribute set that does not exist (the suite expects an error too)
+attribute-set-1512	spec	merged attribute sets are expanded in declaration order, so the later definition wins
+attribute-set-1802	spec	an attribute set sees only global variables, not the local variable of the calling template
+axes-052	spec	a namespace node comes after its element in document order
+axes-053	spec	the following axis of an attribute includes the children of its element
+axes-074	spec	the following axis of an attribute includes the children of its element
+axes-075	spec	the following axis of an attribute includes the children of its element
+axes-084	spec	the following axis of an attribute includes the children of its element
+axes-085	spec	the following axis of an attribute includes the children of its element
+axes-086	spec	the following axis of an attribute includes the children of its element
+axes-190	spec	the following axis of an attribute includes the children of its element
+boolean-014	xslt2	number with an exponent (0e0) is not XPath 1.0 syntax
+boolean-042	xslt2	number with an exponent (0e0) is not XPath 1.0 syntax
+boolean-043	xslt2	number with an exponent (0e0) is not XPath 1.0 syntax
+boolean-044	xslt2	number with an exponent (0e0) is not XPath 1.0 syntax
+bug-1801	spec	a literal result element copies the namespace pre declared on xsl:transform
+bug-2102	spec	a result tree fragment converts to true even when its text is empty
+bug-2502	api	document('x', /) needs the base URI of the source document, which Transform cannot be given
+bug-3501	xslt2	output method xhtml is XSLT 2.0
+choose-0202	spec	an empty result in the xml method still has the XML declaration (ADR 0003)
+collations-0301	spec	sort with case-order compares without case first (ADR 0005, decision 2)
+conflict-resolution-1202a	xslt2	xsl:next-match without xsl:fallback is an error when instantiated (XSLT 1.0 section 15)
+conflict-resolution-1202b	xslt2	xsl:next-match without xsl:fallback is an error when instantiated (XSLT 1.0 section 15)
+copy-1201	dtd	entity declared in the external DTD subset
+copy-1202	dtd	entity declared in the external DTD subset
+copy-1301	dtd	external entity
+copy-1401	dtd	external entity
+docbook-001	exslt	exsl:node-set is called
+docbook-002	dtd	entity declared in the external DTD subset
+format-number-013	xslt2	number with an exponent (0e0) is not XPath 1.0 syntax
+format-number-031	spec	xsltproc writes the Arabic-Indic digits as bytes that are not ISO-8859-1; goxsltgo writes character references
+format-number-034	xslt2	number with an exponent (0e0) is not XPath 1.0 syntax
+format-number-036	xslt2	number with an exponent (0e0) is not XPath 1.0 syntax
+format-number-037	xslt2	number with an exponent (0e0) is not XPath 1.0 syntax
+format-number-042	spec	the default decimal format declared in an imported module applies
+id-025	spec	id() in a match pattern selects by the IDs from the DTD
+id-027	spec	id() in a match pattern selects by the IDs from the DTD
+id-035	spec	id() with a node-set argument and IDs from the DTD
+key-036	xslt2	xsl:for-each-group without xsl:fallback is an error when instantiated
+key-041	spec	key() at the start of a match pattern followed by // steps
+lre-003	spec	namespaces named in extension-element-prefixes are not copied to the result (7.1.1)
+lre-006	spec	exclude-result-prefixes applies only to the stylesheet subtree that bears it, not to imported or included modules
+lre-013	spec	xsl:exclude-result-prefixes on a literal result element
+lre-016	spec	namespaces named in extension-element-prefixes are not copied to the result (7.1.1)
+lre-018	spec	exclude-result-prefixes with #default
+match-035	spec	the pattern @schemaLocation does not match xsi:schemaLocation
+math-1401	spec	large numbers are written without an exponent (XPath 4.2, ADR 0003)
+math-2506	xslt2	number with an exponent (0e0) is not XPath 1.0 syntax
+math-2507	xslt2	number with an exponent (0e0) is not XPath 1.0 syntax
+math-2508	xslt2	number with an exponent (0e0) is not XPath 1.0 syntax
+math-2509	xslt2	number with an exponent (0e0) is not XPath 1.0 syntax
+namespace-1602	xslt2	*:a is not an XPath 1.0 name test
+namespace-2614	xslt2	xsl:namespace without xsl:fallback is an error when instantiated
+namespace-2615	xslt2	xsl:namespace without xsl:fallback is an error when instantiated
+namespace-2616	open	xmlns="" is not written on a prefixed element that has no default namespace node
+namespace-3002	open	xmlns="" is not written on a prefixed element that has no default namespace node
+namespace-3003	open	xmlns="" is not written on a prefixed element that has no default namespace node
+namespace-3004	open	xmlns="" is not written on a prefixed element that has no default namespace node
+namespace-3108	spec	a literal result element copies the namespaces declared on its xsl:element parent
+namespace-3115	spec	a literal result element copies the namespaces declared on its xsl:element parent
+namespace-3116	spec	a literal result element copies the namespaces declared on its xsl:element parent
+namespace-3127	spec	a literal result element copies the namespaces declared on its xsl:element parent
+namespace-3133	spec	a literal result element copies the namespaces declared on its xsl:element parent
+namespace-3150	spec	a literal result element copies the namespaces declared on its xsl:element parent
+namespace-3151	spec	a literal result element copies the namespaces declared on its xsl:element parent
+namespace-3152	spec	a literal result element copies the namespaces declared on its xsl:element parent
+namespace-3154	spec	xsl:exclude-result-prefixes on a literal result element; xsl:element declares only what it needs
+namespace-3155	spec	a literal result element copies the namespaces declared on its xsl:element parent
+namespace-3156	spec	a literal result element copies the namespaces declared on its xsl:element parent
+namespace-3157	spec	a literal result element copies the namespaces declared on its xsl:element parent
+namespace-3158	spec	a literal result element copies the namespaces declared on its xsl:element parent
+namespace-3159	spec	a literal result element copies the namespaces declared on its xsl:element parent
+namespace-3161	spec	a literal result element copies the namespaces declared on its xsl:element parent
+namespace-3164	spec	a literal result element copies the namespaces declared on its xsl:element parent
+namespace-3202	equivalent	a namespace URI with a quotation mark: &quot; inside double quotes instead of single quotes
+namespace-3315	spec	xsl:exclude-result-prefixes on a literal result element
+namespace-4801	spec	xsl:copy copies all namespace nodes of the element, the XSLT namespace too (ADR 0003)
+namespace-alias-0901	spec	xsl:stylesheet inside a template is an unknown instruction, an error only when instantiated (forwards-compatible mode, 2.5)
+node-1904	xslt2	xsl:namespace without xsl:fallback is an error when instantiated
+number-0811	spec	format="" has no format token, so the token 1 is used (7.7.1)
+number-0818	xslt2	the select attribute of xsl:number is XSLT 2.0
+number-1102	equivalent	an empty element as <n/> instead of <n></n>
+number-1502	spec	level="any": the from pattern is matched against nodes before the current node, never attributes
+number-1701	open	current() in a pattern (an error in XSLT 1.0 section 12.4; XSLT 2.0 defines it)
+number-1702	open	current() in a pattern (an error in XSLT 1.0 section 12.4; XSLT 2.0 defines it)
+number-1801	spec	level="any": the node that matches from is not counted (ADR 0005, decision 9)
+number-1901	open	current() in a pattern (an error in XSLT 1.0 section 12.4; XSLT 2.0 defines it)
+sort-043	spec	sort with case-order compares without case first (ADR 0005, decision 2)
+string-017	xslt2	number with an exponent (0e0) is not XPath 1.0 syntax
+string-018	xslt2	number with an exponent (0e0) is not XPath 1.0 syntax
+string-019	xslt2	number with an exponent (0e0) is not XPath 1.0 syntax
+string-020	xslt2	number with an exponent (0e0) is not XPath 1.0 syntax
+string-086	xslt2	number with an exponent (0e0) is not XPath 1.0 syntax
+strip-space-002	spec	an undeclared prefix in xsl:strip-space is an error (the suite expects an error too)
+strip-space-019	spec	conflicting xsl:strip-space and xsl:preserve-space: the last one in the stylesheet wins (3.4)
+strip-space-022	spec	xml:space="preserve" in the source keeps white-space text nodes (3.4)
+strip-space-025	xslt2	Q{}test1 is not an XPath 1.0 name test
+variable-0102	spec	a local variable shadowing a parameter of the same template is an error (11.5)
+version-005	spec	xsl:extension-element-prefixes on a literal result element (14.1)
+whitespace-001	xslt2	xsl:analyze-string without xsl:fallback is an error when instantiated
+whitespace-002	spec	white space kept by xml:space="preserve" inside an XSLT element that must be empty
+whitespace-003	xslt2	xsl:result-document without xsl:fallback is an error when instantiated
+whitespace-004	xslt2	xsl:next-match without xsl:fallback is an error when instantiated
+whitespace-005	spec	white space kept by xml:space="preserve" inside xsl:apply-templates
+whitespace-006	spec	white space kept by xml:space="preserve" inside xsl:attribute-set
+whitespace-007	spec	white space kept by xml:space="preserve" inside xsl:call-template
+whitespace-011	dtd	entity declared in the external DTD subset
+whitespace-014	spec	white space kept by xml:space="preserve" before xsl:param

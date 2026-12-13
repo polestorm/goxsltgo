@@ -42,3 +42,6 @@ simplified-import.xsl	input.xml	exact
 forwards.xsl	input.xml	exact
 extension.xsl	input.xml	exact
 unparsed.xsl	unparsed.xml	exact
+namespace-fixup.xsl	input.xml	attr-order
+text-comments.xsl	input.xml	exact
+exclude-scope.xsl	input.xml	attr-order

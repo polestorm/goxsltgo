@@ -29,9 +29,15 @@ func (c *compiler) keyDecl(el *xpath.Node, uri string) error {
 	if !ok {
 		return c.errAt(CodeStylesheet, uri, el, "xsl:key has no match attribute")
 	}
+	if hasVariableRef(m) {
+		return c.errAt(CodeStylesheet, uri, el, "the match pattern of xsl:key refers to a variable")
+	}
 	pats, err := xpath.CompilePattern(m, c.static(el, uri))
 	if err != nil {
 		return c.xpathErr(err, uri, el)
+	}
+	if u, _ := el.Attr("", "use"); hasVariableRef(u) {
+		return c.errAt(CodeStylesheet, uri, el, "the use expression of xsl:key refers to a variable")
 	}
 	use, err := c.requiredExpr(el, uri, "use")
 	if err != nil {

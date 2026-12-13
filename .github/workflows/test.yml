@@ -31,7 +31,7 @@ jobs:
       - name: tools
         shell: bash
         run: |
-          for tool in compare crdfetch crdusage oracle; do
+          for tool in compare crdfetch crdusage oracle w3cfetch w3crun; do
             test -z "$(gofmt -l tools/$tool)"
             go -C tools/$tool vet ./...
             go -C tools/$tool test ./...

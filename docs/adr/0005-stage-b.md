@@ -59,6 +59,16 @@ Brakuje, według kodu v0.1.0:
    - wynik przebiegu (ile równych, ile różnic w podziale na przyczyny) w `docs/test-log.md`, jako miara postępu
      etapu B, nieblokująca dla pojedynczego kroku.
 
+   *Realizacja (2026-12-13):* `tools/w3cfetch` (manifest `testdata/w3c/manifest.tsv`: 5662 pliki, 13,6 MB, z 56
+   zbiorów testów) i `tools/w3crun` (`docs/conformance.md`). Pierwszy przebieg: 2038 przypadków, z czego 1738 równych
+   (18 po posortowaniu atrybutów), 149 z błędem po obu stronach, 43 pominięte, 108 różnych. Każdą różnicę
+   przejrzeliśmy i opisaliśmy w `testdata/w3c/known.tsv`; `w3crun -check` pilnuje, żeby nowa różnica nie przeszła
+   niezauważona. Przebieg znalazł cztery błędy goxsltgo, poprawione od razu: prefiksy atrybutów w przestrzeni nazw
+   przy zapisie (atrybut bez prefiksu tracił przestrzeń albo dostawał prefiks bez deklaracji; teraz `ns_N` i `p_N`
+   jak w `xsltproc`), komentarze i instrukcje przetwarzania w metodzie `text`, `exclude-result-prefixes` czytane
+   z każdego elementu XSLT (w 1.0 tylko `xsl:stylesheet`) i zmienna we wzorcu `xsl:template` (5.3) albo `xsl:key`
+   (12.2) przyjmowana bez błędu. Trzy sprawy czekają na decyzję (`open-questions.md` pkt 12–14).
+
    Odrzucony wariant: zestaw OASIS z 2001–2005 r. (testy XSLT 1.0 od kilku firm); warunków licencji nie udało się
    ustalić z publicznych stron, paczka leży w repozytorium dokumentów komitetu.
 4. **`xsl:strip-space` a goxpathgo.** Usuwanie białych węzłów tekstu musi się stać przy budowie dokumentu

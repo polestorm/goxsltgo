@@ -585,6 +585,8 @@ func excludedNamespaces(el *xpath.Node) map[string]bool {
 		space := ""
 		if e.Space() != xslNS {
 			space = xslNS
+		} else if e.Local() != "stylesheet" && e.Local() != "transform" {
+			continue // w XSLT 1.0 inne elementy XSLT nie mają tych atrybutów (2.0 je dodaje)
 		}
 		for _, attr := range []string{"exclude-result-prefixes", "extension-element-prefixes"} {
 			v, ok := e.Attr(space, attr)

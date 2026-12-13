@@ -42,3 +42,19 @@
     Do tego czasu funkcja daje `xslt-unsupported`, a `function-available` odpowiada `false`. W korpusie CRD jej
     nie ma. Do decyzji właściciela: czy dodać to do goxmlgo (inna sesja), czy zostawić funkcję bez obsługi.
     *(2026-12-12: rozstrzygnięte — zmiana w goxmlgo, potem implementacja tutaj; ADR 0005 pkt 14. Zamknięte.)*
+12. **`xmlns=""` na elemencie z prefiksem** *(2026-12-13, zestaw W3C: `namespace-2616`, `namespace-3002`–`3004`)*:
+    element z prefiksem bez domyślnego węzła przestrzeni nazw, wstawiony pod element z przestrzenią domyślną,
+    wychodzi bez `xmlns=""`, więc po ponownym wczytaniu ma o jeden węzeł przestrzeni nazw więcej (`xsltproc`
+    pisze `xmlns=""`). Model wyniku nie zapisuje braku wiązania: element wynikowy i `xsl:copy` mogłyby dopisać
+    wiązanie `("", "")` (u nas), ale kopia `xsl:copy-of` powstaje w goxpathgo (`Builder.Copy`, inna sesja).
+    Propozycja: zgłosić to goxpathgo (kopia dopisuje odwiązanie przestrzeni domyślnej, gdy kopiowany element jej
+    nie ma) i poprawić oba miejsca razem. Nazwy elementów i atrybutów są poprawne, różni się tylko zbiór węzłów
+    przestrzeni nazw.
+13. **`current()` we wzorcu** *(2026-12-13, zestaw W3C: `number-1701`, `1702`, `1901`)*: XSLT 1.0 (12.4) mówi, że
+    `current()` we wzorcu to błąd, a goxsltgo zwraca w nim węzeł bieżący instrukcji (np. `xsl:number`). XSLT 2.0
+    i `xsltproc` dają węzeł dopasowywany. Propozycja: błąd przy kompilacji w arkuszu 1.0 (rekomendacja, ADR 0003),
+    w trybie zgodności w przód znaczenie z XSLT 2.0. Do decyzji właściciela.
+14. **Adres dokumentu źródłowego w API** *(2026-12-13, zestaw W3C: `bug-2502`)*: `Transform` dostaje same bajty,
+    więc dokument źródłowy nie ma adresu bazowego, a `document('x.xml', /)` nie ma względem czego rozwinąć adresu
+    (dziś dostaje go `Resolver` bez zmian). Propozycja: nowe pole w opcjach przekształcenia albo metoda
+    `TransformURI(ctx, source, uri, params)`, bez zmiany istniejącej sygnatury. Zmiana API, do decyzji właściciela.

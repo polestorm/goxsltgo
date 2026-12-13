@@ -40,6 +40,19 @@ the API (with an ADR).
   the context node's document, resolved against the document's URI. With it every XSLT 1.0 instruction and
   function is implemented, and no stylesheet is refused with `xslt-unsupported` at compile time any more.
 - goxmlgo v0.6.0 (for `Reader.UnparsedEntityURI`).
+- The XSLT 1.0 cases of the W3C XSLT test suite run against xsltproc: `tools/w3cfetch` downloads them by a pinned
+  manifest, `tools/w3crun` compares the outputs, and every difference is explained in `testdata/w3c/known.tsv`
+  (`docs/conformance.md`, `docs/results/w3c.md`).
+- Fixed: an attribute in a namespace whose name had no prefix lost its namespace in the output (and could change
+  the namespace of its element); one whose prefix was bound to another namespace on the element, or that had a
+  prefix but no namespace, was written with a wrong or undeclared prefix. The serializer now picks a prefix bound
+  to the namespace on the element or a new `ns_N` / `<prefix>_N`, as xsltproc does.
+- Fixed: the `text` output method wrote the content of comments and processing instructions at the top level of
+  the result.
+- Fixed: `exclude-result-prefixes` on XSLT elements other than `xsl:stylesheet` (an XSLT 2.0 attribute) excluded
+  namespaces.
+- Fixed: a variable reference in the match pattern of `xsl:template` or in the match or use of `xsl:key` is now
+  refused with `xslt-stylesheet` at compile time (XSLT 1.0 sections 5.3 and 12.2).
 
 ## v0.2.0 (2026-12-12)
 

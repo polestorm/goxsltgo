@@ -129,3 +129,16 @@ measured at `638179e`.
 | Date | Commit | What | Result | How |
 |---|---|---|---|---|
 | 2026-12-11 | `638179e` + release documents | unit tests with the race detector, the CRD corpus in three layers, the tests of the four tools, the CRD manifest, a build without cgo | pass; 43 files match the manifest | `go test -race ./...`, `go -C tools/<tool> test ./...`, `go -C tools/crdfetch run . verify -root ../../testdata/crd`, `CGO_ENABLED=0 go build ./...` |
+
+## Unreleased (stage B, on top of v0.2.0)
+
+### Corpus runs
+
+| Date | Commit | What | Result | How |
+|---|---|---|---|---|
+| 2026-12-13 | working tree on top of `3073d56` (the fixes below) | W3C XSLT test suite, the 2038 XSLT 1.0 cases at `fddf1cf9`, against xsltproc (libxml 20913, libxslt 10135) | 1720 equal, 18 equal up to attribute order, 149 both refuse, 108 differ, all reviewed and explained in `testdata/w3c/known.tsv` (61 xsltproc departs from the recommendation, 30 XSLT 2.0, 7 open, 6 external DTD, 2 equivalent, 1 API, 1 EXSLT), 43 skipped | `tools/w3crun -check`, [conformance.md](conformance.md), [results/w3c.md](results/w3c.md) |
+
+The first run of the suite (before the fixes) found four faults in goxsltgo, fixed in the same change: attributes in a
+namespace lost their namespace or got an undeclared prefix in the output, the text method wrote comments and
+processing instructions, `exclude-result-prefixes` was read on any XSLT element instead of only `xsl:stylesheet`, and a
+variable in a template or key pattern was accepted.
