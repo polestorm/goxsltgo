@@ -4,7 +4,7 @@ XSLT 1.0 and XPath 1.0 in pure Go: transform XML with an XSL stylesheet into HTM
 dependencies, both of the same family: [goxmlgo](https://github.com/polestorm/goxmlgo) reads XML and
 [goxpathgo](https://github.com/polestorm/goxpathgo) evaluates XPath 1.0. Written from the W3C
 recommendations and checked against xsltproc on the official stylesheets of the Polish Central Repository of
-Templates (CRD), first of all the KSeF e-invoice FA(3).
+Templates (CRD), first of all the KSeF e-invoice FA(3), and on the XSLT 1.0 cases of the W3C test suite.
 
 Compared with the other XSLT processors written in pure Go[^ref], on 20 CRD documents with their official
 stylesheets (corpus and method are linked under the table):
@@ -15,11 +15,11 @@ stylesheets (corpus and method are linked under the table):
 | Pages with the same HTML tree, of 20[^dom] | 20 🥇 | 0 | 20 🥇 | 0 |
 | Pages with the same bytes, indentation aside, of 20[^bytes] | 19[^spec] 🥇 | 0 | 0 | 0 |
 | Pages with the same bytes with `indent="no"`, of 20 | 19[^spec] 🥇 | 0 | 0 | 0 |
-| Compiling the FA(3) stylesheet[^time] | 3.45 ms | 2.04 ms 🥇 | 7.58 ms | not ranked |
-| Transforming one FA(3) invoice | 0.56 ms 🥇 | 13.98 ms | 1.09 ms | not ranked |
-| Added to a program[^size] | 1,069 kB | 644 kB 🥇 | 11,571 kB | 4,814 kB |
+| Compiling the FA(3) stylesheet[^time] | 3.29 ms | 2.27 ms 🥇 | 7.90 ms | not ranked |
+| Transforming one FA(3) invoice | 0.63 ms 🥇 | 15.00 ms | 1.10 ms | not ranked |
+| Added to a program[^size] | 1,153 kB | 644 kB 🥇 | 11,571 kB | 4,814 kB |
 | Modules outside the standard library | 2 | 2 | 1 🥇 | 4 |
-| XSLT version | 1.0, without full `xsl:number` and a few more[^scope] | 1.0 | 2.0 and 3.0 | 3.0, beta |
+| XSLT version | 1.0, all of it[^scope] | 1.0 | 2.0 and 3.0 | 3.0, beta |
 | Stylesheet modules and `document()` | one resolver for both; nothing else is opened | resolver for `xsl:import` and `xsl:include` | a resolver for each | read from the file system |
 | Cancellation with `context.Context` | yes | no | yes | no |
 | License | Apache 2.0 | BSD 3-Clause | MIT | BSD 3-Clause |
@@ -28,7 +28,7 @@ stylesheets (corpus and method are linked under the table):
 The documents: [The test corpus](#the-test-corpus). How each number was measured and how to repeat it:
 [How the comparison was measured](#how-the-comparison-was-measured), in full in
 [docs/methodology.md](docs/methodology.md). Raw results: [docs/results/compare.md](docs/results/compare.md),
-measured on 2026-12-11 at commit `638179e`.
+measured on 2026-12-13 at commit `b3088a3`.
 
 [^ref]: The candidates are only run, through their public API. goxsltgo is written from the W3C recommendations,
     not from the source code of other implementations ([docs/provenance.md](docs/provenance.md)). Not measured:
@@ -52,19 +52,21 @@ measured on 2026-12-11 at commit `638179e`.
     The difference is listed in `testdata/samples/differences.tsv`, and the tests accept exactly this one.
 [^time]: Median of 20 runs on an Apple M4. Compiling includes every imported stylesheet. Transforming includes
     parsing the invoice and writing the HTML. Times are ranked only for candidates that render the whole page.
-    speedata/goxslt (3.36 ms and 0.11 ms) leaves out most of it, so its times are not comparable. The measurement
+    speedata/goxslt (3.56 ms and 0.12 ms) leaves out most of it, so its times are not comparable. The measurement
     ran on a working machine; differences under about 10 % are not a ranking.
 [^size]: Size of a program that compiles a stylesheet and transforms one document, minus the same program without
     XSLT; `CGO_ENABLED=0 go build -trimpath -ldflags="-s -w"`, macOS arm64.
-[^scope]: v0.1 covered what the CRD stylesheets use ([docs/results/crd-usage.md](docs/results/crd-usage.md)); v0.2 adds
-    `xsl:sort`, `xsl:key`, `format-number()`, `xsl:strip-space`, attribute sets and the rest of stage B steps 1–5
-    ([ADR 0005](docs/adr/0005-stage-b.md)). The rest is refused at compile time with `xslt-unsupported` ([requirements/xslt.md](requirements/xslt.md), XSL-007).
+[^scope]: Every instruction and function of XSLT 1.0 and XPath 1.0, simplified stylesheets and forwards-compatible
+    mode, on the main branch since 2026-12-13 ([ADR 0005](docs/adr/0005-stage-b.md)); v0.2.0 still lacked a few of
+    them. Checked on the 2038 XSLT 1.0 cases of the W3C test suite: [W3C conformance](#w3c-conformance).
 
 ## Why goxsltgo
 
 - **The same page as xsltproc.** The official MF stylesheets give the bytes that xsltproc gives. Where xsltproc
-  departs from the W3C text (thirteen places, one of them on a PIT-11 page: one namespace declaration more), goxsltgo
+  departs from the W3C text (38 places, one of them on a PIT-11 page: one namespace declaration more), goxsltgo
   follows the text and says so ([ADR 0003](docs/adr/0003-spec-over-xsltproc.md)).
+- **Checked on the W3C test suite.** Of its 2038 XSLT 1.0 cases, 1740 give the same output as xsltproc and 149
+  are refused by both; each of the 106 differences has a recorded cause ([W3C conformance](#w3c-conformance)).
 - **Nothing is opened behind your back.** `xsl:import`, `xsl:include` and `document()` all go through one resolver
   that you provide. Without it, the stylesheet cannot read a file or the network.
 - **Limits for stylesheets you did not write.** Template nesting and output size are capped, a `context.Context`
@@ -75,22 +77,22 @@ measured on 2026-12-11 at commit `638179e`.
 
 Where goxsltgo is weaker:
 
-- It does not have all of XSLT 1.0 yet: `xsl:number` with `level`, `count` or `from`, `disable-output-escaping`,
-  `cdata-section-elements`, output encodings other than UTF-8, simplified stylesheets, forwards-compatible mode,
-  `element-available()`, `function-available()` and `unparsed-entity-uri()` are still to come
-  ([roadmap](docs/roadmap.md), [ADR 0005](docs/adr/0005-stage-b.md)). A stylesheet that uses them is refused at
-  compile time, never run halfway.
-- It has no XSLT 2.0 or 3.0, which knroy/go-xml and speedata/goxslt offer.
+- It has no XSLT 2.0 or 3.0, which knroy/go-xml and speedata/goxslt offer, and no EXSLT extension functions.
+- It never reads an external DTD subset or external entities (goxmlgo does not fetch them), so default attributes,
+  entities and unparsed entities declared only there are unknown; xsltproc reads them.
+- Where xsltproc departs from the recommendation, goxsltgo gives different output, by design (ADR 0003): 67 of
+  the W3C cases.
 - go-xslt/xslt compiles faster and adds less to a program.
 
 ## Contents
 
-- `xslt`: the processor (`Compile`, `Stylesheet.Transform`, `Options`, `Error`)
+- `xslt`: the processor (`Compile`, `Stylesheet.Transform`, `Stylesheet.TransformURI`, `Options`, `Error`)
 - XPath 1.0 and its data model (parser, 27 functions, 13 axes, patterns) come from the module
   `github.com/polestorm/goxpathgo`
 - `internal/serialize`: the xml, html and text output methods
 - `tools/`: `crdfetch` (downloads and checks the CRD corpus), `oracle` (runs xsltproc to make the expected
-  results), `compare` (the comparison above), `crdusage` (what the CRD stylesheets use)
+  results), `compare` (the comparison above), `crdusage` (what the CRD stylesheets use), `w3cfetch` and `w3crun`
+  (download the W3C test suite and run it against xsltproc)
 
 ## Usage
 
@@ -107,7 +109,8 @@ if err != nil {
 html, err := s.Transform(ctx, invoiceXML, nil)
 ```
 
-A compiled `*Stylesheet` can be reused. Limits: `Options.MaxDepth` (template nesting) and
+`TransformURI` does the same for a source document with a URI, against which `document()` resolves relative
+references. A compiled `*Stylesheet` can be reused. Limits: `Options.MaxDepth` (template nesting) and
 `Options.MaxOutputNodes`; `ctx` cancels a transformation.
 
 ## Status
@@ -121,6 +124,8 @@ ADR 0003 records. Fuzzing of the released code: 24 core hours for each of the fo
 hours in all, longest run 8 h by the clock, no failure; XPath itself is fuzzed in goxpathgo
 ([docs/test-log.md](docs/test-log.md)).
 
+The main branch, to be released as v0.3.0, has the whole of XSLT 1.0 and the W3C test suite run below.
+
 ## The test corpus
 
 - `testdata/crd/`: the CRD stylesheets and the MF schemas and code lists they read. They are copied unchanged,
@@ -131,6 +136,24 @@ hours in all, longest run 8 h by the clock, no failure; XPath itself is fuzzed i
   declarations and 3 JPK_V7M(3) files.
 - `testdata/oracle/`: what xsltproc (libxslt 1.1.35) makes of them. `tools/oracle` makes these files again.
 - `testdata/cases/`: synthetic stylesheets for single instructions and for errors.
+- `testdata/w3c/`: the manifest of the W3C XSLT test suite files that the XSLT 1.0 cases use (pinned commit,
+  sizes, SHA-256) and `known.tsv`, the cause of every difference from xsltproc. The suite itself is downloaded by
+  `tools/w3cfetch`.
+
+## W3C conformance
+
+```sh
+go -C tools/w3cfetch run . fetch -root ../../testdata/w3c
+go -C tools/w3crun run . -check
+```
+
+The 2038 cases of [w3c/xslt30-test](https://github.com/w3c/xslt30-test) marked for XSLT 1.0 run through xsltproc
+and goxsltgo; the outputs are compared byte for byte, then up to attribute order. On 2026-12-13 at commit
+`b3088a3`: 1718 equal, 22 equal up to attribute order, 149 refused by both, 106 different and 43 skipped (features
+neither can be given on the command line, such as an initial template). The 106 differences: 67 where xsltproc
+departs from XSLT or XPath 1.0, 30 stylesheets that need XSLT 2.0, 6 external DTDs, 2 the same XML written
+differently, 1 EXSLT. `-check` fails on any difference not explained in `testdata/w3c/known.tsv`. Method:
+[docs/conformance.md](docs/conformance.md); results: [docs/results/w3c.md](docs/results/w3c.md).
 
 ## How the comparison was measured
 
@@ -152,6 +175,7 @@ known sources of noise are in [docs/methodology.md](docs/methodology.md).
 - [requirements/](requirements/): requirements
 - [docs/testing.md](docs/testing.md), [docs/test-log.md](docs/test-log.md): tests and measurements
 - [docs/methodology.md](docs/methodology.md): the method of the comparison
+- [docs/conformance.md](docs/conformance.md): the W3C test suite run
 - [docs/provenance.md](docs/provenance.md): provenance
 - [docs/CHANGELOG.md](docs/CHANGELOG.md): changes
 

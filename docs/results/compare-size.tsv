@@ -1,5 +1,5 @@
-# date	2026-12-11 20:09 UTC
-# goxsltgo commit	638179e
+# date	2026-12-13 18:40 UTC
+# goxsltgo commit	b3088a3
 # go	go1.26.6
 # platform	darwin/arm64
 # cpu	Apple M4
@@ -11,7 +11,7 @@
 # size: go build -trimpath -ldflags="-s -w" with CGO_ENABLED=0 of tools/compare/size/<program>;
 # added = size minus size/baseline (reads the same two files, no XSLT)
 candidate	bytes	added_bytes	modules	module_list
-goxsltgo	2539842	1068576	2	github.com/polestorm/goxmlgo github.com/polestorm/goxpathgo
+goxsltgo	2624146	1152880	2	github.com/polestorm/goxmlgo github.com/polestorm/goxpathgo
 go-xslt/xslt	2115234	643968	2	github.com/go-nokogiri/nokogiri golang.org/x/net
 knroy/go-xml	13041890	11570624	1	golang.org/x/text
 speedata/goxslt	6285650	4814384	4	github.com/speedata/goxml github.com/speedata/goxpath golang.org/x/net golang.org/x/text

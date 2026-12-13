@@ -148,3 +148,10 @@ After the owner's decisions on open questions 12–14 ("the decisions are to fol
 | Date | Commit | What | Result | How |
 |---|---|---|---|---|
 | 2026-12-13 | working tree on top of `c1f5214` (the owner's decisions on open questions 12–14) | W3C XSLT test suite, as above | 1718 equal, 22 equal up to attribute order, 149 both refuse, 106 differ, all explained in `testdata/w3c/known.tsv` (67 xsltproc departs from the recommendation, 30 XSLT 2.0, 6 external DTD, 2 equivalent, 1 EXSLT), none open, 43 skipped | `tools/w3crun -check`, [results/w3c.md](results/w3c.md) |
+| 2026-12-13 | `b3088a3` (goxmlgo v0.6.0, clean tree) | CRD samples (20, five families) with go-xslt/xslt 0.1.0, knroy/go-xml 2.3.1, speedata/goxslt 0.0.6 | agreement the same as at `638179e`: same visible text and HTML tree as xsltproc: goxsltgo 20, knroy/go-xml 20, others 0; same bytes (layers 2 and 3): goxsltgo 19, others 0; speedata/goxslt errors on 6. FA(3): compile 3.29 ms, transform 0.63 ms; 1,153 kB added to a program | `docs/results/compare.md`, method `docs/methodology.md` |
+
+### Fuzzing
+
+Campaign on `b3088a3`, started 2026-12-13 19:39 on pgx2 (linux/arm64, GB10): the five fuzzers of package `xslt`
+together, 3 processes each for 12 h by the clock, that is 24 core hours each (15 processes, counted at 10 fast cores).
+Results are added when it ends.
