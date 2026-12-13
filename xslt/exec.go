@@ -89,6 +89,9 @@ func (s *Stylesheet) transform(ctx context.Context, src *xpath.Document, dtd *xm
 		globals: map[qname]xpath.Value{}, busy: map[qname]bool{},
 		keys: map[keyRef]keyIndex{}, keyBusy: map[keyRef]bool{}, ids: map[idKey]string{}}
 	t.src, t.srcDTD = src, dtd
+	if u := src.URI(); u != "" {
+		t.docs[u] = src // document() z adresem dokumentu źródłowego daje ten sam dokument (12.1)
+	}
 	// zmienne globalne liczymy wszystkie, w kolejności deklaracji (błędy wychodzą zawsze, także nieużywanych)
 	for _, g := range s.globalList {
 		if _, _, err := t.global(g.decl.name); err != nil {
@@ -668,6 +671,9 @@ func (in *copyInstr) exec(f *frame, out *builder) error {
 				decls = append(decls, b)
 			}
 		}
+		if !hasDefault(decls) {
+			decls = append(decls, xpath.Binding{}) // odwiązanie przestrzeni domyślnej, jak w elemencie wynikowym
+		}
 		if err := out.startElement(n.Space(), n.Local(), n.Prefix(), decls); err != nil {
 			return err
 		}
@@ -900,6 +906,9 @@ func (b *builder) copyNode(n *xpath.Node) error {
 			return err
 		}
 		b.lastText = false
+		if !defaultBound(n) && defaultBound(b.b.Current()) {
+			return b.copyUndeclared(n)
+		}
 		return buildErr(b.b.Copy(n))
 	case xpath.KindAttribute:
 		return b.attribute(n.Space(), n.Local(), n.Prefix(), n.Value())
@@ -1087,4 +1096,55 @@ func (t *transform) unparsedEntityURI(n *xpath.Node, name string) string {
 		return ""
 	}
 	return resolveURI(d.URI(), sys)
+}
+
+// hasDefault mówi, czy wśród wiązań jest przestrzeń domyślna (także jej odwiązanie).
+func hasDefault(decls []xpath.Binding) bool {
+	for _, b := range decls {
+		if b.Prefix == "" {
+			return true
+		}
+	}
+	return false
+}
+
+// defaultBound mówi, czy element ma węzeł przestrzeni domyślnej: najbliższa deklaracja prefiksu pustego wśród
+// przodków wiąże go z przestrzenią niepustą. Bez alokacji, w przeciwieństwie do InScopeNamespaces.
+func defaultBound(n *xpath.Node) bool {
+	for e := n; e != nil && e.Kind() == xpath.KindElement; e = e.Parent() {
+		decls := e.DeclaredNamespaces()
+		for i := len(decls) - 1; i >= 0; i-- {
+			if decls[i].Prefix == "" {
+				return decls[i].URI != ""
+			}
+		}
+	}
+	return false
+}
+
+// copyUndeclared kopiuje element bez przestrzeni domyślnej pod element, który ją ma: kopia dostaje odwiązanie
+// xmlns="", którego Builder.Copy nie dopisuje (bierze tylko węzły przestrzeni nazw), a dzieci kopiuje Copy.
+func (b *builder) copyUndeclared(n *xpath.Node) error {
+	var decls []xpath.Binding
+	for _, d := range n.InScopeNamespaces() {
+		if d.Prefix != "xml" {
+			decls = append(decls, d)
+		}
+	}
+	decls = append(decls, xpath.Binding{})
+	if err := buildErr(b.b.StartElement(n.Space(), n.Local(), n.Prefix(), decls)); err != nil {
+		return err
+	}
+	for i := range n.NumAttrs() {
+		a := n.AttrAt(i)
+		if err := buildErr(b.b.Attribute(a.Space(), a.Local(), a.Prefix(), a.Value())); err != nil {
+			return err
+		}
+	}
+	for c := n.FirstChild(); c != nil; c = c.NextSibling() {
+		if err := buildErr(b.b.Copy(c)); err != nil {
+			return err
+		}
+	}
+	return buildErr(b.b.EndElement())
 }

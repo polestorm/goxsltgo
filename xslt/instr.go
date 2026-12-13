@@ -527,7 +527,11 @@ func (c *compiler) literalElement(el *xpath.Node, uri string) (instr, error) {
 	in := &literalInstr{sets: sets}
 	in.space, in.prefix = c.alias(el.Space(), el.Prefix())
 	in.local = el.Local()
-	for _, b := range el.InScopeNamespaces() {
+	scope := el.InScopeNamespaces()
+	if len(scope) > 1 {
+		in.decls = make([]xpath.Binding, 0, len(scope)) // bez xml, z miejscem na odwiązanie
+	}
+	for _, b := range scope {
 		if b.Prefix == "xml" || excluded[b.URI] {
 			continue
 		}
@@ -552,6 +556,15 @@ func (c *compiler) literalElement(el *xpath.Node, uri string) (instr, error) {
 		if !bound {
 			in.decls = append(in.decls, xpath.Binding{Prefix: in.prefix, URI: in.space})
 		}
+	}
+	// po aliasach, bo one zmieniają wiązania w miejscu, a undeclareDefault jest wspólne
+	switch {
+	case len(in.decls) == 0:
+		in.decls = undeclareDefault
+	case !hasDefault(in.decls):
+		// brak węzła przestrzeni domyślnej zapisujemy jako odwiązanie: pod rodzicem z przestrzenią domyślną
+		// wynik dostaje xmlns="" (inaczej po wczytaniu element miałby węzeł przestrzeni nazw, którego nie ma)
+		in.decls = append(in.decls, xpath.Binding{})
 	}
 	for i := range el.NumAttrs() {
 		a := el.AttrAt(i)
@@ -605,3 +618,7 @@ func excludedNamespaces(el *xpath.Node) map[string]bool {
 	}
 	return out
 }
+
+// undeclareDefault to wspólne wiązania elementu wynikowego bez żadnej przestrzeni nazw: samo odwiązanie
+// przestrzeni domyślnej. Builder nie zmienia danego mu wycinka (Namespace dopisuje do kopii), więc może być wspólny.
+var undeclareDefault = []xpath.Binding{{}}

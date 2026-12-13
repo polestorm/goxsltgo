@@ -113,3 +113,28 @@ func TestPatternVariables(t *testing.T) {
 		t.Errorf("$ in a literal: got %q, %v; want x", out, err)
 	}
 }
+
+// TestPatternCurrent: current() we wzorcu xsl:template, xsl:key i xsl:number to błąd przy kompilacji (12.4),
+// także w trybie zgodności w przód; w wyrażeniach (np. use klucza, predykat select) jest dozwolone.
+// REQ: XSL-023
+func TestPatternCurrent(t *testing.T) {
+	bad := []struct{ version, body string }{
+		{"1.0", `<xsl:template match="a[current()]"/>`},
+		{"1.0", `<xsl:template match="a[@x = current ()/@x]"/>`},
+		{"2.0", `<xsl:template match="a[current()]"/>`},
+		{"1.0", `<xsl:key name="k" match="a[current()]" use="."/>`},
+		{"1.0", `<xsl:template match="/"><xsl:number count="a[current()]"/></xsl:template>`},
+		{"1.0", `<xsl:template match="/"><xsl:number from="a[. = current()]"/></xsl:template>`},
+	}
+	for _, c := range bad {
+		_, err := Compile([]byte(sheetV(c.version, c.body)), Options{})
+		checkCode(t, err, CodeStylesheet)
+	}
+	ok := sheetV("1.0", `<xsl:key name="k" match="a" use="current()/@x"/>`+
+		`<xsl:template match="a[. = 'current()']">l</xsl:template>`+
+		`<xsl:template match="/"><xsl:value-of select="count(key('k', 'v'))"/><xsl:apply-templates select="r/a[@x = current()/r/a/@x]"/></xsl:template>`)
+	out, err := run(t, ok, `<r><a x="v">current()</a></r>`, Options{})
+	if err != nil || out != "1l" {
+		t.Errorf("current() outside patterns: got %q, %v; want 1l", out, err)
+	}
+}

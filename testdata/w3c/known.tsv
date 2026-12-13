@@ -2,8 +2,7 @@
 # Categories: spec (xsltproc departs from XSLT/XPath 1.0, goxsltgo follows them, ADR 0003);
 # xslt2 (the stylesheet relies on XSLT or XPath 2.0+ and runs in forwards-compatible mode, where 1.0 gives an
 # error or another result); dtd (goxmlgo never reads an external DTD subset or external entities);
-# exslt (EXSLT is not implemented); equivalent (the same XML written differently);
-# api (the case needs something the goxsltgo API does not offer); open (not decided yet).
+# exslt (EXSLT is not implemented); equivalent (the same XML written differently); open (not decided yet).
 # case	category	note
 attribute-set-1003	spec	use-attribute-sets names an attribute set that does not exist (the suite expects an error too)
 attribute-set-1512	spec	merged attribute sets are expanded in declaration order, so the later definition wins
@@ -20,9 +19,9 @@ boolean-014	xslt2	number with an exponent (0e0) is not XPath 1.0 syntax
 boolean-042	xslt2	number with an exponent (0e0) is not XPath 1.0 syntax
 boolean-043	xslt2	number with an exponent (0e0) is not XPath 1.0 syntax
 boolean-044	xslt2	number with an exponent (0e0) is not XPath 1.0 syntax
+bug-1401	spec	a copy of an element without a default namespace node under one that has it gets xmlns="" (7.5, ADR 0003)
 bug-1801	spec	a literal result element copies the namespace pre declared on xsl:transform
 bug-2102	spec	a result tree fragment converts to true even when its text is empty
-bug-2502	api	document('x', /) needs the base URI of the source document, which Transform cannot be given
 bug-3501	xslt2	output method xhtml is XSLT 2.0
 choose-0202	spec	an empty result in the xml method still has the XML declaration (ADR 0003)
 collations-0301	spec	sort with case-order compares without case first (ADR 0005, decision 2)
@@ -59,10 +58,6 @@ math-2509	xslt2	number with an exponent (0e0) is not XPath 1.0 syntax
 namespace-1602	xslt2	*:a is not an XPath 1.0 name test
 namespace-2614	xslt2	xsl:namespace without xsl:fallback is an error when instantiated
 namespace-2615	xslt2	xsl:namespace without xsl:fallback is an error when instantiated
-namespace-2616	open	xmlns="" is not written on a prefixed element that has no default namespace node
-namespace-3002	open	xmlns="" is not written on a prefixed element that has no default namespace node
-namespace-3003	open	xmlns="" is not written on a prefixed element that has no default namespace node
-namespace-3004	open	xmlns="" is not written on a prefixed element that has no default namespace node
 namespace-3108	spec	a literal result element copies the namespaces declared on its xsl:element parent
 namespace-3115	spec	a literal result element copies the namespaces declared on its xsl:element parent
 namespace-3116	spec	a literal result element copies the namespaces declared on its xsl:element parent
@@ -81,6 +76,8 @@ namespace-3161	spec	a literal result element copies the namespaces declared on i
 namespace-3164	spec	a literal result element copies the namespaces declared on its xsl:element parent
 namespace-3202	equivalent	a namespace URI with a quotation mark: &quot; inside double quotes instead of single quotes
 namespace-3315	spec	xsl:exclude-result-prefixes on a literal result element
+namespace-4301	spec	a copy of an element without a default namespace node under one that has it gets xmlns="" (7.5, ADR 0003)
+namespace-4302	spec	a copy of an element without a default namespace node under one that has it gets xmlns="" (7.5, ADR 0003)
 namespace-4801	spec	xsl:copy copies all namespace nodes of the element, the XSLT namespace too (ADR 0003)
 namespace-alias-0901	spec	xsl:stylesheet inside a template is an unknown instruction, an error only when instantiated (forwards-compatible mode, 2.5)
 node-1904	xslt2	xsl:namespace without xsl:fallback is an error when instantiated
@@ -88,10 +85,10 @@ number-0811	spec	format="" has no format token, so the token 1 is used (7.7.1)
 number-0818	xslt2	the select attribute of xsl:number is XSLT 2.0
 number-1102	equivalent	an empty element as <n/> instead of <n></n>
 number-1502	spec	level="any": the from pattern is matched against nodes before the current node, never attributes
-number-1701	open	current() in a pattern (an error in XSLT 1.0 section 12.4; XSLT 2.0 defines it)
-number-1702	open	current() in a pattern (an error in XSLT 1.0 section 12.4; XSLT 2.0 defines it)
+number-1701	spec	current() in a pattern is an error (12.4); xsltproc gives it the XSLT 2.0 meaning
+number-1702	spec	current() in a pattern is an error (12.4); xsltproc gives it the XSLT 2.0 meaning
 number-1801	spec	level="any": the node that matches from is not counted (ADR 0005, decision 9)
-number-1901	open	current() in a pattern (an error in XSLT 1.0 section 12.4; XSLT 2.0 defines it)
+number-1901	spec	current() in a pattern is an error (12.4); xsltproc gives it the XSLT 2.0 meaning
 sort-043	spec	sort with case-order compares without case first (ADR 0005, decision 2)
 string-017	xslt2	number with an exponent (0e0) is not XPath 1.0 syntax
 string-018	xslt2	number with an exponent (0e0) is not XPath 1.0 syntax

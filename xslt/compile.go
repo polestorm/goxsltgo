@@ -467,9 +467,9 @@ func (c *compiler) templateDecl(m *module, el *xpath.Node, uri string) error {
 		if hasVariableRef(match) {
 			return c.errAt(CodeStylesheet, uri, el, "the match pattern of xsl:template refers to a variable")
 		}
-		alts, err := xpath.CompilePattern(match, c.static(el, uri))
+		alts, err := c.pattern(match, el, uri, "xsl:template")
 		if err != nil {
-			return c.xpathErr(err, uri, el)
+			return err
 		}
 		explicit, hasPriority := 0.0, false
 		if p, ok := el.Attr("", "priority"); ok {
@@ -614,4 +614,48 @@ func hasVariableRef(src string) bool {
 		}
 	}
 	return false
+}
+
+// pattern kompiluje wzorzec. current() we wzorcu to błąd (12.4), w każdym trybie: tryb zgodności w przód (2.5)
+// odkłada tylko błędy składni wyrażeń 1.0, a to nie jest błąd składni.
+func (c *compiler) pattern(src string, el *xpath.Node, uri, owner string) ([]*xpath.Pattern, error) {
+	if callsCurrent(src) {
+		return nil, c.errAt(CodeStylesheet, uri, el, "a pattern of "+owner+" calls current()")
+	}
+	alts, err := xpath.CompilePattern(src, c.static(el, uri))
+	if err != nil {
+		return nil, c.xpathErr(err, uri, el)
+	}
+	return alts, nil
+}
+
+// callsCurrent mówi, czy wyrażenie wywołuje funkcję current() bez prefiksu: nazwa current poza literałem
+// napisowym, przed nią nic, co należy do nazwy, a po niej (po białych znakach) nawias.
+func callsCurrent(src string) bool {
+	const name = "current"
+	for i := 0; i < len(src); i++ {
+		switch src[i] {
+		case '\'', '"':
+			j := strings.IndexByte(src[i+1:], src[i])
+			if j < 0 {
+				return false
+			}
+			i += j + 1
+			continue
+		}
+		if !strings.HasPrefix(src[i:], name) || i > 0 && isQNameByte(src[i-1]) {
+			continue
+		}
+		rest := strings.TrimLeft(src[i+len(name):], " \t\r\n")
+		if strings.HasPrefix(rest, "(") {
+			return true
+		}
+	}
+	return false
+}
+
+// isQNameByte: znak, który może stać w nazwie przed jej końcem (także dwukropek prefiksu i $ zmiennej).
+func isQNameByte(b byte) bool {
+	return b >= 'a' && b <= 'z' || b >= 'A' && b <= 'Z' || b >= '0' && b <= '9' || b == '-' || b == '_' || b == '.' ||
+		b == ':' || b == '$' || b >= 0x80
 }

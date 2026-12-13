@@ -54,10 +54,20 @@ func Compile(stylesheet []byte, opts Options) (*Stylesheet, error) {
 	return compile(stylesheet, opts)
 }
 
-// Transform applies the stylesheet to a source document and returns the serialized result.
+// Transform applies the stylesheet to a source document and returns the serialized result. The source document
+// has no URI: a relative reference resolved against it, such as document('x.xml', /), reaches the Resolver
+// unchanged. TransformURI gives the source its URI.
 func (s *Stylesheet) Transform(ctx context.Context, source []byte, params Params) ([]byte, error) {
+	return s.TransformURI(ctx, source, "", params)
+}
+
+// TransformURI is Transform for a source document with the absolute URI sourceURI: relative references in
+// document() and unparsed-entity-uri() that are resolved against a node of the source document are resolved
+// against it, and document(sourceURI) returns the source document itself instead of loading it again
+// (XSLT 1.0 section 12.1).
+func (s *Stylesheet) TransformURI(ctx context.Context, source []byte, sourceURI string, params Params) ([]byte, error) {
 	// dokument źródłowy dostaje numer po modułach arkusza, żeby kolejność drzew była stała
-	doc, dtd, err := s.readSource(source, "", s.nextSeq+1)
+	doc, dtd, err := s.readSource(source, sourceURI, s.nextSeq+1)
 	if err != nil {
 		return nil, err
 	}

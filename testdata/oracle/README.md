@@ -93,7 +93,7 @@ For every sample, layers 2 and 3 are equal after normalization (checked by the t
 | `xpath.xsl` | `input.xml` | exact | 0 | 304 | `33b1da4b86e4ae19` |  |
 | `document.xsl` | `input.xml` | exact | 0 | 118 | `8971857e353f20f3` |  |
 | `html.xsl` | `input.xml` | exact | 0 | 568 | `97622f6073bbddc2` |  |
-| `xmlns.xsl` | `input.xml` | exact | 0 | 295 | `535b226ca4133ee7` |  |
+| `xmlns.xsl` | `input.xml` | exact | 0 | 319 | `c7f0aba60d8db659` |  |
 | `defaultmethod.xsl` | `input.xml` | exact | 0 | 36 | `fecbad81d32ed2de` |  |
 | `text.xsl` | `input.xml` | exact | 0 | 16 | `8cf97cd2d0fbbbc4` |  |
 | `builtin.xsl` | `input.xml` | exact | 0 | 92 | `7e72b35a81a1a688` |  |

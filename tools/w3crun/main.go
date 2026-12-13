@@ -95,6 +95,7 @@ type testSet struct {
 type job struct {
 	set, name string
 	dir       string // directory of the test set, absolute
+	setFile   string // the test set file, absolute: base URI of inline sources
 	style     string // absolute path
 	src       []byte // source document; nil: no source
 	srcFile   string // absolute path when the source is a file
@@ -334,7 +335,7 @@ func load(suite string) ([]job, error) {
 			if !xslt10(c.Deps) && (hasSpec(c.Deps) || !xslt10(ts.Deps)) {
 				continue
 			}
-			j := job{set: ts.Name, name: c.Name, dir: dir, params: map[string]string{}, suiteErr: len(c.Result.Errors) > 0}
+			j := job{set: ts.Name, name: c.Name, dir: dir, setFile: file, params: map[string]string{}, suiteErr: len(c.Result.Errors) > 0}
 			j.skip = prepare(&j, c, ts, envs, dir)
 			jobs = append(jobs, j)
 		}
@@ -521,7 +522,13 @@ func runGoxsltgo(j job, suite string) outcome {
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
 	defer cancel()
-	out, err := s.Transform(ctx, j.src, xslt.Params(j.params))
+	// xsltproc zna adres pliku źródłowego; źródło wpisane w katalog ma adres pliku zbioru testów (xsltproc czyta
+	// je ze standardowego wejścia w katalogu zbioru, więc adresy względne rozwija tak samo)
+	srcURI := fileURL(j.setFile)
+	if j.srcFile != "" {
+		srcURI = fileURL(j.srcFile)
+	}
+	out, err := s.TransformURI(ctx, j.src, srcURI, xslt.Params(j.params))
 	if err != nil {
 		return outcome{err: code(err)}
 	}

@@ -19,7 +19,7 @@ func run(t *testing.T, sheet, src string, opts Options) (string, error) {
 const sheetHead = `<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform"><xsl:output method="text"/>`
 
 // TestSpecWhereXsltprocDiffers: zachowanie według rekomendacji tam, gdzie xsltproc od niej odbiega (ADR 0003).
-// REQ: XSL-009, XP-005
+// REQ: XSL-009, XP-005, OUT-014
 func TestSpecWhereXsltprocDiffers(t *testing.T) {
 	cases := []struct{ name, body, want string }{
 		// XSLT 11.1: fragment drzewa wyniku zachowuje się jak zbiór z jednym węzłem korzenia; xsltproc daje false
@@ -51,6 +51,18 @@ func TestSpecWhereXsltprocDiffers(t *testing.T) {
 	}
 	if want := `<r><item xmlns:p="urn:p"/></r>`; got != want {
 		t.Errorf("xsl:copy: got %q, want %q", got, want)
+	}
+	// XSLT 7.5 i 7.1.1: element bez węzła przestrzeni domyślnej (kopia, xsl:copy, element wynikowy z xmlns="")
+	// pod elementem z przestrzenią domyślną dostaje xmlns=""; xsltproc pisze je tylko przy deklaracji xmlns=""
+	// w źródle albo w arkuszu, więc kopia elementu z dokumentu bez przestrzeni domyślnej ją zyskuje
+	got, err = run(t, `<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform"><xsl:output method="xml" omit-xml-declaration="yes" indent="no"/>`+
+		`<xsl:template match="/"><r xmlns="urn:d"><xsl:copy-of select="*/*"/><xsl:for-each select="*/*"><xsl:copy/></xsl:for-each><q:e xmlns:q="urn:q" xmlns=""/></r></xsl:template></xsl:stylesheet>`,
+		`<root><p:x xmlns:p="urn:p"><y/></p:x></root>`, Options{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if want := `<r xmlns="urn:d"><p:x xmlns:p="urn:p" xmlns=""><y/></p:x><p:x xmlns:p="urn:p" xmlns=""/><q:e xmlns:q="urn:q" xmlns=""/></r>`; got != want {
+		t.Errorf("default namespace undeclaration: got %q, want %q", got, want)
 	}
 	// XSLT 7.1.1: element wynikowy dostaje węzły przestrzeni nazw elementu z arkusza, także wewnątrz instrukcji;
 	// xsltproc zostawia je tylko elementom stojącym wprost w xsl:template (tu pomija xmlns:t na z i w)

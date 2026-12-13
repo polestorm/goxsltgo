@@ -67,7 +67,10 @@ Brakuje, według kodu v0.1.0:
    przy zapisie (atrybut bez prefiksu tracił przestrzeń albo dostawał prefiks bez deklaracji; teraz `ns_N` i `p_N`
    jak w `xsltproc`), komentarze i instrukcje przetwarzania w metodzie `text`, `exclude-result-prefixes` czytane
    z każdego elementu XSLT (w 1.0 tylko `xsl:stylesheet`) i zmienna we wzorcu `xsl:template` (5.3) albo `xsl:key`
-   (12.2) przyjmowana bez błędu. Trzy sprawy czekają na decyzję (`open-questions.md` pkt 12–14).
+   (12.2) przyjmowana bez błędu. Trzy sprawy czekały na decyzję (`open-questions.md` pkt 12–14); właściciel
+   2026-12-13: „decyzje mają być zgodne z normami” — odwiązanie `xmlns=""` według węzłów przestrzeni nazw,
+   `current()` we wzorcu jako błąd, `TransformURI` dla adresu dokumentu źródłowego. Po nich 1740 przypadków
+   zgodnych, 106 różnic, wszystkie wyjaśnione, żadna otwarta.
 
    Odrzucony wariant: zestaw OASIS z 2001–2005 r. (testy XSLT 1.0 od kilku firm); warunków licencji nie udało się
    ustalić z publicznych stron, paczka leży w repozytorium dokumentów komitetu.

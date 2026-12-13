@@ -7,13 +7,13 @@ xsltproc (Using libxml 20913, libxslt 10135 and libexslt 820), run as a black bo
 
 | status | cases |
 |---|--:|
-| equal | 1720 |
-| equal-attr-order | 18 |
+| equal | 1718 |
+| equal-attr-order | 22 |
 | equal-whitespace | 0 |
 | both-error | 149 |
-| different | 62 |
+| different | 58 |
 | only-xsltproc-error | 1 |
-| only-goxsltgo-error | 45 |
+| only-goxsltgo-error | 47 |
 | skipped | 43 |
 | **total** | **2038** |
 
@@ -30,12 +30,10 @@ Every case where the two disagree (`different`, `only-…-error`) was reviewed b
 
 | cause | cases |
 |---|--:|
-| spec | 61 |
+| spec | 67 |
 | xslt2 | 30 |
-| open | 7 |
 | dtd | 6 |
 | equivalent | 2 |
-| api | 1 |
 | exslt | 1 |
 | not explained | 0 |
 
@@ -54,11 +52,10 @@ Every case where the two disagree (`different`, `only-…-error`) was reviewed b
 | code | cases |
 |---|--:|
 | `xpath-syntax` | 17 |
-| `xslt-stylesheet` | 10 |
+| `xslt-stylesheet` | 13 |
 | `xslt-unsupported` | 10 |
 | `xml-parse` | 6 |
 | `xpath-unknown-function` | 1 |
-| `xslt-resolve` | 1 |
 
 ## By test set
 
@@ -71,7 +68,7 @@ Every case where the two disagree (`different`, `only-…-error`) was reviewed b
 | axes | 173 | 1 | 0 | 0 | 8 | 0 | 0 | 0 |
 | backwards | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | boolean | 83 | 0 | 0 | 2 | 0 | 0 | 4 | 0 |
-| bug | 44 | 1 | 0 | 0 | 2 | 0 | 2 | 6 |
+| bug | 44 | 1 | 0 | 0 | 3 | 0 | 1 | 6 |
 | call-template | 21 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | choose | 25 | 0 | 0 | 2 | 1 | 0 | 0 | 0 |
 | collations | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
@@ -95,11 +92,11 @@ Every case where the two disagree (`different`, `only-…-error`) was reviewed b
 | math | 105 | 0 | 0 | 0 | 1 | 0 | 4 | 0 |
 | message | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | mode | 17 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| namespace | 104 | 4 | 0 | 5 | 23 | 0 | 3 | 3 |
+| namespace | 102 | 8 | 0 | 5 | 21 | 0 | 3 | 3 |
 | namespace-alias | 9 | 0 | 0 | 0 | 0 | 1 | 0 | 2 |
 | node | 21 | 1 | 0 | 0 | 0 | 0 | 1 | 0 |
 | nodetest | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| number | 77 | 0 | 0 | 106 | 8 | 0 | 0 | 0 |
+| number | 77 | 0 | 0 | 106 | 5 | 0 | 3 | 0 |
 | output | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | package-version | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | path | 10 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |

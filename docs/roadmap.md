@@ -9,7 +9,19 @@ fuzzingu `d39f6ce` bez błędów (`docs/test-log.md`). Etap B w toku (ADR 0005, 
 `function-available()`, `element-available()`, arkusz uproszczony i tryb zgodności w przód. Od 2026-12-12 także
 `unparsed-entity-uri()` (goxmlgo v0.6.0, ADR 0005 pkt 14): całe XSLT 1.0 jest zrobione. 2026-12-13: zestaw W3C
 (przypadki XSLT 1.0) przeciw `xsltproc`, każda różnica wyjaśniona (`docs/conformance.md`); znalezione cztery błędy
-poprawione, trzy sprawy w `docs/adr/open-questions.md` pkt 12–14.
+poprawione; trzy sprawy z `docs/adr/open-questions.md` pkt 12–14 rozstrzygnięte według norm (decyzja właściciela
+z 2026-12-13: `xmlns=""` według węzłów przestrzeni nazw, `current()` we wzorcu jako błąd, `TransformURI`), po nich
+żadna różnica nie jest otwarta.
+
+Przed wydaniem **v0.3.0** (pozostałe kroki, zapisane 2026-12-13):
+
+1. kampania fuzzingu bieżącego commitu przez `fuzzboard submit goxsltgo 24h all` (24 h rdzenia na każdy z pięciu
+   fuzzerów pakietu `xslt`, stację wybiera `fuzzboard`), wynik w `docs/test-log.md`, nowe
+   ziarna do `testdata/fuzz`, czyszczenie pamięci podręcznej fuzzera;
+2. README: całe XSLT 1.0 zamiast listy braków (sekcja o słabościach, wiersz 78), wynik zestawu W3C z odsyłaczem do
+   `docs/conformance.md` i `docs/results/w3c.md`, `TransformURI` w przykładach, łączny czas wygrzewania w „Status”;
+3. ponowny pomiar `tools/compare` tym samym narzędziem (bez ręcznych poprawek liczb) i wpis w `docs/test-log.md`;
+4. CHANGELOG: sekcja v0.3.0 z datą, podpisany tag `v0.3.0` (`git tag -v` przed wypchnięciem).
 
 | Etap | Zakres | Szacunek | Stan |
 |------|--------|----------|------|

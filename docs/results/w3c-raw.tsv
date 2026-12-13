@@ -364,7 +364,7 @@ bug	bug-0901	skipped	false		environment with schema, resource or collection
 bug	bug-1001	equal	false		
 bug	bug-1203	skipped	false		initial template or mode (no xsltproc option)
 bug	bug-1301	equal	false		
-bug	bug-1401	equal	false		
+bug	bug-1401	different	false	spec	at byte 72: xsltproc ":b=\"http://www.def.com\"/></out>\\n", goxsltgo "=\"\" xmlns:b=\"http://www.def.com\"/></out>"
 bug	bug-1402	equal	false		
 bug	bug-1405	equal	false		
 bug	bug-1406	equal	false		
@@ -376,7 +376,7 @@ bug	bug-2102	different	false	spec	at byte 46: xsltproc "false\"/></out>\\n", gox
 bug	bug-2301	equal	false		
 bug	bug-2401	equal	false		
 bug	bug-2501	equal	false		
-bug	bug-2502	only-goxsltgo-error	false	api	xslt-resolve tests/misc/bug/bug-2502.xsl:15:5: xslt-resolve: document(): cannot load bug42.xml: not a local suite file: bug42.xml
+bug	bug-2502	equal	false		
 bug	bug-2601	equal	false		
 bug	bug-2701	skipped	false		source mapped to a URI
 bug	bug-2702	skipped	false		source mapped to a URI
@@ -485,8 +485,8 @@ copy	copy-1201	only-goxsltgo-error	false	dtd	xml-parse tests/insn/copy/copy-1201
 copy	copy-1202	only-goxsltgo-error	false	dtd	xml-parse tests/insn/copy/copy-1202.xsl: xml-parse: the document is not well-formed: 13:31: unsupported-entity-unresolved: entity &aelig; is not declared in the internal subset (the external subset is never read)
 copy	copy-1203	equal	false		
 copy	copy-1204	equal	false		
-copy	copy-1301	only-goxsltgo-error	false	dtd	xml-parse xml-parse: the document is not well-formed: 10:7: unsupported-external-entity: reference to external entity &extEnt; (external entities are never read)
-copy	copy-1401	only-goxsltgo-error	false	dtd	xml-parse xml-parse: the document is not well-formed: 5:13: unsupported-external-entity: reference to external entity &extEnt; (external entities are never read)
+copy	copy-1301	only-goxsltgo-error	false	dtd	xml-parse tests/insn/copy/copy-13.xml: xml-parse: the document is not well-formed: 10:7: unsupported-external-entity: reference to external entity &extEnt; (external entities are never read)
+copy	copy-1401	only-goxsltgo-error	false	dtd	xml-parse tests/insn/copy/_copy-test-set.xml: xml-parse: the document is not well-formed: 5:13: unsupported-external-entity: reference to external entity &extEnt; (external entities are never read)
 copy	copy-1501	equal	false		
 copy	copy-1601	equal	false		
 copy	copy-1701	equal	false		
@@ -1042,12 +1042,12 @@ namespace	namespace-1701	equal	false
 namespace	namespace-2501	equal	false		
 namespace	namespace-2614	only-goxsltgo-error	false	xslt2	xslt-unsupported tests/type/namespace/namespace-2614.xsl:12:69: xslt-unsupported: xsl:namespace is not available and has no xsl:fallback
 namespace	namespace-2615	only-goxsltgo-error	false	xslt2	xslt-unsupported tests/type/namespace/namespace-2615.xsl:14:8: xslt-unsupported: xsl:namespace is not available and has no xsl:fallback
-namespace	namespace-2616	different	false	open	at byte 42: xsltproc ":s=\"http://www.w3.org/2001/XMLSchema\" xm", goxsltgo "=\"http://t.com/\" xmlns:s=\"http://www.w3."
+namespace	namespace-2616	equal-attr-order	false		
 namespace	namespace-2701	equal	false		
 namespace	namespace-3001	equal-attr-order	false		
-namespace	namespace-3002	different	false	open	at byte 42: xsltproc ":s=\"http://www.w3.org/2001/XMLSchema\" xm", goxsltgo "=\"http://t.com/\" xmlns:s=\"http://www.w3."
-namespace	namespace-3003	different	false	open	at byte 42: xsltproc ":s=\"http://www.w3.org/2001/XMLSchema\" xm", goxsltgo "=\"http://t.com/\" xmlns:s=\"http://www.w3."
-namespace	namespace-3004	different	false	open	at byte 42: xsltproc ":s=\"http://www.w3.org/2001/XMLSchema\" xm", goxsltgo "=\"http://t.com/\" xmlns:s=\"http://www.w3."
+namespace	namespace-3002	equal-attr-order	false		
+namespace	namespace-3003	equal-attr-order	false		
+namespace	namespace-3004	equal-attr-order	false		
 namespace	namespace-3005	both-error	false		xslt-unsupported
 namespace	namespace-3108	different	false	spec	at byte 67: xsltproc "/></az:foo></out>\\n", goxsltgo " xmlns:p2=\"http://barz.com/\"/></az:foo><"
 namespace	namespace-3109	equal	false		
@@ -1143,8 +1143,8 @@ namespace	namespace-4007	equal	false
 namespace	namespace-4008	equal	false		
 namespace	namespace-4009	equal	false		
 namespace	namespace-4101	equal	false		
-namespace	namespace-4301	equal	false		
-namespace	namespace-4302	equal	false		
+namespace	namespace-4301	different	false	spec	at byte 161: xsltproc ">content</n:a></e></out>", goxsltgo " xmlns=\"\">content</n:a></e></out>"
+namespace	namespace-4302	different	false	spec	at byte 190: xsltproc ">content</n:a></e></out>", goxsltgo " xmlns=\"\">content</n:a></e></out>"
 namespace	namespace-4501	equal	false		
 namespace	namespace-4601	equal	false		
 namespace	namespace-4801	different	false	spec	at byte 32: xsltproc "=\"http://bubba.com/\" xmlns:bdd=\"http://b", goxsltgo ":bdd=\"http://bdd.com/\" xmlns=\"http://bub"
@@ -1228,10 +1228,10 @@ number	number-1201	equal	false
 number	number-1501	equal	false		
 number	number-1502	different	false	spec	at byte 44: xsltproc "1</n><n>1</n><n>1</n><n>1</n><n>1</n><n>", goxsltgo "7</n><n>31</n><n>150</n><n>192</n><n>225"
 number	number-1601	equal	false		
-number	number-1701	different	false	open	at byte 31: xsltproc "0\"><a nr=\"1\"><a nr=\"2\"/></a><a nr=\"3\"><b", goxsltgo "\"><a nr=\"\"><a nr=\"1\"/></a><a nr=\"1\"><b n"
-number	number-1702	different	false	open	at byte 51: xsltproc "1\"/></a><a nr=\"1\"><b nr=\"1\"/></a><a nr=\"", goxsltgo "2\"/></a><a nr=\"1\"><b nr=\"1\"/></a><a nr=\""
+number	number-1701	only-goxsltgo-error	false	spec	xslt-stylesheet tests/insn/number/number-1701.xsl:11:7: xslt-stylesheet: a pattern of xsl:number calls current()
+number	number-1702	only-goxsltgo-error	false	spec	xslt-stylesheet tests/insn/number/number-1702.xsl:10:7: xslt-stylesheet: a pattern of xsl:number calls current()
 number	number-1801	different	false	spec	at byte 31: xsltproc "0\"><a mark=\"true\" nr=\"1\"/><a nr=\"2\"/><a ", goxsltgo "\"><a mark=\"true\" nr=\"1\"/><a nr=\"1\"/><a n"
-number	number-1901	different	false	open	at byte 29: xsltproc "2|3|</out>\\n", goxsltgo "1|2|</out>\\n"
+number	number-1901	only-goxsltgo-error	false	spec	xslt-stylesheet tests/insn/number/number-1901.xsl:11:11: xslt-stylesheet: a pattern of xsl:number calls current()
 number	number-1902	equal	false		
 number	number-1903	equal	false		
 number	number-2001	equal	false		

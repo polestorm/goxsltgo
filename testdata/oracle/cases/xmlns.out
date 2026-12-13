@@ -1,2 +1,2 @@
 <?xml version="1.0"?>
-<out xmlns="urn:default" xmlns:a="urn:a"><inner xmlns:c="urn:c"><c:x/><deep/></inner><none xmlns=""><child/></none><p:extra xmlns:p="urn:p" p:attr="x">zażółć gęślą jaźń</p:extra><t attr="&#9;tab&#10;nl&#13;cr &lt; &gt; &amp; &quot;">text &#13; ]]&gt; end</t></out>
+<out xmlns="urn:default" xmlns:a="urn:a"><inner xmlns:c="urn:c"><c:x/><deep/></inner><none xmlns=""><child/></none><plain xmlns=""><p:extra xmlns:p="urn:p" p:attr="x">zażółć gęślą jaźń</p:extra></plain><t attr="&#9;tab&#10;nl&#13;cr &lt; &gt; &amp; &quot;">text &#13; ]]&gt; end</t></out>

@@ -51,6 +51,15 @@ the API (with an ADR).
   the result.
 - Fixed: `exclude-result-prefixes` on XSLT elements other than `xsl:stylesheet` (an XSLT 2.0 attribute) excluded
   namespaces.
+- `Stylesheet.TransformURI`: Transform for a source document with a URI, against which `document()` and
+  `unparsed-entity-uri()` resolve relative references from its nodes; `document()` with that URI returns the
+  source document itself.
+- `current()` in a pattern (`xsl:template`, `xsl:key`, `count` and `from` of `xsl:number`) is refused with
+  `xslt-stylesheet` at compile time, as XSLT 1.0 section 12.4 says; xsltproc gives it the XSLT 2.0 meaning
+  (ADR 0003).
+- An element without a default namespace node (a copy by `xsl:copy-of` or `xsl:copy`, or a literal result element
+  under `xmlns=""`) placed under an element that has one is written with `xmlns=""`, so the output keeps the
+  namespace nodes of the result tree; xsltproc writes it only for a literal `xmlns=""` (ADR 0003).
 - Fixed: a variable reference in the match pattern of `xsl:template` or in the match or use of `xsl:key` is now
   refused with `xslt-stylesheet` at compile time (XSLT 1.0 sections 5.3 and 12.2).
 

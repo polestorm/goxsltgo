@@ -142,3 +142,9 @@ The first run of the suite (before the fixes) found four faults in goxsltgo, fix
 namespace lost their namespace or got an undeclared prefix in the output, the text method wrote comments and
 processing instructions, `exclude-result-prefixes` was read on any XSLT element instead of only `xsl:stylesheet`, and a
 variable in a template or key pattern was accepted.
+
+After the owner's decisions on open questions 12–14 ("the decisions are to follow the standards"):
+
+| Date | Commit | What | Result | How |
+|---|---|---|---|---|
+| 2026-12-13 | working tree on top of `c1f5214` (the owner's decisions on open questions 12–14) | W3C XSLT test suite, as above | 1718 equal, 22 equal up to attribute order, 149 both refuse, 106 differ, all explained in `testdata/w3c/known.tsv` (67 xsltproc departs from the recommendation, 30 XSLT 2.0, 6 external DTD, 2 equivalent, 1 EXSLT), none open, 43 skipped | `tools/w3crun -check`, [results/w3c.md](results/w3c.md) |

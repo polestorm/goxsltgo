@@ -49,12 +49,19 @@
     wiązanie `("", "")` (u nas), ale kopia `xsl:copy-of` powstaje w goxpathgo (`Builder.Copy`, inna sesja).
     Propozycja: zgłosić to goxpathgo (kopia dopisuje odwiązanie przestrzeni domyślnej, gdy kopiowany element jej
     nie ma) i poprawić oba miejsca razem. Nazwy elementów i atrybutów są poprawne, różni się tylko zbiór węzłów
-    przestrzeni nazw.
+    przestrzeni nazw. *(2026-12-13: rozstrzygnięte — decyzja właściciela „decyzje mają być zgodne z normami”:
+    element wynikowy, `xsl:copy` i `xsl:copy-of` zapisują brak przestrzeni domyślnej jako odwiązanie; kopię
+    najwyższego elementu bez przestrzeni domyślnej pod elementem, który ją ma, składa goxsltgo, bez zmiany
+    w goxpathgo. Nowa różnica z `xsltproc` w ADR 0003. Zamknięte.)*
 13. **`current()` we wzorcu** *(2026-12-13, zestaw W3C: `number-1701`, `1702`, `1901`)*: XSLT 1.0 (12.4) mówi, że
     `current()` we wzorcu to błąd, a goxsltgo zwraca w nim węzeł bieżący instrukcji (np. `xsl:number`). XSLT 2.0
     i `xsltproc` dają węzeł dopasowywany. Propozycja: błąd przy kompilacji w arkuszu 1.0 (rekomendacja, ADR 0003),
-    w trybie zgodności w przód znaczenie z XSLT 2.0. Do decyzji właściciela.
+    w trybie zgodności w przód znaczenie z XSLT 2.0. Do decyzji właściciela. *(2026-12-13: rozstrzygnięte według
+    normy — błąd `xslt-stylesheet` przy kompilacji w każdym trybie, bo tryb zgodności w przód (2.5) odkłada tylko
+    błędy składni; XSL-023, ADR 0003. Zamknięte.)*
 14. **Adres dokumentu źródłowego w API** *(2026-12-13, zestaw W3C: `bug-2502`)*: `Transform` dostaje same bajty,
     więc dokument źródłowy nie ma adresu bazowego, a `document('x.xml', /)` nie ma względem czego rozwinąć adresu
     (dziś dostaje go `Resolver` bez zmian). Propozycja: nowe pole w opcjach przekształcenia albo metoda
     `TransformURI(ctx, source, uri, params)`, bez zmiany istniejącej sygnatury. Zmiana API, do decyzji właściciela.
+    *(2026-12-13: rozstrzygnięte — `TransformURI` dodane (węzeł źródłowy ma adres bazowy jak w modelu danych XPath,
+    12.1); `document()` z adresem źródła daje sam dokument źródłowy; API-005. Zamknięte.)*

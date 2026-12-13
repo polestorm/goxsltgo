@@ -49,9 +49,9 @@ func (c *compiler) number(el *xpath.Node, uri string) (instr, error) {
 		if !ok {
 			continue
 		}
-		pats, err := xpath.CompilePattern(src, c.static(el, uri))
+		pats, err := c.pattern(src, el, uri, "xsl:number")
 		if err != nil {
-			return nil, c.xpathErr(err, uri, el)
+			return nil, err
 		}
 		*p.dst = pats
 	}

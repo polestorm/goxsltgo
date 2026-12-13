@@ -2,6 +2,7 @@ package xslt
 
 import (
 	"context"
+	"errors"
 	"testing"
 )
 
@@ -65,3 +66,42 @@ func TestUnparsedEntityURI(t *testing.T) {
 type errNotFound string
 
 func (e errNotFound) Error() string { return "not found: " + string(e) }
+
+// TestTransformURI: adres dokumentu źródłowego jako baza dla document() i unparsed-entity-uri(); document()
+// z tym adresem daje ten sam dokument bez wołania Resolver.
+// REQ: API-005
+func TestTransformURI(t *testing.T) {
+	const srcURI = "http://x.test/dir/src.xml"
+	var asked []string
+	resolver := func(uri string) ([]byte, error) {
+		asked = append(asked, uri)
+		if uri == "http://x.test/dir/data.xml" {
+			return []byte(`<d>data</d>`), nil
+		}
+		return nil, errNotFound(uri)
+	}
+	sheet := sheetHead + `<xsl:template match="/">` +
+		`<xsl:value-of select="document('data.xml', /)"/>|` +
+		`<xsl:value-of select="count(document('` + srcURI + `') | /)"/>|` +
+		`<xsl:value-of select="unparsed-entity-uri('pic')"/>` +
+		`</xsl:template></xsl:stylesheet>`
+	s, err := Compile([]byte(sheet), Options{Resolver: resolver})
+	if err != nil {
+		t.Fatal(err)
+	}
+	out, err := s.TransformURI(context.Background(), []byte(unparsedDTD), srcURI, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if want := "data|1|http://x.test/dir/img/pic.gif"; string(out) != want {
+		t.Errorf("got %q, want %q", out, want)
+	}
+	if len(asked) != 1 {
+		t.Errorf("Resolver asked for %v, want only data.xml", asked)
+	}
+	_, err = s.TransformURI(context.Background(), []byte(`<a>`), srcURI, nil)
+	var e *Error
+	if !errors.As(err, &e) || e.Code != CodeParse || e.URI != srcURI {
+		t.Errorf("parse error: got %v, want %s with URI %s", err, CodeParse, srcURI)
+	}
+}

@@ -4,7 +4,7 @@
     <out>
       <inner xmlns:c="urn:c"><c:x/><deep/></inner>
       <none xmlns=""><child/></none>
-      <xsl:copy-of select="root/*[local-name()='extra']"/>
+      <plain xmlns=""><xsl:copy-of select="root/*[local-name()='extra']"/></plain>
       <t attr="&#9;tab&#10;nl&#13;cr &lt; &gt; &amp; &quot;">text &#13; ]]&gt; end</t>
     </out>
   </xsl:template>

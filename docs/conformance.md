@@ -40,7 +40,8 @@ the pinned commit changes.
 - The principal stylesheet is compiled with its `file:` URL as base URI; imported, included and `document()` files
   are read from the suite only. xsltproc gets `--nonet` and runs in the test set's directory.
 - The source document is the environment's `.` source (a file, or inline content given to xsltproc on standard
-  input). A case without a source gets `<dummy/>`, as XSLT 1.0 has no transformation without one.
+  input). goxsltgo gets it through `TransformURI` with the `file:` URL of the file, or of the test set for inline
+  content, as its base URI. A case without a source gets `<dummy/>`, as XSLT 1.0 has no transformation without one.
 - Parameters given as literals (`'text'`, numbers) are passed as strings to both (`--stringparam`).
 - **Skipped** (the reason is in the summary): cases needing XML 1.1, a schema-aware processor, an initial template
   or mode (xsltproc has no option for them), a static parameter or one that is not a literal, a source mapped to a
@@ -55,7 +56,7 @@ agreement (`both-error`).
 Every case where they disagree was reviewed by hand. [`testdata/w3c/known.tsv`](../testdata/w3c/known.tsv) gives
 each one a cause: `spec` (xsltproc departs from XSLT or XPath 1.0), `xslt2` (the stylesheet needs XSLT or XPath 2.0),
 `dtd` (goxmlgo never reads an external DTD subset or external entities), `exslt`, `equivalent` (the same XML written
-differently), `api` and `open` (not decided yet; listed in `docs/adr/open-questions.md`). With `-check` the tool
+differently) and `open` (not decided yet; listed in `docs/adr/open-questions.md`). With `-check` the tool
 fails when a difference is not in `known.tsv`, or when a listed case no longer differs, so the run works as a
 regression test.
 
