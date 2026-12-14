@@ -23,7 +23,7 @@ stylesheets (corpus and method are linked under the table):
 | Stylesheet modules and `document()` | one resolver for both; nothing else is opened | resolver for `xsl:import` and `xsl:include` | a resolver for each | read from the file system |
 | Cancellation with `context.Context` | yes | no | yes | no |
 | License | Apache 2.0 | BSD 3-Clause | MIT | BSD 3-Clause |
-| Released | v0.2.0 | v0.1.0 | v2.3.1 | v0.0.6 |
+| Released | v0.3.0 | v0.1.0 | v2.3.1 | v0.0.6 |
 
 The documents: [The test corpus](#the-test-corpus). How each number was measured and how to repeat it:
 [How the comparison was measured](#how-the-comparison-was-measured), in full in
@@ -57,8 +57,7 @@ measured on 2026-12-13 at commit `b3088a3`.
 [^size]: Size of a program that compiles a stylesheet and transforms one document, minus the same program without
     XSLT; `CGO_ENABLED=0 go build -trimpath -ldflags="-s -w"`, macOS arm64.
 [^scope]: Every instruction and function of XSLT 1.0 and XPath 1.0, simplified stylesheets and forwards-compatible
-    mode, on the main branch since 2026-12-13 ([ADR 0005](docs/adr/0005-stage-b.md)); v0.2.0 still lacked a few of
-    them. Checked on the 2038 XSLT 1.0 cases of the W3C test suite: [W3C conformance](#w3c-conformance).
+    mode, since v0.3.0 ([ADR 0005](docs/adr/0005-stage-b.md)). Checked on the 2038 XSLT 1.0 cases of the W3C test suite: [W3C conformance](#w3c-conformance).
 
 ## Why goxsltgo
 
@@ -115,16 +114,14 @@ references. A compiled `*Stylesheet` can be reused. Limits: `Options.MaxDepth` (
 
 ## Status
 
-v0.2.0, released on 2026-12-12 ([docs/CHANGELOG.md](docs/CHANGELOG.md)): XSLT 1.0 without the parts listed under
-"Where goxsltgo is weaker". The stylesheets for KSeF FA(3) and FA(2), VAT-UE(5), PIT-11(29) and JPK_V7M(3) give the
-same output as xsltproc in all three layers of [ADR 0002](docs/adr/0002-oracle-comparison-layers.md): the result tree
-and the HTML byte for byte, and the indented HTML after whitespace normalization, except the one difference that
-ADR 0003 records. Fuzzing of the released code: 24 core hours for each of the four fuzzers (`FuzzCompile`,
-`FuzzTransformFA3`, `FuzzFormatNumber`, `FuzzStripSpace`), 48 for `FuzzCompile` and `FuzzFormatNumber`, 144 core
-hours in all, longest run 8 h by the clock, no failure; XPath itself is fuzzed in goxpathgo
-([docs/test-log.md](docs/test-log.md)).
-
-The main branch, to be released as v0.3.0, has the whole of XSLT 1.0 and the W3C test suite run below.
+v0.3.0, released on 2026-12-14 ([docs/CHANGELOG.md](docs/CHANGELOG.md)): the whole of XSLT 1.0 and XPath 1.0,
+checked on the XSLT 1.0 cases of the W3C test suite ([W3C conformance](#w3c-conformance)). The stylesheets for
+KSeF FA(3) and FA(2), VAT-UE(5), PIT-11(29) and JPK_V7M(3) give the same output as xsltproc in all three layers of
+[ADR 0002](docs/adr/0002-oracle-comparison-layers.md): the result tree and the HTML byte for byte, and the indented
+HTML after whitespace normalization, except the one difference that ADR 0003 records. Fuzzing of the released code
+(`b3088a3`): 24 core hours for each of the five fuzzers (`FuzzCompile`, `FuzzTransformFA3`, `FuzzFormatNumber`,
+`FuzzStripSpace`, `FuzzNumber`), 120 core hours in all, 12 h by the clock, no failure; XPath itself is fuzzed in
+goxpathgo ([docs/test-log.md](docs/test-log.md)).
 
 ## The test corpus
 

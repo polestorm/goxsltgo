@@ -5,7 +5,7 @@ zastosowanie: oficjalne wizualizacje MF z Centralnego Repozytorium Wzorów (CRD)
 KSeF FA(3), obok `schemat.xsd` leży `styl.xsl`, który z pliku XML robi stronę HTML. Skrót roboczy: *xslt.
 
 Katalog przygotowany 2026-12-07 w sesji ksefbridge (decyzja Michała z 2026-12-07: „załóż osobny folder goxsltgo
-i tam zapisz prace: oba etapy, oraz pomiar na początek”). **Stan (2026-12-12): wydane v0.2.0 (etap B, kroki 1–5; podpisany tag); v0.1.0 (etap A) 2026-12-10.** Etap A w commitach `72f5c08` i
+i tam zapisz prace: oba etapy, oraz pomiar na początek”). **Stan (2026-12-14): wydane v0.3.0 (całe XSLT 1.0, zestaw W3C z każdą różnicą wyjaśnioną; podpisany tag); v0.2.0 (etap B, kroki 1–5) 2026-12-12; v0.1.0 (etap A) 2026-12-10.** Etap A w commitach `72f5c08` i
 `d25f936` (FA(3), FA(2), VAT-UE(5) równe `xsltproc` w trzech warstwach; od `9ae55e7` także PIT-11(29) i JPK_V7M(3),
 20 próbek, z jedną różnicą z ADR 0003 zapisaną w `testdata/samples/differences.tsv`), repozytorium prywatne na GitHubie
 (`polestorm/goxsltgo`). ADR 0001–0003 przyjęte (0003: rekomendacja W3C zamiast `xsltproc`, decyzja z 2026-12-07).

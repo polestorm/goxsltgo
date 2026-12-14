@@ -1,7 +1,7 @@
 # W3C XSLT test suite: goxsltgo against xsltproc
 
 Written by `tools/w3crun` from the XSLT 1.0 cases of https://github.com/w3c/xslt30-test at the commit pinned in
-`testdata/w3c/manifest.tsv` (fetched by `tools/w3cfetch`), run on 2026-12-13. The oracle is
+`testdata/w3c/manifest.tsv` (fetched by `tools/w3cfetch`), run on 2026-12-14. The oracle is
 xsltproc (Using libxml 20913, libxslt 10135 and libexslt 820), run as a black box; the expected results of the suite are not used
 (ADR 0005, decision 3). One line per case: `w3c-raw.tsv`; the goxsltgo commit is in `docs/test-log.md`.
 

@@ -155,3 +155,25 @@ After the owner's decisions on open questions 12–14 ("the decisions are to fol
 Campaign on `b3088a3`, started 2026-12-13 19:39 on pgx2 (linux/arm64, GB10): the five fuzzers of package `xslt`
 together, 3 processes each for 12 h by the clock, that is 24 core hours each (15 processes, counted at 10 fast cores).
 Results are added when it ends.
+
+The campaign ended on 2026-12-14 at 07:39 with no failure: 60 h by the clock in all, 120 core hours, 12 317 101 449
+executions. No fuzzer wrote a failing input, so nothing was added to `testdata/fuzz`; the fuzz cache on the
+station was removed.
+
+| Fuzzer | Station | Date | Wall clock | Processes | Core hours | Execs | New inputs | Failures |
+|---|---|---|---|---|---|---|---|---|
+| `FuzzCompile` (`./xslt`) | pgx2 (linux/arm64, GB10) | 2026-12-13 19:39 – 2026-12-14 07:39 | 12 h | 3 | 24.0 | 2 454 551 455 | 903 | 0 |
+| `FuzzTransformFA3` (`./xslt`) | pgx2 (linux/arm64, GB10) | 2026-12-13 19:39 – 2026-12-14 07:39 | 12 h | 3 | 24.0 | 1 738 491 742 | 856 | 0 |
+| `FuzzFormatNumber` (`./xslt`) | pgx2 (linux/arm64, GB10) | 2026-12-13 19:39 – 2026-12-14 07:39 | 12 h | 3 | 24.0 | 4 532 131 415 | 142 | 0 |
+| `FuzzStripSpace` (`./xslt`) | pgx2 (linux/arm64, GB10) | 2026-12-13 19:39 – 2026-12-14 07:39 | 12 h | 3 | 24.0 | 2 492 694 448 | 775 | 0 |
+| `FuzzNumber` (`./xslt`) | pgx2 (linux/arm64, GB10) | 2026-12-13 19:39 – 2026-12-14 07:39 | 12 h | 3 | 24.0 | 1 099 232 389 | 2 613 | 0 |
+
+## v0.3.0 (2026-12-14)
+
+Released from the commit tagged `v0.3.0` (signed tag), with goxpathgo v0.1.0 and goxmlgo v0.6.0. The library code is
+that of `b3088a3`; its fuzzing is the campaign above (five fuzzers, 24 core hours each, no failure). The comparison in
+the README was measured at `b3088a3`.
+
+| Date | Commit | What | Result | How |
+|---|---|---|---|---|
+| 2026-12-14 | `b3088a3` + release documents | unit tests with the race detector, the CRD corpus in three layers, the tests of the six tools, the CRD and W3C manifests, the W3C suite against known.tsv, a build without cgo | pass; 43 CRD files and 5662 W3C files match the manifests; no unexplained W3C difference | `go test -race ./...`, `go -C tools/<tool> test ./...`, `go -C tools/crdfetch run . verify -root ../../testdata/crd`, `go -C tools/w3cfetch run . verify -root ../../testdata/w3c`, `go -C tools/w3crun run . -check`, `CGO_ENABLED=0 go build ./...` |

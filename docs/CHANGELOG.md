@@ -3,7 +3,10 @@
 All notable changes to goxsltgo. Versions follow semantic versioning; before 1.0.0 a minor version may change
 the API (with an ADR).
 
-## Unreleased
+## v0.3.0 (2026-12-14)
+
+Stage B complete: the whole of XSLT 1.0 and XPath 1.0 (docs/adr/0005-stage-b.md), checked on the XSLT 1.0 cases of
+the W3C test suite (docs/conformance.md). Requires goxmlgo v0.6.0 and goxpathgo v0.1.0. Tags are signed since v0.1.0.
 
 - `xsl:number` without `value`: `level` (`single`, `multiple`, `any`), `count` and `from`; `format` with several
   tokens and separators, decimal digits of every Unicode digit family, `grouping-separator` and `grouping-size`
