@@ -17,6 +17,10 @@ z 2026-12-13: `xmlns=""` według węzłów przestrzeni nazw, `current()` we wzor
 `b3088a3` na pgx2, 5 × 24 h rdzenia bez błędów, ponowny pomiar `tools/compare`, README z wynikiem zestawu W3C
 (`docs/test-log.md`).
 
+**XSLT 2.0 i 3.0 (decyzja właściciela z 2026-12-14):** goxsltgo zostaje procesorem XSLT 1.0. XSLT 2.0/3.0 powstaje
+w osobnych modułach: najpierw `../goxpath3go` (XPath 3.1), po jego wydaniu `../goxslt3go` (XSLT 3.0, obejmuje
+arkusze 2.0); osobnego modułu XSLT 2.0 nie będzie. Katalogi z planem startowym założone 2026-12-14.
+
 | Etap | Zakres | Szacunek | Stan |
 |------|--------|----------|------|
 | 0 | **Pomiar**: pobranie arkuszy CRD (FA(3) i porównawczo kilka innych wzorów), spis instrukcji XSLT, funkcji i osi XPath, `xsl:import`/`include`, rozszerzeń (EXSLT, `msxsl`), cech wyniku HTML i CSS; wyrocznia `xsltproc` na przykładowych plikach; raport `docs/results/crd-usage.md` z zakresem etapu A i szacunkiem | 1–2 h | **zrobione 2026-12-07**: korpus 5 wzorów (43 pliki) z manifestem, `tools/crdfetch`, `tools/crdusage`, `tools/oracle`, raport `docs/results/crd-usage.md` |
