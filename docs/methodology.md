@@ -24,17 +24,20 @@ anyone can repeat the measurement. The raw results are in [`results/`](results/)
 
 ```sh
 cd tools/compare
-go run . -repo ../.. -runs 20
+go run -tags cgocandidates . -repo ../.. -runs 20   # all six candidates, as in the README
+go run . -repo ../.. -runs 20                       # only the pure-Go candidates; no C compiler needed
 ```
 
-The run takes about 20 seconds on an Apple M4. The tool works offline: every stylesheet, `xsl:import` and
+The build tag `cgocandidates` adds the two candidates that need cgo (`cgo_candidates.go`). It needs a C compiler
+and the libxml2 and libxslt headers: on macOS those of the SDK that comes with Xcode or its command line tools; on
+Linux the `libxml2-dev` and `libxslt1-dev` packages. The run takes about 20 seconds on an Apple M4. The tool works offline: every stylesheet, `xsl:import` and
 `document()` is served from `testdata/crd/`, and any other address is refused.
 
 ## Candidates
 
-The candidates are processors written in pure Go. knroy/go-xml (XSLT 2.0 and 3.0) and speedata/goxslt (XSLT 3.0,
+The ranked candidates are processors written in pure Go; two that need cgo are measured for reference (below). knroy/go-xml (XSLT 2.0 and 3.0) and speedata/goxslt (XSLT 3.0,
 described in its README as beta) are newer-version processors; they get the XSLT 1.0 stylesheets as they are
-(`version="1.0"`). Each builds with `CGO_ENABLED=0`; the size measurement builds
+(`version="1.0"`). Each pure-Go candidate builds with `CGO_ENABLED=0`; the size measurement builds
 with that setting. Versions are pinned in `tools/compare/go.mod`. That file says `go 1.26.4` rather than `go 1.26`, because
 go-xslt/xslt and go-nokogiri/nokogiri require 1.26.4. The library itself requires only `go 1.26`. Every result file records the versions actually
 linked, read from the build information.
@@ -45,12 +48,19 @@ linked, read from the build information.
 | [go-xslt/xslt](https://github.com/go-xslt/xslt) | v0.1.0, with go-nokogiri/nokogiri v0.1.0 | `ParseStringWithResolver` with a `ResolverFunc`, then `nokogiri.XML` and `Stylesheet.Apply` |
 | [knroy/go-xml](https://github.com/knroy/go-xml) | v2.3.1 (module `github.com/knroy/go-xml/v2`, the current major version) | `xdm.Parse` of the stylesheet, `xslt.Compile` with a `ModuleResolver`, then `Transform` with `TransformOptions.Documents` (a `DocumentResolver`) and `Serialize` |
 | [speedata/goxslt](https://github.com/speedata/goxslt) | v0.0.6, with speedata/goxml v1.0.12 | `CompileFile`, then `goxml.Parse`, `Transform` and `SerializeWithOutput` |
+| [wamuir/go-xslt](https://github.com/wamuir/go-xslt) (cgo) | v0.1.5, linked against libxml2 2.9.13 and libxslt 1.1.35 of macOS (`/usr/lib`, the same libraries as xsltproc) | `NewStylesheet` with a two-line stylesheet that imports the principal one by its `file:` URL in the copy described below (the API takes only the bytes of a stylesheet, without a base URI), then `Transform` |
+| [jbowtie/ratago](https://github.com/jbowtie/ratago) (cgo) | commit of 2020-04-01 (pseudo-version `v0.0.0-20200401224626-3140c0a9b186`; no release), with jbowtie/gokogiri at the version it requires, linked against libxml2 2.9.13 | `gokogiri/xml.ReadFile` of the stylesheet in the copy below and `xslt.ParseStylesheet`, then `xml.Parse` of the document and `Stylesheet.Process` |
+
+The two cgo candidates are shown in the README for reference and get no medals: they need a C compiler and C
+libraries, which goxsltgo avoids by design, and wamuir/go-xslt runs libxslt, the engine of the reference
+xsltproc, so it agrees with it by construction. Their program size is not measured: the size programs are built
+with `CGO_ENABLED=0`, and the C libraries are linked dynamically.
 
 Each candidate gets the same files. go-xslt/xslt documents its resolver for `xsl:include` and `xsl:import` only. In
 this run it does not ask that resolver for `document()`, so the country name that the FA(3) stylesheet reads from
 `KodyKrajow_v10-0E.xsd` stays empty ("()" instead of "(POLSKA)").
 
-speedata/goxslt has no resolver. Before the run the tool copies `testdata/crd/` to a temporary directory and
+speedata/goxslt, wamuir/go-xslt and jbowtie/ratago have no resolver. Before the run the tool copies `testdata/crd/` to a temporary directory and
 replaces every file address `http://crd.gov.pl/` in it with a path to that copy; the candidate then reads the
 stylesheets from disk. Namespace URIs (`xmlns`, `targetNamespace`, `namespace`) are left as they are. The path is
 relative, because speedata/goxslt does not accept an absolute one, but it leads to the same place from every file:
@@ -67,10 +77,6 @@ Not measured:
 - [go-ruby-xslt/xslt](https://github.com/go-ruby-xslt/xslt): its documentation describes it as the counterpart of
   go-xslt/xslt for the go-ruby stack. Its only published version (pseudo-version of 2026-11-20) requires Go 1.27.1,
   and the tools of this repository build with Go 1.26.
-- [jbowtie/ratago](https://github.com/jbowtie/ratago) (XSLT written in Go on libxml2) and
-  [wamuir/go-xslt](https://github.com/wamuir/go-xslt) (a wrapper of libxslt): they need cgo, which goxsltgo avoids
-  by design, so they are not alternatives for the same use. They can be run (both build against the libxml2 and
-  libxslt of the macOS SDK); they are left out of the table, not out of reach.
 
 ## Input
 
@@ -166,4 +172,5 @@ packages.
 | 2026-12-07 | `d582e15` (clean tree; 20 samples, goxsltgo on goxpathgo `842f29c`) | Apple M4, macOS 27.0.1, Go 1.26.6, darwin/arm64, mains power; other sessions running (load average about 7 at the start) | replaced by the next run; in the history of `docs/results/` at commit `d12c3e0` |
 | 2026-12-11 | `638179e` (clean library code; stage B steps 1–5, goxpathgo v0.1.0) | Apple M4, macOS 27.0.1, Go 1.26.6, darwin/arm64, mains power; other sessions running (load average about 2) | replaced by the next run; in the history of `docs/results/` at commit `b3088a3` |
 | 2026-12-13 | `b3088a3` (clean tree; the whole of XSLT 1.0, goxmlgo v0.6.0) | Apple M4, macOS 27.0.1, Go 1.26.6, darwin/arm64, mains power; other sessions running (load average about 2.6) | replaced by the next run (speedata/goxslt measured on a broken copy); in the history of `docs/results/` at commit `3273e8d` |
-| 2026-12-14 | `3273e8d` + the corrected copy for speedata/goxslt (library code of `b3088a3`) | Apple M4, macOS 27.0.1, Go 1.26.6, darwin/arm64, mains power; other sessions running (load average about 2) | [results/compare.md](results/compare.md), [compare.tsv](results/compare.tsv), [compare-size.tsv](results/compare-size.tsv) |
+| 2026-12-14 | `3273e8d` + the corrected copy for speedata/goxslt (library code of `b3088a3`) | Apple M4, macOS 27.0.1, Go 1.26.6, darwin/arm64, mains power; other sessions running (load average about 2) | replaced by the next run; in the history of `docs/results/` at commit `cdf19b7` |
+| 2026-12-14 | `cdf19b7` + the two cgo candidates (`-tags cgocandidates`; library code of `b3088a3`) | Apple M4, macOS 27.0.1, Go 1.26.6, darwin/arm64, mains power, Xcode SDK; other sessions running (load average about 2.5) | [results/compare.md](results/compare.md), [compare.tsv](results/compare.tsv), [compare-size.tsv](results/compare-size.tsv) |

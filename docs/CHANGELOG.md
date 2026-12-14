@@ -5,6 +5,8 @@ the API (with an ADR).
 
 ## Unreleased
 
+- tools/compare: with the build tag `cgocandidates` it also runs wamuir/go-xslt (libxslt) and jbowtie/ratago
+  (libxml2), which need cgo; the README shows them for reference, without medals.
 - tools/compare: the copy of the stylesheets that speedata/goxslt reads from disk no longer changes namespace URIs
   and gives every file the same path to the copy. The earlier runs measured speedata/goxslt on a broken copy; the
   README now shows its corrected results (15 pages with the same text as xsltproc, 14 with the same tree, instead

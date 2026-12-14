@@ -93,6 +93,9 @@ func measureSizes() ([]sizeResult, error) {
 	}
 	var rs []sizeResult
 	for _, c := range candidates {
+		if c.cgo {
+			continue // program z cgo nie buduje się z CGO_ENABLED=0, a libxml2 i libxslt są ładowane dynamicznie
+		}
 		pkg := sizePrograms[c.name]
 		n, err := build(dir, pkg)
 		if err != nil {

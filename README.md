@@ -6,36 +6,41 @@ dependencies, both of the same family: [goxmlgo](https://github.com/polestorm/go
 recommendations and checked against xsltproc on the official stylesheets of the Polish Central Repository of
 Templates (CRD), first of all the KSeF e-invoice FA(3), and on the XSLT 1.0 cases of the W3C test suite.
 
-Compared with the other XSLT processors written in pure Go[^ref], on 20 CRD documents with their official
-stylesheets (corpus and method are linked under the table):
+Compared with the other XSLT processors written in pure Go[^ref], and for reference with two that need cgo[^cgo],
+on 20 CRD documents with their official stylesheets (corpus and method are linked under the table):
 
-| | goxsltgo | go-xslt/xslt 0.1.0 | knroy/go-xml 2.3.1 | speedata/goxslt 0.0.6 |
-|---|:---:|:---:|:---:|:---:|
-| Pages with the same visible text as xsltproc, of 20[^text] | 20 🥇 | 0 | 20 🥇 | 15 |
-| Pages with the same HTML tree, of 20[^dom] | 20 🥇 | 0 | 20 🥇 | 14 |
-| Pages with the same bytes, indentation aside, of 20[^bytes] | 19[^spec] 🥇 | 0 | 0 | 0 |
-| Pages with the same bytes with `indent="no"`, of 20 | 19[^spec] 🥇 | 0 | 0 | 0 |
-| Compiling the FA(3) stylesheet[^time] | 2.79 ms | 2.07 ms 🥇 | 7.58 ms | 3.37 ms |
-| Transforming one FA(3) invoice | 0.59 ms 🥇 | 14.01 ms | 1.08 ms | 1.45 ms |
-| Added to a program[^size] | 1,153 kB | 644 kB 🥇 | 11,571 kB | 4,814 kB |
-| Modules outside the standard library | 2 | 2 | 1 🥇 | 4 |
-| XSLT version | 1.0, all of it[^scope] | 1.0 | 2.0 and 3.0 | 3.0, beta |
-| Stylesheet modules and `document()` | one resolver for both; nothing else is opened | resolver for `xsl:import` and `xsl:include` | a resolver for each | read from the file system |
-| Cancellation with `context.Context` | yes | no | yes | no |
-| License | Apache 2.0 | BSD 3-Clause | MIT | BSD 3-Clause |
-| Released | v0.3.0 | v0.1.0 | v2.3.1 | v0.0.6 |
+| | goxsltgo | go-xslt/xslt 0.1.0 | knroy/go-xml 2.3.1 | speedata/goxslt 0.0.6 | wamuir/go-xslt 0.1.5 (cgo) | jbowtie/ratago (cgo) |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|
+| Pages with the same visible text as xsltproc, of 20[^text] | 20 🥇 | 0 | 20 🥇 | 15 | 20 | 0 |
+| Pages with the same HTML tree, of 20[^dom] | 20 🥇 | 0 | 20 🥇 | 14 | 20 | 0 |
+| Pages with the same bytes, indentation aside, of 20[^bytes] | 19[^spec] 🥇 | 0 | 0 | 0 | 20 | 0 |
+| Pages with the same bytes with `indent="no"`, of 20 | 19[^spec] 🥇 | 0 | 0 | 0 | 20 | 0 |
+| Compiling the FA(3) stylesheet[^time] | 2.86 ms | 2.23 ms 🥇 | 7.61 ms | 3.47 ms | 2.16 ms | 2.17 ms |
+| Transforming one FA(3) invoice | 0.60 ms 🥇 | 14.01 ms | 1.11 ms | 1.45 ms | 0.71 ms | 1.12 ms |
+| Added to a program[^size] | 1,153 kB | 644 kB 🥇 | 11,571 kB | 4,814 kB | not measured | not measured |
+| Modules outside the standard library | 2 | 2 | 1 🥇 | 4 | 0, and libxml2 and libxslt in C | 1, and libxml2 in C |
+| XSLT version | 1.0, all of it[^scope] | 1.0 | 2.0 and 3.0 | 3.0, beta | 1.0 (libxslt) | 1.0, "mostly compliant", experimental |
+| Stylesheet modules and `document()` | one resolver for both; nothing else is opened | resolver for `xsl:import` and `xsl:include` | a resolver for each | read from the file system | no resolver; libxslt opens them itself | read from the file system |
+| Cancellation with `context.Context` | yes | no | yes | no | no | no |
+| License | Apache 2.0 | BSD 3-Clause | MIT | BSD 3-Clause | MIT | MIT |
+| Released | v0.3.0 | v0.1.0 | v2.3.1 | v0.0.6 | v0.1.5 | no release; last commit 2020-04-01 |
 
 The documents: [The test corpus](#the-test-corpus). How each number was measured and how to repeat it:
 [How the comparison was measured](#how-the-comparison-was-measured), in full in
 [docs/methodology.md](docs/methodology.md). Raw results: [docs/results/compare.md](docs/results/compare.md),
-measured on 2026-12-14 at commit `3273e8d` (library code of `b3088a3`). The run of 2026-12-14 corrects the
+measured on 2026-12-14 at commit `cdf19b7` (library code of `b3088a3`). The run of 2026-12-14 corrects the
 results of speedata/goxslt: earlier runs gave it a broken copy of the stylesheets ([docs/test-log.md](docs/test-log.md)).
 
+[^cgo]: wamuir/go-xslt wraps libxslt, the engine of xsltproc, which is the reference here, so it agrees with it
+    by construction, also where goxsltgo follows the recommendation instead ([ADR 0003](docs/adr/0003-spec-over-xsltproc.md)).
+    jbowtie/ratago is XSLT written in Go on the libxml2 tree. Both need cgo, a C compiler and the C libraries, which
+    goxsltgo avoids by design, so they get no medals; they are measured with `go run -tags cgocandidates`, against
+    libxml2 2.9.13 and libxslt 1.1.35 of the macOS SDK. Their program size is not measured, because the C libraries
+    are linked dynamically. On every page jbowtie/ratago leaves out some text, e.g. the invoice type ("Faktura
+    podstawowa") on every invoice, 20 pieces of 78 on VAT-UE(5) and 170 of 531 on one PIT-11.
 [^ref]: The candidates are only run, through their public API. goxsltgo is written from the W3C recommendations,
     not from the source code of other implementations ([docs/provenance.md](docs/provenance.md)). Not measured:
-    go-ruby-xslt/xslt, described as the counterpart of go-xslt/xslt, because its only version requires Go 1.27;
-    jbowtie/ratago (XSLT in Go on libxml2) and wamuir/go-xslt (a wrapper of libxslt), because they need cgo, which
-    goxsltgo avoids by design.
+    go-ruby-xslt/xslt, described as the counterpart of go-xslt/xslt, because its only version requires Go 1.27.
 [^text]: The words a reader sees, in the same order. Both pages are parsed as HTML and compared without markup.
     go-xslt/xslt does not pass the files that `document()` reads to its resolver, so offline the names that the
     stylesheets take from the MF code lists stay empty: "PL ()" instead of "PL (POLSKA)" on every invoice, and
@@ -83,7 +88,8 @@ Where goxsltgo is weaker:
   entities and unparsed entities declared only there are unknown; xsltproc reads them.
 - Where xsltproc departs from the recommendation, goxsltgo gives different output, by design (ADR 0003): 67 of
   the W3C cases.
-- go-xslt/xslt compiles faster and adds less to a program.
+- go-xslt/xslt compiles faster and adds less to a program. libxslt itself (through wamuir/go-xslt, with cgo)
+  compiles the stylesheets faster too; goxsltgo transforms faster.
 
 ## Contents
 
@@ -158,11 +164,12 @@ differently, 1 EXSLT. `-check` fails on any difference not explained in `testdat
 
 ```sh
 cd tools/compare
-go run . -repo ../.. -runs 20
+go run -tags cgocandidates . -repo ../.. -runs 20
 ```
 
-The tool runs every candidate offline on the 20 samples, compares each page with xsltproc's in four ways, times
-compiling and transforming (median of 20 runs), and builds a small program per candidate to measure size. It writes
+Without `-tags cgocandidates` the tool runs only the pure-Go candidates and needs no C compiler. It runs every
+candidate offline on the 20 samples, compares each page with xsltproc's in four ways, times
+compiling and transforming (median of 20 runs), and builds a small program per pure-Go candidate to measure size. It writes
 `docs/results/compare.tsv`, `compare-size.tsv` and `compare.md`. Candidate versions, settings, the machine and the
 known sources of noise are in [docs/methodology.md](docs/methodology.md).
 

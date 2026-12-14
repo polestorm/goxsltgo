@@ -1,9 +1,15 @@
-// Command compare runs pure-Go XSLT processors, as black boxes through their
+// Command compare runs XSLT processors for Go, as black boxes through their
 // public API, on the goxsltgo sample corpus and compares each output with the
 // xsltproc oracle in testdata/oracle. It is the tool behind the comparison
 // table in the README; the method is described in docs/methodology.md.
 //
 //	go run . -repo ../.. -runs 20
+//	go run -tags cgocandidates . -repo ../.. -runs 20
+//
+// The first runs the pure-Go processors. The build tag cgocandidates adds the
+// two that need cgo (cgo_candidates.go), wamuir/go-xslt and jbowtie/ratago; it
+// needs a C compiler and the libxml2 and libxslt headers. Their program size is
+// not measured, because they link libxml2 and libxslt dynamically.
 //
 // For every sample in testdata/samples (forms.tsv names the CRD stylesheet of
 // each directory) and every candidate it records:

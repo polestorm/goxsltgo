@@ -1,5 +1,5 @@
-# date	2026-12-14 10:23 UTC
-# goxsltgo commit	3273e8d
+# date	2026-12-14 10:31 UTC
+# goxsltgo commit	cdf19b7
 # go	go1.26.6
 # platform	darwin/arm64
 # cpu	Apple M4
@@ -8,6 +8,8 @@
 # candidate	go-xslt/xslt	github.com/go-xslt/xslt	v0.1.0
 # candidate	knroy/go-xml	github.com/knroy/go-xml/v2	v2.3.1
 # candidate	speedata/goxslt	github.com/speedata/goxslt	v0.0.6
+# candidate	wamuir/go-xslt	github.com/wamuir/go-xslt	v0.1.5
+# candidate	jbowtie/ratago	github.com/jbowtie/ratago	v0.0.0-20200401224626-3140c0a9b186
 # size: go build -trimpath -ldflags="-s -w" with CGO_ENABLED=0 of tools/compare/size/<program>;
 # added = size minus size/baseline (reads the same two files, no XSLT)
 candidate	bytes	added_bytes	modules	module_list

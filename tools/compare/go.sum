@@ -2,6 +2,10 @@ github.com/go-nokogiri/nokogiri v0.1.0 h1:3Q3BewGHK16Bt34ggJeyf9xeIMJyA3dmfbIxAR
 github.com/go-nokogiri/nokogiri v0.1.0/go.mod h1:zjghooYIK8Xfg+fL4/OUhROslx51xGsM3JKtB2TI0tg=
 github.com/go-xslt/xslt v0.1.0 h1:ivmior1Ea1XQSnGbI2F90cP7cJ33JPxf+nosJ0xHGwU=
 github.com/go-xslt/xslt v0.1.0/go.mod h1:N6IdXZRclCsBtmDpdeVxciDpSrKMvYA3JaEDAflL6/w=
+github.com/jbowtie/gokogiri v0.0.0-20190301021639-37f655d3078f h1:6UIvzqlGM38lOpKP380Wbl0kUyyjutcc7KJUaDM/U4o=
+github.com/jbowtie/gokogiri v0.0.0-20190301021639-37f655d3078f/go.mod h1:C3R3VzPq+DAwilxue7DiV6F2QL1rrQX0L56GyI+sBxM=
+github.com/jbowtie/ratago v0.0.0-20200401224626-3140c0a9b186 h1:8N1+ik35JbbQVslv63BvyO1yv0TC5Ol/ip26fOy+MP0=
+github.com/jbowtie/ratago v0.0.0-20200401224626-3140c0a9b186/go.mod h1:0ZLxKWdtG2yYN5kJTy71ALuAcl/gFhkxuGbKCMufBwI=
 github.com/knroy/go-xml/v2 v2.3.1 h1:ogU5WL+S0mhsY+uXAwYAtxiLgKxIJIoNlRKfnCP/JQY=
 github.com/knroy/go-xml/v2 v2.3.1/go.mod h1:q3hL666HVFOGRuv+qwUQCyql/QteEB1qCk6EUdNk7pw=
 github.com/polestorm/goxmlgo v0.6.0 h1:0YLaQaGNZYZfFLwKl8WaP0wMiaBw28MUd2kEQXzYyvk=
@@ -14,6 +18,8 @@ github.com/speedata/goxpath v1.0.22 h1:HhrLPH1ljhsNddt50oI4wN7o8Ia5eRvlWzeFCgRub
 github.com/speedata/goxpath v1.0.22/go.mod h1:Sh1KUapmVW6mcTYuq5yf3oxvflvUr2dK88GQ4z4IcPc=
 github.com/speedata/goxslt v0.0.6 h1:54cc8ZGNUJZ5HSBZ3UIqr4IM17H/kaCFfC1gUxntG3Y=
 github.com/speedata/goxslt v0.0.6/go.mod h1:HdEXC2pbCrFi6LxjYMJymcUcCfrHOzYbUrH4gCr7fs8=
+github.com/wamuir/go-xslt v0.1.5 h1:FmO1SD7PpoJtHOfnXcb6R/+NANYHX8+mz0UogNJuPnk=
+github.com/wamuir/go-xslt v0.1.5/go.mod h1:4TQnJGYG4FeeVIgAnV4tyr5pyZQOpxfEZv6Uby/qikU=
 golang.org/x/net v0.62.0 h1:18ELalfM5+XNRwzM2nYqXsZQ9ByS1uhj2O/U7+5jqRY=
 golang.org/x/net v0.62.0/go.mod h1:WgDCOTH8iwtB66T4/GfI94AHo/hhdb7Hah9NDseQfiI=
 golang.org/x/text v0.43.0 h1:1QivrlhwAsnMOcqgOdl9my7s9OyZl8O5/UGUTJVXoWc=

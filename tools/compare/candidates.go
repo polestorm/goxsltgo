@@ -30,13 +30,14 @@ type candidate struct {
 	name    string // nazwa w tabelach
 	module  string // ścieżka modułu, z której bierzemy wersję
 	compile func(st *store, styleURI string) (transformer, error)
+	cgo     bool // wymaga cgo (cgo_candidates.go); rozmiaru programu nie mierzymy, bo biblioteki C są dynamiczne
 }
 
 var candidates = []candidate{
-	{"goxsltgo", "github.com/polestorm/goxsltgo", compileOurs},
-	{"go-xslt/xslt", "github.com/go-xslt/xslt", compileGoXSLT},
-	{"knroy/go-xml", "github.com/knroy/go-xml/v2", compileGoXML},
-	{"speedata/goxslt", "github.com/speedata/goxslt", compileSpeedata},
+	{name: "goxsltgo", module: "github.com/polestorm/goxsltgo", compile: compileOurs},
+	{name: "go-xslt/xslt", module: "github.com/go-xslt/xslt", compile: compileGoXSLT},
+	{name: "knroy/go-xml", module: "github.com/knroy/go-xml/v2", compile: compileGoXML},
+	{name: "speedata/goxslt", module: "github.com/speedata/goxslt", compile: compileSpeedata},
 }
 
 // store podaje pliki z korpusu CRD (testdata/crd/crd.gov.pl) pod ich adresami http://crd.gov.pl/...
