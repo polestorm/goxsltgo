@@ -7,13 +7,12 @@ KSeF FA(3), obok `schemat.xsd` leży `styl.xsl`, który z pliku XML robi stronę
 Katalog przygotowany 2026-12-07 w sesji ksefbridge (decyzja Michała z 2026-12-07: „załóż osobny folder goxsltgo
 i tam zapisz prace: oba etapy, oraz pomiar na początek”). **Stan (2026-12-14): wydane v0.3.0 (całe XSLT 1.0, zestaw W3C z każdą różnicą wyjaśnioną; podpisany tag); v0.2.0 (etap B, kroki 1–5) 2026-12-12; v0.1.0 (etap A) 2026-12-10.** Etap A w commitach `72f5c08` i
 `d25f936` (FA(3), FA(2), VAT-UE(5) równe `xsltproc` w trzech warstwach; od `9ae55e7` także PIT-11(29) i JPK_V7M(3),
-20 próbek, z jedną różnicą z ADR 0003 zapisaną w `testdata/samples/differences.tsv`), repozytorium prywatne na GitHubie
+20 próbek, z jedną różnicą z ADR 0003 zapisaną w `testdata/samples/differences.tsv`), repozytorium na GitHubie prywatne, od 2026-12-14 przygotowane do upublicznienia (decyzja i przegląd strony należą do właściciela)
 (`polestorm/goxsltgo`). ADR 0001–0003 przyjęte (0003: rekomendacja W3C zamiast `xsltproc`, decyzja z 2026-12-07).
 Porównanie z konkurencją zrobione (`tools/compare`, `docs/methodology.md`, `docs/results/compare.md`; ostatni pomiar
-2026-12-07 na `d582e15`, 20 próbek).
+2026-12-13 na `b3088a3`, 20 próbek).
 XPath i model danych pochodzą z modułu `goxpathgo` (ADR 0004, `../goxpathgo`, przejście 2026-12-07, od 2026-12-09
-wydanie v0.1.0; fragment drzewa wyniku to dokument `Opaque`). Dopóki `goxpathgo` jest prywatne, CI na GitHubie
-nie pobierze zależności. Kampania fuzzingu kodu na goxpathgo: `d39f6ce` na pgx2, 2 × 24 h rdzenia, bez błędów
+wydanie v0.1.0; fragment drzewa wyniku to dokument `Opaque`). goxpathgo i goxmlgo są publiczne (sprawdzone 2026-12-14); CI goxsltgo nie rusza, dopóki repozytorium jest prywatne, bo konto nie ma opłaconych minut (2026-12-14), a testy jak w CI przechodzą na p16. Kampania fuzzingu kodu na goxpathgo: `d39f6ce` na pgx2, 2 × 24 h rdzenia, bez błędów
 (`docs/test-log.md`); kampania `d25f936` dotyczyła dawnej własnej kopii XPath.
 Korpus: `testdata/crd/` (manifest + `tools/crdfetch`), wyrocznia: `testdata/oracle/` (`tools/oracle`, `xsltproc`).
 

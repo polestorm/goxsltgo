@@ -165,7 +165,7 @@ func run(repo string) error {
 					return err
 				}
 				sum := sha256.Sum256(out1)
-				stderr := strings.Join(strings.Fields(string(errOut)), " ")
+				stderr := message(errOut, repo)
 				if len(stderr) > 160 {
 					stderr = stderr[:160] + "…"
 				}
@@ -229,7 +229,7 @@ func runCases(repo string, summary *strings.Builder) (int, error) {
 			return 0, err
 		}
 		sum := sha256.Sum256(out1)
-		stderr := strings.Join(strings.Fields(string(errOut)), " ")
+		stderr := message(errOut, repo)
 		if len(stderr) > 160 {
 			stderr = stderr[:160] + "…"
 		}
@@ -279,4 +279,11 @@ func xsltproc(catalog, style, sample string) (out, stderr []byte, code int) {
 		e.WriteString(err.Error())
 	}
 	return o.Bytes(), e.Bytes(), code
+}
+
+// message skraca komunikat xsltproc do jednego wiersza i zamienia bezwzględne ścieżki repozytorium na względne,
+// żeby w zapisanym wyniku nie było katalogu domowego tego, kto uruchomił narzędzie.
+func message(errOut []byte, repo string) string {
+	s := strings.ReplaceAll(string(errOut), repo+string(filepath.Separator), "")
+	return strings.Join(strings.Fields(s), " ")
 }

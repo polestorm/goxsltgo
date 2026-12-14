@@ -26,7 +26,10 @@
    ok, przed upublicznieniem jeszcze będziemy sprawdzać”. Uwaga z przeglądu próbek: sprzedawca to „XML.PRO
    sp. z o.o.” z NIP 9522290444 i `kontakt@xml.pro`, a NIP nabywcy 5260250274 bywa podawany jako NIP MF — to mogą
    być dane realnych podmiotów. Za zgodą właściciela zamienione na fikcyjne przed pierwszym commitem — także KRS,
-   REGON, rachunek, VAT UE, `SystemInfo`. Przed upublicznieniem: ponowny przegląd.)*
+   REGON, rachunek, VAT UE, `SystemInfo`. Przed upublicznieniem: ponowny przegląd.)* *(2026-12-14: przegląd przed
+   upublicznieniem zrobiony — w `testdata/samples` i `testdata/cases` tylko domeny `example.com` i `przyklad.example`,
+   nazwy „Przykładowa…”, „Beispiel…”, NIP-y 1234567890–1234567894 i PESEL-e z błędną sumą kontrolną, REGON
+   123456789, rachunki i telefony z zer; numery w historii — `docs/provenance.md`. Zamknięte.)*
 9. **Porównanie z wyrocznią a wcięcia**: `indent="yes"` w libxslt dokłada wcięcia według własnej heurystyki. Czy
    kryterium v0.1 to równość po normalizacji białych znaków między znacznikami (propozycja), czy co do bajtu?
    *(2026-12-07: rozstrzygnięte — porównanie w trzech warstwach, ADR 0002. Zamknięte.)*

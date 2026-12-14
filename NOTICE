@@ -9,5 +9,9 @@ Test data by other authors is not covered by the licence of goxsltgo:
   Finance in the Central Repository of Templates (Centralne Repozytorium Wzorów, https://crd.gov.pl/). They are
   official documents, copied unchanged; addresses, dates and SHA-256 checksums are in testdata/crd/manifest.tsv,
   and tools/crdfetch downloads and checks them again.
-- testdata/oracle/: outputs of xsltproc (libxslt) for the samples in testdata/samples, produced by tools/oracle
-  and used as expected results. No libxslt code is included.
+- testdata/oracle/: outputs of xsltproc (libxslt) for the samples in testdata/samples and the stylesheets in
+  testdata/cases, produced by tools/oracle and used as expected results. No libxslt code is included.
+- testdata/w3c/: the names, sizes and SHA-256 checksums of files of the W3C XSLT test suite
+  (https://github.com/w3c/xslt30-test), and the cause of each difference found by tools/w3crun. The suite itself is
+  not included: tools/w3cfetch downloads it at a pinned commit. It is distributed by W3C under the W3C test suite
+  licenses (https://www.w3.org/copyright/test-suites-licenses/).
