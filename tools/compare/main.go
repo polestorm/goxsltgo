@@ -191,7 +191,7 @@ func safeRun(t transformer, src []byte) (out []byte, err error) {
 func measure(c candidate, st *store, s sample, runs int) result {
 	r := result{cand: c.name, form: s.form, name: s.name, wantRuns: textRuns(s.want3)}
 	fail := func(err error) result {
-		r.err = strings.Join(strings.Fields(err.Error()), " ")
+		r.err = strings.Join(strings.Fields(st.clean(err.Error())), " ")
 		if len(r.err) > 200 {
 			r.err = r.err[:200]
 		}

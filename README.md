@@ -11,12 +11,12 @@ stylesheets (corpus and method are linked under the table):
 
 | | goxsltgo | go-xslt/xslt 0.1.0 | knroy/go-xml 2.3.1 | speedata/goxslt 0.0.6 |
 |---|:---:|:---:|:---:|:---:|
-| Pages with the same visible text as xsltproc, of 20[^text] | 20 🥇 | 0 | 20 🥇 | 0 |
-| Pages with the same HTML tree, of 20[^dom] | 20 🥇 | 0 | 20 🥇 | 0 |
+| Pages with the same visible text as xsltproc, of 20[^text] | 20 🥇 | 0 | 20 🥇 | 15 |
+| Pages with the same HTML tree, of 20[^dom] | 20 🥇 | 0 | 20 🥇 | 14 |
 | Pages with the same bytes, indentation aside, of 20[^bytes] | 19[^spec] 🥇 | 0 | 0 | 0 |
 | Pages with the same bytes with `indent="no"`, of 20 | 19[^spec] 🥇 | 0 | 0 | 0 |
-| Compiling the FA(3) stylesheet[^time] | 3.29 ms | 2.27 ms 🥇 | 7.90 ms | not ranked |
-| Transforming one FA(3) invoice | 0.63 ms 🥇 | 15.00 ms | 1.10 ms | not ranked |
+| Compiling the FA(3) stylesheet[^time] | 2.79 ms | 2.07 ms 🥇 | 7.58 ms | 3.37 ms |
+| Transforming one FA(3) invoice | 0.59 ms 🥇 | 14.01 ms | 1.08 ms | 1.45 ms |
 | Added to a program[^size] | 1,153 kB | 644 kB 🥇 | 11,571 kB | 4,814 kB |
 | Modules outside the standard library | 2 | 2 | 1 🥇 | 4 |
 | XSLT version | 1.0, all of it[^scope] | 1.0 | 2.0 and 3.0 | 3.0, beta |
@@ -28,32 +28,34 @@ stylesheets (corpus and method are linked under the table):
 The documents: [The test corpus](#the-test-corpus). How each number was measured and how to repeat it:
 [How the comparison was measured](#how-the-comparison-was-measured), in full in
 [docs/methodology.md](docs/methodology.md). Raw results: [docs/results/compare.md](docs/results/compare.md),
-measured on 2026-12-13 at commit `b3088a3`.
+measured on 2026-12-14 at commit `3273e8d` (library code of `b3088a3`). The run of 2026-12-14 corrects the
+results of speedata/goxslt: earlier runs gave it a broken copy of the stylesheets ([docs/test-log.md](docs/test-log.md)).
 
 [^ref]: The candidates are only run, through their public API. goxsltgo is written from the W3C recommendations,
     not from the source code of other implementations ([docs/provenance.md](docs/provenance.md)). Not measured:
     go-ruby-xslt/xslt, described as the counterpart of go-xslt/xslt, because its only version requires Go 1.27;
-    jbowtie/ratago and wamuir/go-xslt, because they use cgo with libxslt.
+    jbowtie/ratago (XSLT in Go on libxml2) and wamuir/go-xslt (a wrapper of libxslt), because they need cgo, which
+    goxsltgo avoids by design.
 [^text]: The words a reader sees, in the same order. Both pages are parsed as HTML and compared without markup.
     go-xslt/xslt does not pass the files that `document()` reads to its resolver, so offline the names that the
     stylesheets take from the MF code lists stay empty: "PL ()" instead of "PL (POLSKA)" on every invoice, and
     no tax office name on VAT-UE(5), PIT-11 and JPK_V7M. On three FA(3) samples it also writes a space before ";" and "%"
-    ("40 %" instead of "40%"). The rest of its text is the same. speedata/goxslt leaves out most of the page:
-    26 pieces of text out of 163 on the first FA(3) sample, on VAT-UE(5) and JPK_V7M it fails to open the file named in
-    `document()`, and on PIT-11 it reports a circular import that is not there.
+    ("40 %" instead of "40%"). The rest of its text is the same. speedata/goxslt has the same text on the FA(3),
+    FA(2) and VAT-UE(5) pages; on JPK_V7M it drops a space ("B.DANE PODATNIKA" instead of "B. DANE PODATNIKA"),
+    and on PIT-11 it reports a circular import that is not there.
 [^dom]: The same elements, attributes and text after parsing. The `<meta>` that XSLT adds to an HTML page,
     namespace declarations, the order of attributes, whitespace and `checked` versus `checked="checked"` are
-    ignored.
+    ignored. speedata/goxslt has one `<b>` element more on one FA(3) page.
 [^bytes]: The bytes xsltproc writes, after whitespace between tags is removed. knroy/go-xml writes U+00A0 as
-    `&nbsp;` and leaves out the final newline. A browser shows the same page, but the bytes differ.
+    `&nbsp;` and leaves out the final newline. A browser shows the same page, but the bytes differ. speedata/goxslt
+    writes an XML declaration instead of the HTML 4.01 document type.
 [^spec]: The twentieth page, a PIT-11 with the PIT-R attachment, differs by one namespace declaration
     (`xmlns:tns="…"` on one `<div>`). XSLT 1.0 §7.1.1 requires it and xsltproc leaves it out, so goxsltgo follows
     the recommendation ([ADR 0003](docs/adr/0003-spec-over-xsltproc.md)); the page tree and the text are the same.
     The difference is listed in `testdata/samples/differences.tsv`, and the tests accept exactly this one.
 [^time]: Median of 20 runs on an Apple M4. Compiling includes every imported stylesheet. Transforming includes
-    parsing the invoice and writing the HTML. Times are ranked only for candidates that render the whole page.
-    speedata/goxslt (3.56 ms and 0.12 ms) leaves out most of it, so its times are not comparable. The measurement
-    ran on a working machine; differences under about 10 % are not a ranking.
+    parsing the invoice and writing the HTML. Times are ranked only for candidates that render the whole page. The
+    measurement ran on a working machine; differences under about 10 % are not a ranking.
 [^size]: Size of a program that compiles a stylesheet and transforms one document, minus the same program without
     XSLT; `CGO_ENABLED=0 go build -trimpath -ldflags="-s -w"`, macOS arm64.
 [^scope]: Every instruction and function of XSLT 1.0 and XPath 1.0, simplified stylesheets and forwards-compatible

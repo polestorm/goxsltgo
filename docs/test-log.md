@@ -177,3 +177,16 @@ the README was measured at `b3088a3`.
 | Date | Commit | What | Result | How |
 |---|---|---|---|---|
 | 2026-12-14 | `b3088a3` + release documents | unit tests with the race detector, the CRD corpus in three layers, the tests of the six tools, the CRD and W3C manifests, the W3C suite against known.tsv, a build without cgo | pass; 43 CRD files and 5662 W3C files match the manifests; no unexplained W3C difference | `go test -race ./...`, `go -C tools/<tool> test ./...`, `go -C tools/crdfetch run . verify -root ../../testdata/crd`, `go -C tools/w3cfetch run . verify -root ../../testdata/w3c`, `go -C tools/w3crun run . -check`, `CGO_ENABLED=0 go build ./...` |
+
+## Unreleased (on top of v0.3.0)
+
+### Corpus runs
+
+The comparison runs up to 2026-12-13 gave speedata/goxslt a broken copy of the stylesheets: namespace URIs were
+replaced along with file addresses, so no template matched, and relative paths broke addresses kept in variables.
+Its results there (0 pages with the same text) are not the candidate's; the other candidates were not affected.
+Found on 2026-12-14 while running jbowtie/ratago and wamuir/go-xslt internally; fixed in `tools/compare`.
+
+| Date | Commit | What | Result | How |
+|---|---|---|---|---|
+| 2026-12-14 | `3273e8d` + the corrected copy for speedata/goxslt (library code of `b3088a3`) | CRD samples (20, five families) with go-xslt/xslt 0.1.0, knroy/go-xml 2.3.1, speedata/goxslt 0.0.6 | same visible text as xsltproc: goxsltgo 20, knroy/go-xml 20, speedata/goxslt 15, go-xslt/xslt 0; same HTML tree: 20, 20, 14, 0; same bytes (layers 2 and 3): goxsltgo 19, others 0; speedata/goxslt errors on 2 (PIT-11). FA(3): goxsltgo compile 2.79 ms, transform 0.59 ms | `docs/results/compare.md`, method `docs/methodology.md` |

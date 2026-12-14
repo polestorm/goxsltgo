@@ -7,6 +7,7 @@ import (
 	"net/url"
 	"os"
 	"path/filepath"
+	"regexp"
 	"strings"
 
 	nokogiri "github.com/go-nokogiri/nokogiri"
@@ -44,6 +45,7 @@ type store struct {
 	mirror   string            // katalog lustra crd.gov.pl
 	wrappers map[string][]byte // adres -> treść nakładki
 	sdRoot   string            // lustro z adresami przepisanymi na ścieżki względne (speedata)
+	sdBase   string            // ścieżka, którą lustro wstawia w miejsce http://crd.gov.pl/
 }
 
 const crdPrefix = "http://crd.gov.pl/"
@@ -85,24 +87,31 @@ func wrapper(styleURI string) []byte {
 		`<xsl:import href="` + styleURI + `"/><xsl:output method="html" indent="no"/></xsl:stylesheet>`)
 }
 
-// buildSpeedataMirror kopiuje lustro do katalogu tymczasowego z adresami http://crd.gov.pl/ zamienionymi
-// na ścieżki względne, bo speedata/goxslt nie ma resolvera i czyta arkusze z dysku.
+// buildSpeedataMirror kopiuje lustro do katalogu tymczasowego z adresami plików http://crd.gov.pl/ zamienionymi
+// na ścieżki, bo speedata/goxslt nie ma resolvera i czyta arkusze z dysku. Adresy przestrzeni nazw zostają
+// (inaczej szablony nie pasują do dokumentu). Ścieżka jest względna, bo bezwzględnej speedata nie przyjmuje,
+// ale z każdego pliku prowadzi w to samo miejsce: nadmiarowe ".." kończą się na "/". Zwykła ścieżka względna
+// od pliku z adresem psuje adresy, które arkusz trzyma w zmiennej i rozwija w innym module.
 func (s *store) buildSpeedataMirror() error {
 	dir, err := os.MkdirTemp("", "goxsltgo-compare-speedata-")
 	if err != nil {
 		return err
 	}
 	s.sdRoot = dir
+	abs, err := filepath.Abs(dir)
+	if err != nil {
+		return err
+	}
+	base := strings.Repeat("../", 48) + strings.TrimPrefix(filepath.ToSlash(abs), "/") + "/"
+	s.sdBase = base
 	write := func(rel string, b []byte) error {
 		out := filepath.Join(dir, filepath.FromSlash(rel))
 		if err := os.MkdirAll(filepath.Dir(out), 0o755); err != nil {
 			return err
 		}
-		up, err := filepath.Rel(filepath.Dir(out), dir)
-		if err != nil {
-			return err
-		}
-		b = bytes.ReplaceAll(b, []byte(crdPrefix), []byte(filepath.ToSlash(up)+"/"))
+		b = nsAttr.ReplaceAll(b, []byte("${1}=\""+keepNS))
+		b = bytes.ReplaceAll(b, []byte(crdPrefix), []byte(base))
+		b = bytes.ReplaceAll(b, []byte(keepNS), []byte(crdPrefix))
 		return os.WriteFile(out, b, 0o644)
 	}
 	err = filepath.Walk(s.mirror, func(p string, fi os.FileInfo, err error) error {
@@ -129,6 +138,12 @@ func (s *store) buildSpeedataMirror() error {
 	}
 	return nil
 }
+
+// nsAttr: atrybut z adresem przestrzeni nazw pod http://crd.gov.pl/, którego lustro nie zmienia.
+var nsAttr = regexp.MustCompile(`(xmlns(?::[\w.-]+)?|targetNamespace|namespace)="http://crd\.gov\.pl/`)
+
+// keepNS zastępuje na czas zamiany prefiks adresów przestrzeni nazw; w plikach XML nie może wystąpić.
+const keepNS = "\x00crd-namespace\x00"
 
 func compileOurs(st *store, styleURI string) (transformer, error) {
 	sheet, err := st.load(styleURI)
@@ -247,4 +262,18 @@ func compileSpeedata(st *store, styleURI string) (transformer, error) {
 		}
 		return []byte(sdxslt.SerializeWithOutput(res.Document, res.Output)), nil
 	}, nil
+}
+
+// clean skraca w komunikacie ścieżki lustra do <mirror>/, żeby wynik nie zależał od katalogu tymczasowego.
+func (s *store) clean(msg string) string {
+	if s.sdBase != "" {
+		msg = strings.ReplaceAll(msg, s.sdBase, "<mirror>/")
+	}
+	if s.sdRoot != "" {
+		if abs, err := filepath.Abs(s.sdRoot); err == nil {
+			msg = strings.ReplaceAll(msg, abs, "<mirror>")
+		}
+		msg = strings.ReplaceAll(msg, s.sdRoot, "<mirror>")
+	}
+	return msg
 }

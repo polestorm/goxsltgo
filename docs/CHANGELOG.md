@@ -3,6 +3,13 @@
 All notable changes to goxsltgo. Versions follow semantic versioning; before 1.0.0 a minor version may change
 the API (with an ADR).
 
+## Unreleased
+
+- tools/compare: the copy of the stylesheets that speedata/goxslt reads from disk no longer changes namespace URIs
+  and gives every file the same path to the copy. The earlier runs measured speedata/goxslt on a broken copy; the
+  README now shows its corrected results (15 pages with the same text as xsltproc, 14 with the same tree, instead
+  of 0).
+
 ## v0.3.0 (2026-12-14)
 
 Stage B complete: the whole of XSLT 1.0 and XPath 1.0 (docs/adr/0005-stage-b.md), checked on the XSLT 1.0 cases of

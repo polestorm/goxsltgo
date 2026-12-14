@@ -51,16 +51,26 @@ this run it does not ask that resolver for `document()`, so the country name tha
 `KodyKrajow_v10-0E.xsd` stays empty ("()" instead of "(POLSKA)").
 
 speedata/goxslt has no resolver. Before the run the tool copies `testdata/crd/` to a temporary directory and
-replaces every `http://crd.gov.pl/` in it with a relative path. The candidate then reads the stylesheets from disk.
-This copy is made outside the timed part.
+replaces every file address `http://crd.gov.pl/` in it with a path to that copy; the candidate then reads the
+stylesheets from disk. Namespace URIs (`xmlns`, `targetNamespace`, `namespace`) are left as they are. The path is
+relative, because speedata/goxslt does not accept an absolute one, but it leads to the same place from every file:
+it starts with more `../` than any directory is deep, and extra `..` stop at the root. This copy is made outside
+the timed part, and error messages show it as `<mirror>`.
+
+Before 2026-12-14 the copy also replaced namespace URIs, so the templates did not match the documents, and used a
+path relative to each file, which breaks an address that one module keeps in a variable and another passes to
+`document()`. The earlier results of speedata/goxslt (0 pages with the same text) came from that broken copy, not
+from the candidate.
 
 Not measured:
 
 - [go-ruby-xslt/xslt](https://github.com/go-ruby-xslt/xslt): its documentation describes it as the counterpart of
   go-xslt/xslt for the go-ruby stack. Its only published version (pseudo-version of 2026-11-20) requires Go 1.27.1,
   and the tools of this repository build with Go 1.26.
-- [jbowtie/ratago](https://github.com/jbowtie/ratago) and [wamuir/go-xslt](https://github.com/wamuir/go-xslt):
-  they use cgo with libxml2/libxslt, so they are not pure Go.
+- [jbowtie/ratago](https://github.com/jbowtie/ratago) (XSLT written in Go on libxml2) and
+  [wamuir/go-xslt](https://github.com/wamuir/go-xslt) (a wrapper of libxslt): they need cgo, which goxsltgo avoids
+  by design, so they are not alternatives for the same use. They can be run (both build against the libxml2 and
+  libxslt of the macOS SDK); they are left out of the table, not out of reach.
 
 ## Input
 
@@ -155,4 +165,5 @@ packages.
 | 2026-12-07 | `d25f936` (library code as committed) | Apple M4, macOS 27.0.1, Go 1.26.6, darwin/arm64, mains power | replaced by the next run; in the history of `docs/results/` at commit `e91b752` |
 | 2026-12-07 | `d582e15` (clean tree; 20 samples, goxsltgo on goxpathgo `842f29c`) | Apple M4, macOS 27.0.1, Go 1.26.6, darwin/arm64, mains power; other sessions running (load average about 7 at the start) | replaced by the next run; in the history of `docs/results/` at commit `d12c3e0` |
 | 2026-12-11 | `638179e` (clean library code; stage B steps 1–5, goxpathgo v0.1.0) | Apple M4, macOS 27.0.1, Go 1.26.6, darwin/arm64, mains power; other sessions running (load average about 2) | replaced by the next run; in the history of `docs/results/` at commit `b3088a3` |
-| 2026-12-13 | `b3088a3` (clean tree; the whole of XSLT 1.0, goxmlgo v0.6.0) | Apple M4, macOS 27.0.1, Go 1.26.6, darwin/arm64, mains power; other sessions running (load average about 2.6) | [results/compare.md](results/compare.md), [compare.tsv](results/compare.tsv), [compare-size.tsv](results/compare-size.tsv) |
+| 2026-12-13 | `b3088a3` (clean tree; the whole of XSLT 1.0, goxmlgo v0.6.0) | Apple M4, macOS 27.0.1, Go 1.26.6, darwin/arm64, mains power; other sessions running (load average about 2.6) | replaced by the next run (speedata/goxslt measured on a broken copy); in the history of `docs/results/` at commit `3273e8d` |
+| 2026-12-14 | `3273e8d` + the corrected copy for speedata/goxslt (library code of `b3088a3`) | Apple M4, macOS 27.0.1, Go 1.26.6, darwin/arm64, mains power; other sessions running (load average about 2) | [results/compare.md](results/compare.md), [compare.tsv](results/compare.tsv), [compare-size.tsv](results/compare-size.tsv) |
